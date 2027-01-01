@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import { company, companyAt, companySure, marketOf } from '@/lib/companies.ts'
 import { BANDS, type Figure } from '@/lib/figure.ts'
 import { atlas } from '@/lib/figures.ts'
-import { paneMap, shadeOf } from '@/lib/map.ts'
+import { paneMap, shadeOf, type PaneMap } from '@/lib/map.ts'
 import { feedersAt, feedersIn } from '@/lib/neighbourhood.ts'
 import { KIND_NAMES, places, type Place } from '@/lib/places.ts'
 import { pricesOf } from '@/lib/tariffs.ts'
@@ -28,8 +28,9 @@ export async function PlaceView({ place }: { place: Place }) {
   const prices = pricesOf(serving)
   const of = own || !found ? undefined : shortName(found.place)
   const parents = places().parents(place)
+  const map = state ? await paneMap(place.id) : null
   return (
-    <main className="place" data-kind={place.kind}>
+    <main className="place" data-wide={(map && isWide(map)) || undefined}>
       <div className="col">
         <section className="block status" data-state={own ? undefined : 'silent'}>
           <nav className="trail" aria-label="Where this is">
@@ -50,7 +51,7 @@ export async function PlaceView({ place }: { place: Place }) {
         {shown && <Certainty figure={shown} of={of} />}
       </div>
 
-      {state ? <StateMap place={place} /> : shown && (
+      {map ? <StateMap map={map} /> : shown && (
         <section className="block wall" aria-labelledby="usual">
           <div className="wall-head">
             <div>
@@ -95,7 +96,7 @@ function Certainty({ figure, of }: { figure: Figure; of?: string }) {
         Homes on one line lose their light together, so what counts is how many lines were measured. Good: 20 homes on 8 lines or more, and right to within 2 hours. Fair: 10 homes on 3 lines, within 4 hours.
       </Info></h2>{of && <span>{of}</span>}</div>
       <dl className="trio">
-        <div><dt>Certainty</dt><dd>{SURE[figure.sure]}</dd></div>
+        <div><dt>Level</dt><dd>{SURE[figure.sure]}</dd></div>
         <div><dt>Homes</dt><dd>{homesSaid(figure.meters)}</dd></div>
         <div><dt>Lines</dt><dd>{figure.lines.toLocaleString('en-NG')}</dd></div>
       </dl>
@@ -156,23 +157,27 @@ function Serving({ place }: { place: Place }) {
   )
 }
 
+const isWide = ({ box }: PaneMap) => box.width > box.height * 1.8
+
 /** The map of one state, every pane with its hours. */
-async function StateMap({ place }: { place: Place }) {
-  const { box, panes, lines, scale } = await paneMap(place.id)
+function StateMap({ map }: { map: PaneMap }) {
+  const { box, panes, lines, scale } = map
   const pad = Math.max(box.width, box.height) * 0.025
-  // Sizes follow the width the map gets on a computer, about 560 pixels.
-  const px = Math.max((box.width + 2 * pad) / 560, (box.height + 2 * pad) / 620)
+  const [width, height] = [box.width + 2 * pad, box.height + 2 * pad]
+  // Map units in a pixel, for the width the map gets on a computer and on a phone.
+  const px = Math.max(width / (isWide(map) ? 900 : 480), height / 620)
+  const small = Math.max(width / 340, height / 620)
   return (
-    <section className="block wall map" aria-labelledby="map">
+    <section className="block wall map" aria-labelledby="map" style={{ '--large': px, '--small': small } as React.CSSProperties}>
       <div className="head"><h2 id="map">Hours of light a day</h2><span>{plural(panes.length, 'local government')}</span></div>
-      <svg className="state-map" viewBox={[box.x - pad, box.y - pad, box.width + 2 * pad, box.height + 2 * pad].join(' ')} aria-hidden="true" style={{ '--px': px } as React.CSSProperties}>
+      <svg className="state-map" viewBox={[box.x - pad, box.y - pad, width, height].join(' ')} aria-hidden="true">
         <path className="ground" d={lines[1] + lines[2]} />
         {panes.map((p) => (
           <a key={p.id} href={`/${p.id}`} tabIndex={-1} data-shade={shadeOf(p.light) ?? 'none'}><path d={p.d}><title>{`${p.name}, ${p.light === null ? 'too few homes' : `${p.light} h`}`}</title></path></a>
         ))}
         <path className="leads" d={lines[0]} /><path className="edge" d={lines[1] + lines[2]} /><path className="edge-light" d={lines[1] + lines[2]} />
         {panes.filter((p) => p.light !== null && roomFor(p.d, px)).map((p) => (
-          <text key={p.id} x={p.at[0]} y={p.at[1] + 5 * px} data-shade={shadeOf(p.light)}>{p.light}</text>
+          <text key={p.id} x={p.at[0]} y={p.at[1]} dy=".34em" data-shade={shadeOf(p.light)} data-room={roomFor(p.d, small) || undefined}>{p.light}</text>
         ))}
       </svg>
       <StateScale scale={scale} px={px} />
@@ -190,7 +195,7 @@ function roomFor(d: string, px: number): boolean {
 function StateScale({ scale, px }: { scale: number; px: number }) {
   // A degree is about 110 km.
   const km = [1, 2, 5, 10, 20, 50, 100].find((k) => (k / 110.6) * scale > 56 * px) ?? 100
-  return <p className="km"><i style={{ width: `${((km / 110.6) * scale) / px}px` }} />{km} km</p>
+  return <p className="km"><i style={{ '--long': (km / 110.6) * scale } as React.CSSProperties} />{km} km</p>
 }
 
 function Feeders({ place }: { place: Place }) {

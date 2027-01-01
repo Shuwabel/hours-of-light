@@ -37,7 +37,7 @@ For generated homes the truth is known. `npm run data:check` takes every ninth l
 
 - averaging all meters as they come is 0.42 hours a day too high on average, up to 1.7;
 - after the rules the error is usually 0.04 hours, and 0.9 at worst;
-- of 15,839 homes, all 149 invented meters, 200 of 201 inverters and 254 of 314 generators were caught, and 192 of 15,175 honest homes were left out by mistake.
+- of 15,727 homes, all 145 invented meters, 199 of 200 inverters and 253 of 313 generators were caught, and 192 of 15,069 honest homes were left out by mistake.
 
 This shows that the rules do what they should on this model. It does not show that real homes behave like the model. They will be messier: lines switched over to another feeder, half a street on one phase, people who unplug the meter at night.
 

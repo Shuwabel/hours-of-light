@@ -3,8 +3,21 @@ import { KIND_NAMES } from '@/lib/places.ts'
 import { SURE, homesSaid, type Found } from '@/lib/view.ts'
 import { MiniUsual } from './raster.tsx'
 
-/** Places with their usual day in small. `beside` shows the difference to the place somebody is looking at. */
-export function PlaceRows({ list, beside }: { list: (Found & { km?: number })[]; beside?: number }) {
+type Row = Found & { km?: number }
+const FIRST = 24
+
+/** Places with their usual day in small, a long list folded after the first ones. `beside` shows the difference to the place somebody is looking at. */
+export function PlaceRows({ list, beside }: { list: Row[]; beside?: number }) {
+  if (list.length <= 40) return <Rows list={list} beside={beside} />
+  return (
+    <>
+      <Rows list={list.slice(0, FIRST)} beside={beside} />
+      <details className="rest more"><summary><strong>{list.length - FIRST} more</strong><span /></summary><Rows list={list.slice(FIRST)} beside={beside} /></details>
+    </>
+  )
+}
+
+function Rows({ list, beside }: { list: Row[]; beside?: number }) {
   return (
     <ul className="places">
       {list.map(({ place, figure, km }) => {

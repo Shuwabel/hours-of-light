@@ -2,7 +2,7 @@
 import { revalidatePath } from 'next/cache'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { consent, deleteAccount, endSession, logIn, newSession, recover, signUp, tooMany, type Outcome } from '@/lib/accounts.ts'
+import { deleteAccount, endSession, logIn, newSession, recover, share, signUp, tooMany, type Outcome } from '@/lib/accounts.ts'
 import { SESSION, SESSION_DAYS } from '@/lib/auth.ts'
 import { db } from '@/lib/db.ts'
 import { readDemo, writeDemo } from '@/lib/demo-cookie.ts'
@@ -24,8 +24,8 @@ export type HomeState = { error?: string; field?: string; /** Shown once. */ met
 
 const text = (form: FormData, name: string) => String(form.get(name) ?? '').slice(0, 1000)
 const typed = (form: FormData, ...secret: string[]) => Object.fromEntries([...form].filter(([k]) => !k.startsWith('$') && !secret.includes(k)).map(([k, v]) => [k, String(v)]))
-/** Where a request came from, for counting tries. Trust it only behind a host that sets the header itself: docs/running.md. */
-const from = async () => (await headers()).get('x-forwarded-for')?.split(',')[0].trim().slice(0, 60) || 'direct'
+/** Where a request came from, for counting tries: the last address is the one the nearest proxy saw itself. docs/running.md */
+const from = async () => (await headers()).get('x-forwarded-for')?.split(',').at(-1)!.trim().slice(0, 60) || 'direct'
 
 async function startSession(user: string) {
   const head = await headers()
@@ -112,7 +112,7 @@ export async function renewKey(): Promise<HomeState> {
 export async function shareWithArea(form: FormData) {
   if (isDemo()) return
   const user = await requireUser()
-  await consent((await db()).query, user.id, 'area', form.get('given') === 'yes', new Date())
+  await share(await db(), user.id, form.get('given') === 'yes', new Date())
   revalidatePath('/my/settings')
 }
 

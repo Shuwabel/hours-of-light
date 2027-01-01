@@ -35,13 +35,14 @@ function Tick({ name, children, state, required }: { name: string; children: Rea
 }
 
 /** The only way back in without the password, so it is shown until somebody says they have it. */
-function Recovery({ code, next, label }: { code: string; next: string; label: string }) {
+function Recovery({ code, next, label, children }: { code: string; next: string; label: string; children?: React.ReactNode }) {
   return (
     <div className="once" role="status">
       <h1>Recovery code</h1>
       <p>Write this down. It is the only way back in when the password is lost, and it is not shown again.</p>
       <p className="code">{code}</p>
       <Link className="button main" href={next}>{label}</Link>
+      {children}
     </div>
   )
 }
@@ -86,7 +87,7 @@ export function LoginForm({ open }: { open: boolean }) {
 export function RecoverForm() {
   const [state, action, busy] = useActionState(resetPassword, {})
   const form = useFirstFault(state)
-  if (state.recovery) return <Recovery code={state.recovery} next="/my" label="Saved, go to my home" />
+  if (state.recovery) return <Recovery code={state.recovery} next="/my" label="Saved, go to my home"><p className="note">Was somebody else in your account? Make a <Link href="/my/home">new meter key</Link> too</p></Recovery>
   return (
     <form action={action} ref={form}>
       <h1>New password</h1>

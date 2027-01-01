@@ -116,7 +116,7 @@ test('a check-in that skips minutes is refused, unless the meter no longer has t
 test('sending the same check-in twice changes nothing', async () => {
   const first = beat(10, 0, range(0, 10))
   await send(first)
-  await send(first)
+  assert.ok((await checkIn(db, first, new Date((first.now + 3) * 1000))).ok)
   assert.equal((await db.query('select 1 from readings')).length, 10)
   assert.equal((await outages()).length, 0)
 })
@@ -164,4 +164,21 @@ test('of many meters only the silent ones are noticed, each once', async () => {
 
 test('a meter the app does not know is refused', async () => {
   await assert.rejects(checkIn(db, { ...beat(10, 0, []), device: 'stranger' }, at(10)), /unknown meter/)
+})
+
+test('readings older than any meter keeps them are not taken, and a meter that was away for longer goes on from there', async () => {
+  const old = beat(0, -61 * 1440, [])
+  assert.match(String(parseCheckIn(old, at(0))), /^from/)
+  await send(beat(0, 0, []))
+  const later = 70 * 1440
+  const held = await checkIn(db, beat(later, later - 10, range(later - 10, later)), at(later))
+  assert.ok(!held.ok && held.next === T0 + 10 * 1440 * 60)
+  assert.equal(typeof parseCheckIn(beat(later, 10 * 1440, []), at(later)), 'object')
+})
+
+test('messages without a new minute cannot pour in', async () => {
+  await send(beat(10, 0, range(0, 10)))
+  const again = await checkIn(db, beat(10, 10, []), new Date(at(10).getTime() + 1000))
+  assert.ok(!again.ok && again.soon)
+  assert.ok((await checkIn(db, beat(10, 10, []), new Date(at(10).getTime() + 10_000))).ok)
 })

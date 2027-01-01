@@ -4,7 +4,8 @@ import { AlertsButton } from '@/components/alerts-button.tsx'
 import { DeleteForm } from '@/components/account-forms.tsx'
 import { MyFrame } from '@/components/my-frame.tsx'
 import { SettingsForm } from '@/components/settings-form.tsx'
-import { logout, shareWithArea } from '@/app/actions.ts'
+import { SignOut } from '@/components/sign-out.tsx'
+import { shareWithArea } from '@/app/actions.ts'
 import { consented } from '@/lib/accounts.ts'
 import { db } from '@/lib/db.ts'
 import { isDemo } from '@/lib/mode.ts'
@@ -51,7 +52,7 @@ export default async function SettingsPage() {
                   <button className="button">{shares ? 'Stop sharing' : 'Share my hours'}</button>
                 </form>
                 <a className="button" href="/my/export" download>Download my data</a>
-                <form action={logout}><button className="button">Sign out</button></form>
+                <SignOut />
                 <DeleteForm />
               </section>
             </>

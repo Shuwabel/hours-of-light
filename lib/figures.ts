@@ -2,6 +2,7 @@ import type { Band, Figure, Sure, Verdict } from './figure.ts'
 import { cells, dataFile } from './places.ts'
 import { db } from './db.ts'
 import { isDemo } from './mode.ts'
+import { figuresUpTo } from './rollup.ts'
 
 /** One figure a line, open to read and to take along: data/README.md explains the columns. */
 export const FIGURE_HEAD = 'id,homes,lines,light,margin,sure,spread,cuts,longest,low,bands,months,profile'
@@ -37,7 +38,7 @@ function loadDemo(): Atlas {
 const KEEP = 10 * 60_000
 const store = globalThis as unknown as { __atlas?: { at: number; atlas: Promise<Atlas> } }
 
-/** The public figures: from the file in the demo, from the database in the real app, where they change once a day. */
+/** The public figures: from the file in the demo, from the database in the real app, where homes join and leave every hour and the days move on once a week. */
 export function atlas(): Promise<Atlas> {
   if (store.__atlas && (isDemo() || Date.now() - store.__atlas.at < KEEP)) return store.__atlas.atlas
   // A build runs in many processes, and only one may open the built-in database. Its pages fill up within minutes.
@@ -48,7 +49,7 @@ export function atlas(): Promise<Atlas> {
     const query = (await db()).query
     const rows = await query<{ id: string; figure: Figure; made_at: Date }>('select id, figure, made_at from figures')
     const [{ n }] = await query<{ n: number }>('select count(*)::int as n from meters')
-    return { figures: new Map(rows.map((r) => [r.id, r.figure])), to: new Date((rows[0]?.made_at ?? new Date()).getTime() - 86_400_000), generated: false, homes: n }
+    return { figures: new Map(rows.map((r) => [r.id, r.figure])), to: new Date(figuresUpTo(rows[0]?.made_at ?? new Date()).getTime() - 12 * 3_600_000), generated: false, homes: n }
   })()
   store.__atlas = { at: Date.now(), atlas }
   atlas.catch(() => { store.__atlas = undefined })

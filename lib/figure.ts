@@ -28,6 +28,8 @@ export const RULES = {
   odd: 0.2,
   /** The whole country counts as dark in an hour when this share of all meters is: a collapse of the national grid. */
   blackout: 0.85,
+  /** …in at least this many states, so that one dark neighbourhood is not taken for the country. */
+  blackoutStates: 5,
   /** A meter whose dark hours fall this completely into those of a line hangs on that line, with a generator behind it. */
   within: 0.95,
   /** A line counts in full from this many meters on, so that single made-up meters cannot outvote a street. */
@@ -47,6 +49,8 @@ export const RULES = {
   /** Outages shorter than this many minutes are not counted, as in IEEE 1366. */
   shortest: 5,
   evening: [18, 23] as const,
+  /** The usual day is shown in steps of so many percent: a coarser one below spreadFrom homes, where one home weighs more. */
+  step: { few: 10, many: 5 },
 }
 
 /** One meter over a run of whole days, oldest first. Hours are counted day by day: index = day * 24 + hour. */
@@ -370,6 +374,7 @@ export function figure(meters: Summary[]): Figure | null {
   const earns = (g: typeof RULES.good) => meters.length >= g.homes && lines >= g.lines && days >= g.days && off !== null && off <= g.margin
   const shape = Array.from({ length: 24 }, (_, h) => average((m) => m.profile[h]))
   const scale = light / Math.max(0.01, shape.reduce((a, b) => a + b, 0))
+  const step = meters.length < RULES.spreadFrom ? RULES.step.few : RULES.step.many
   return {
     meters: meters.length,
     lines,
@@ -377,7 +382,7 @@ export function figure(meters: Summary[]): Figure | null {
     margin: off === null ? null : Math.ceil(off),
     sure: earns(RULES.good) ? 'good' : earns(RULES.fair) ? 'fair' : 'low',
     spread: meters.length >= RULES.spreadFrom ? [at(0.1), at(0.9)] : null,
-    profile: shape.map((s) => Math.min(100, Math.round(s * scale * 100))),
+    profile: shape.map((s) => Math.min(100, Math.round((s * scale * 100) / step) * step)),
     cuts: Math.round(average((m) => m.cuts) * 7),
     longest: Math.round(average((m) => m.longest) / 30) * 30,
     low: Math.round(average((m) => m.low) * 20) * 5,

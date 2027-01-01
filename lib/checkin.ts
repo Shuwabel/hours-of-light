@@ -1,5 +1,5 @@
 import type { Db, Query } from './db.ts'
-import { MINUTE, clock, span } from './time.ts'
+import { DAY, MINUTE, clock, span } from './time.ts'
 
 /** A meter silent for this long is taken to be without power. It checks in every 10 seconds. */
 export const SILENT_AFTER = 25_000
@@ -21,6 +21,10 @@ export const watchSql = (at: string) => `
 const SHORTEST_OUTAGE = 2 * MINUTE
 const VOLTS_QUIET = 30 * MINUTE
 const MAX_RECORDS = 200
+/** Readings from before this are not taken: no meter keeps them for longer, and a false one must not fill the database. */
+const OLDEST = 60 * DAY
+/** Messages that bring no new minute may not follow each other faster than this. */
+const SHORTEST_PAUSE = 2_000
 
 /** [minute (unix s), energy Wh, volts avg, volts min, volts max, amps avg, watts max] */
 export type MinuteRecord = [number, number, number, number, number, number, number]
@@ -43,7 +47,7 @@ export interface Alert {
   body: string
 }
 
-export type CheckInResult = { ok: true; next: number; alerts: Alert[] } | { ok: false; next: number }
+export type CheckInResult = { ok: true; next: number; alerts: Alert[] } | { ok: false; next: number; /** It came too soon after the last one. */ soon?: boolean }
 
 const isNumber = (v: unknown, min: number, max: number): v is number =>
   typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
@@ -58,7 +62,7 @@ export function parseCheckIn(input: unknown, now: Date): CheckIn | string {
   if (!isNumber(c.uptime, 0, 1e9)) return 'uptime'
   const l = c.live
   if (!l || !isNumber(l.volts, 0, 500) || !isNumber(l.amps, 0, 500) || !isNumber(l.watts, -1e5, 1e5)) return 'live'
-  if (!isNumber(c.from, 1.7e9, s + 60) || c.from % 60) return 'from'
+  if (!isNumber(c.from, s - OLDEST / 1000 - 3600, s + 60) || c.from % 60) return 'from: at most 60 days back'
   if (!isNumber(c.to, c.from, s + 60) || c.to % 60) return 'to'
   if (!Array.isArray(c.records) || c.records.length > MAX_RECORDS) return `records: at most ${MAX_RECORDS}`
   let last = c.from - 60
@@ -105,7 +109,9 @@ export async function checkIn(db: Db, c: CheckIn, now: Date): Promise<CheckInRes
     const [meter] = await query<MeterRow>(
       'select seen_at, covered_to, volts_alert, volts_low, volts_high from meters where device = $1 for update', [c.device])
     if (!meter) throw new Error('unknown meter')
-    const known = meter.covered_to?.getTime()
+    const oldest = Math.ceil((now.getTime() - OLDEST) / MINUTE) * MINUTE
+    const known = meter.covered_to ? Math.max(meter.covered_to.getTime(), oldest) : undefined
+    if (known !== undefined && c.to * 1000 <= known && meter.seen_at && now.getTime() - meter.seen_at.getTime() < SHORTEST_PAUSE) return { ok: false, next: known / 1000, soon: true }
     if (known !== undefined && c.from * 1000 > known && !c.lost) return { ok: false, next: known / 1000 }
 
     if (c.records.length) {

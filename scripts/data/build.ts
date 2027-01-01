@@ -6,12 +6,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'
-import { blackouts, clean, figure, type Reason, type Summary, type Trace } from '../../lib/figure.ts'
+import { blackouts, clean, type Reason, type Summary, type Trace } from '../../lib/figure.ts'
 import { figureLine, FIGURE_HEAD } from '../../lib/figures.ts'
 import { homeTrace, outagesOf } from '../../lib/grid.ts'
 import { homesAt, linesAt, takesPart } from '../../lib/neighbourhood.ts'
 import { places } from '../../lib/places.ts'
-import { tally } from '../../lib/rollup.ts'
+import { publish } from '../../lib/rollup.ts'
 
 export const YEAR = 2026
 const FIRST = Date.UTC(YEAR, 0, 1) / 86_400_000
@@ -91,9 +91,8 @@ if (!isMainThread) {
     worker.once('error', fail)
   })))
   const sum = (pick: (p: Part) => number) => parts.reduce((n, p) => n + pick(p), 0)
-  const groups = tally(parts.flatMap((p) => p.counted))
-  const figures = [...groups].map(([id, list]) => [id, figure(list)] as const).filter((f) => f[1] !== null).sort((a, b) => (a[0] < b[0] ? -1 : 1))
-  writeFileSync('data/figures.csv', [FIGURE_HEAD, ...figures.map(([id, f]) => figureLine(id, f!))].join('\n') + '\n')
+  const figures = [...publish(parts.flatMap((p) => p.counted))].sort((a, b) => (a[0] < b[0] ? -1 : 1))
+  writeFileSync('data/figures.csv', [FIGURE_HEAD, ...figures.map(([id, f]) => figureLine(id, f))].join('\n') + '\n')
   writeFileSync('data/figures.json', JSON.stringify({
     generated: true, from: `${YEAR}-01-01`, to: `${YEAR}-12-31`, homes: sum((p) => p.homes), lines: sum((p) => p.lines), counted: sum((p) => p.counted.length),
     left: { new: sum((p) => p.left.new), backup: sum((p) => p.left.backup), odd: sum((p) => p.left.odd) }, minutes: sum((p) => p.known), figures: figures.length,

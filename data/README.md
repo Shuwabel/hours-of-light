@@ -45,7 +45,8 @@ Names of single buildings and of families' homes are left out. No place was made
 - `light`: hours a day over the last 90 days of 2026. `margin`: how far that may be off, 95 times in 100.
 - `spread`: between these hours lies the light of 80% of homes.
 - `cuts`: outages a week. `longest`: minutes of the longest one on a usual day. `low`: percent of the time with light under 207 V.
-- `bands`: `band:homes:hours:verdict`, separated by spaces. `months`: January to December. `profile`: percent of each hour of the day with light.
+- `bands`: `band:homes:hours:verdict`, separated by spaces. `months`: January to December. `profile`: percent of each hour of the day with light, in steps of 10 below 20 homes and of 5 above.
+- A place is missing when fewer than five homes stand behind it, or when its figure and another one together would give away a few homes.
 - Ids that begin with `company:` are companies; the empty id is the country.
 
 `npm run data -- --homes 200` also writes single generated homes, hour by hour, to `.data/homes.csv`.

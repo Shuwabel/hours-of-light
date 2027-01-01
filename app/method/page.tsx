@@ -101,7 +101,8 @@ export default function Method() {
 
           <section id="home">
             <h2>Your home stays private</h2>
-            <p>Outage times can show when a house is empty. No page shows one home, its use of electricity or where it stands. An area needs {RULES.fewest} homes, hours are whole numbers, and small numbers of homes read “{RULES.fewest} to 9”. Hours count towards an area only with the owner’s consent, which can be taken back in Settings. More in <Link href="/privacy">Privacy</Link>.</p>
+            <p>Outage times can show when a house is empty. No page shows one home, its use of electricity or where it stands. An area needs {RULES.fewest} homes, hours are whole numbers, the usual day is shown in steps of {RULES.step.few}% below {RULES.spreadFrom} homes and {RULES.step.many}% above, and small numbers of homes read “{RULES.fewest} to 9”.</p>
+            <p>An area is also held back when its neighbours or the place around it would give away the few homes between them. Figures of real homes move on once a week, so nobody can read off one day. Hours count towards an area only with the owner’s consent, which can be taken back in Settings. More in <Link href="/privacy">Privacy</Link>.</p>
           </section>
 
           {about && (

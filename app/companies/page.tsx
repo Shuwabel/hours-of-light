@@ -27,7 +27,7 @@ export default async function Companies() {
                 const a = f?.bands.find((b) => b.band === 'A')
                 return (
                   <tr key={c.id} data-part={c.parent ? true : undefined}>
-                    <th scope="row"><Link href={`/companies/${c.id}`}>{f && <MiniUsual profile={f.profile} />}<span><strong>{c.short}</strong><span>{c.name}</span></span></Link></th>
+                    <th scope="row"><Link href={`/companies/${c.id}`}>{f ? <MiniUsual profile={f.profile} /> : <i className="mini" />}<span><strong>{c.short}</strong><span>{c.name}</span></span></Link></th>
                     <td>{statesOf(c.id).map((s) => (s.id === 'fct' ? 'FCT' : s.name)).join(', ')}</td>
                     <td>{f ? <b>{f.light}<small> h</small></b> : '–'}</td>
                     <td>{a ? <>{a.light} of 20 h <span className="verdict" data-verdict={a.verdict}>{verdictSaid(a)}</span></> : '–'}</td>

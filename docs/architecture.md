@@ -43,12 +43,16 @@ One app, two modes. Without settings it is the demo: figures from a file, and a 
 
 - Readings never leave `/my`. Public pages read only `figures`.
 - A figure needs five homes; a band is held back when it, or the rest of the area without it, would be fewer.
-- Hours are whole numbers, counts under ten read "5 to 9", and there are no outage times.
-- Only homes whose owner agreed count, from the next hourly round on and until they take it back.
+- No two figures may be taken from each other to find a few homes: an area less its estates, a state less its local governments, a company less its places. `publish()` in `lib/rollup.ts` holds the smallest back.
+- Hours are whole numbers, the usual day comes in steps of 5 or 10%, counts under ten read "5 to 9", and there are no outage times.
+- Figures go up to the start of the week, so a single day never shows.
+- Only homes whose owner agreed are summed up by the hour of the day at all. Taking it back deletes those sums, and the next hourly round leaves the home out.
 - The position of a home is never asked. Its place is a name from the list.
 
 ## Limits
 
 - **Size.** The hourly round reads a year of days for every home that takes part. That is fine for a few thousand homes on one small database. Beyond that, keep each home's summary and only work out the local governments where a day was closed.
 - **The embedded database** allows one process. Use a hosted Postgres for more than one copy of the app.
-- **Three people who agree on the same invented outages** in one area count as a line. `/method` says so.
+- **Invented homes.** Accounts are not checked against a bill, so somebody with enough of them can bend a small area's figure: three meters that agree on the same invented outages count as a line. And whoever runs four of an area's five homes can learn, week by week and roughly, about the fifth. Opening sign-up by invitation is the answer while areas are small. `/method` says what is caught.
+- **Sign-up tells whether an address has an account.** Without sending e-mail this cannot be hidden; ten sign-ups a day from one address is the brake.
+- **Many addresses at once** can still keep an account's password sign-in busy. Whoever is signed in stays so, and the recovery code always works.

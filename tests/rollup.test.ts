@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { after, before, beforeEach, test } from 'node:test'
-import { consent, deleteAccount } from '../lib/accounts.ts'
+import { deleteAccount, share } from '../lib/accounts.ts'
 import { checkIn, type MinuteRecord } from '../lib/checkin.ts'
 import { hashPassword } from '../lib/auth.ts'
 import { openEmbedded, type Db } from '../lib/db.ts'
-import type { Figure } from '../lib/figure.ts'
+import type { Figure, Summary } from '../lib/figure.ts'
 import { moveHome } from '../lib/homes.ts'
-import { closeDays, makeFigures, rollUp, tidyUp, KEEP } from '../lib/rollup.ts'
+import { closeDays, figuresUpTo, makeFigures, publish, rollUp, tidyUp, KEEP } from '../lib/rollup.ts'
 import { DAY, HOUR, MINUTE, addDays, dayStart } from '../lib/time.ts'
 import { plug } from './helpers.ts'
 
@@ -15,7 +15,8 @@ before(async () => { db = await openEmbedded() })
 after(() => db.close())
 beforeEach(() => db.query('truncate users, figures, jobs cascade'))
 
-const NOW = new Date('2026-12-20T09:00:00Z')
+// A Monday: figures go up to the start of the week.
+const NOW = new Date('2026-12-21T09:00:00Z')
 const TODAY = dayStart(NOW)
 const GWARINPA = 'fct/abuja-municipal/gwarinpa'
 
@@ -70,14 +71,14 @@ test('homes of an area become its figure, and that of everything above it', asyn
   await closeDays(db, NOW)
   await makeFigures(db, NOW)
   const made = await figures()
-  assert.deepEqual([...made.keys()].sort(), ['', 'company:aedc', 'fct', 'fct/abuja-municipal', GWARINPA])
+  // Nothing for the whole country: less the FCT, it would be the one home in Kano.
+  assert.deepEqual([...made.keys()].sort(), ['company:aedc', 'fct', 'fct/abuja-municipal', GWARINPA])
   const here = made.get(GWARINPA)!
   assert.deepEqual([here.meters, here.lines, here.light, here.cuts], [6, 2, 17, 7])
   assert.equal(here.profile[3], 100)
+  assert.ok(here.profile.every((p) => p % 10 === 0), 'coarse, with so few homes')
   assert.equal(here.profile[7], 50)
   assert.deepEqual(here.bands.map((b) => [b.band, b.light]), [['A', 17]])
-  assert.equal(made.get('')!.meters, 7)
-  assert.ok(!made.has('kano'), 'one home is never shown')
 })
 
 test('taking consent back, moving away or leaving takes a home out of the figure', async () => {
@@ -87,9 +88,10 @@ test('taking consent back, moving away or leaving takes a home out of the figure
   const shown = async () => { await makeFigures(db, NOW); return (await figures()).has(GWARINPA) }
   assert.ok(await shown())
 
-  await consent(db.query, users[0], 'area', false, NOW)
+  await share(db, users[0], false, NOW)
   assert.ok(!(await shown()), 'four are too few')
-  await consent(db.query, users[0], 'area', true, NOW)
+  await share(db, users[0], true, NOW)
+  await closeDays(db, NOW)
   assert.ok(await shown())
 
   await moveHome(db, users[1], 'kano/dala', 'B', NOW)
@@ -111,4 +113,42 @@ test('the round runs once an hour, and old readings go', async () => {
   assert.ok(await rollUp(db, new Date(NOW.getTime() + HOUR)))
   await tidyUp(db, NOW)
   assert.equal((await db.query('select 1 from readings')).length, 1)
+})
+
+test('figures move on once a week, so no day can be read off', () => {
+  const at = (day: string) => figuresUpTo(new Date(`${day}T09:00:00Z`)).toISOString()
+  assert.equal(at('2026-12-21'), '2026-12-20T23:00:00.000Z')
+  assert.equal(at('2026-12-27'), '2026-12-20T23:00:00.000Z')
+  assert.equal(at('2026-12-28'), '2026-12-27T23:00:00.000Z')
+})
+
+const home = (place: string, n: number): { place: string; summary: Summary }[] => Array.from({ length: n }, (_, i) => ({
+  place, summary: { meter: `${place}-${i}`, band: 'A', line: `${place}#${i % 3}`, days: 90, light: 12, profile: Array(24).fill(0.5), cuts: 1, longest: 60, low: 0, months: Array(12).fill(null) } }))
+
+test('no figure can be taken from another to find a few homes', () => {
+  // Six homes in the local government, one of them outside Gwarinpa: Gwarinpa is held back.
+  const close = publish([...home(GWARINPA, 6), ...home('fct/abuja-municipal/kado', 2), ...home('fct/gwagwalada', 9)])
+  assert.ok(!close.has(GWARINPA) && close.has('fct/abuja-municipal') && close.has('fct/gwagwalada'))
+  const wide = publish([...home(GWARINPA, 6), ...home('fct/abuja-municipal/kado', 5), ...home('fct/gwagwalada', 9)])
+  assert.ok(wide.has(GWARINPA) && wide.has('fct/abuja-municipal/kado'))
+  // A first street and one home far off: the street is shown, what is wider is not.
+  assert.deepEqual([...publish([...home(GWARINPA, 6), ...home('fct/gwagwalada', 1)]).keys()].sort(), ['fct/abuja-municipal', GWARINPA])
+  // Everybody in one place: nobody is left over, and the same figure stands on each level.
+  assert.ok(publish(home(GWARINPA, 6)).has(GWARINPA))
+})
+
+test('a company and a state do not give away the homes between them', () => {
+  // AEDC serves the FCT and Niger; three homes in Niger are too few for a figure, but the company less the FCT would show them.
+  const made = publish([...home('fct/gwagwalada', 9), ...home('niger/suleja', 3)])
+  assert.ok(made.has('fct'))
+  assert.ok(!made.has('company:aedc') && !made.has('niger'))
+})
+
+test('one dark neighbourhood is not taken for the national grid', async () => {
+  for (let i = 0; i < 55; i++) { await plug(db, `n${i}`, GWARINPA, 'A', addDays(TODAY, -40)); await lived(`n${i}`, 16, [8, 12]) }
+  // A home elsewhere that has light in those hours would otherwise be dropped as one with a generator.
+  for (let i = 0; i < 5; i++) { await plug(db, `k${i}`, 'kano/dala', 'B', addDays(TODAY, -40)); await lived(`k${i}`, 16, [0, 6]) }
+  await closeDays(db, NOW)
+  await makeFigures(db, NOW)
+  assert.equal((await figures()).get('kano/dala')?.meters, 5)
 })

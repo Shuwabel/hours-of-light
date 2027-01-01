@@ -12,6 +12,10 @@ export async function GET() {
   const store = await db()
   const now = new Date()
   if (await tooMany(store.query, 'export', user.id, 10, now, HOUR)) return new Response('Too many downloads. Wait an hour', { status: 429 })
-  return Response.json(await exportAccount(store, user.id), {
-    headers: { 'Content-Disposition': `attachment; filename="up-nepa-${dayKey(now)}.json"`, 'Cache-Control': 'private, no-store' } })
+  const parts = exportAccount(store, user.id)
+  const body = new ReadableStream<Uint8Array>({
+    async pull(out) { const { value, done } = await parts.next(); if (done) out.close(); else out.enqueue(new TextEncoder().encode(value)) },
+  })
+  return new Response(body, {
+    headers: { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="up-nepa-${dayKey(now)}.json"`, 'Cache-Control': 'private, no-store' } })
 }

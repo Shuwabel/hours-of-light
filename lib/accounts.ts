@@ -17,15 +17,18 @@ const no = (field: 'email' | 'password' | 'code' | 'adult' | 'abroad' | 'form', 
 
 const TOO_MANY = no('form', 'Too many tries. Wait 15 minutes')
 const tidy = (email: string) => email.trim().toLowerCase()
+const isEmail = (email: string) => email.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)
 
 /**
  * Counts a try and says whether it is one too many. The try is written down before it is judged,
  * so that many at once cannot slip through together.
  */
 export async function tooMany(query: Query, kind: string, who: string, most: number, now: Date, within = 15 * MINUTE): Promise<boolean> {
-  await query('insert into attempts (kind, who, at) values ($1, $2, $3)', [kind, who, now])
-  const [{ n }] = await query<{ n: number }>('select count(*)::int as n from attempts where kind = $1 and who = $2 and at > $3', [
-    kind, who, new Date(now.getTime() - within)])
+  const since = new Date(now.getTime() - within)
+  const counted = '(select count(*) from attempts where kind = $1 and who = $2 and at > $3)'
+  // Nothing more is written once the limit is passed, or refused tries would fill the table.
+  await query(`insert into attempts (kind, who, at) select $1, $2, $4::timestamptz where ${counted} <= $5`, [kind, who, since, now, most])
+  const [{ n }] = await query<{ n: number }>(`select ${counted}::int as n`, [kind, who, since])
   return n > most
 }
 
@@ -40,9 +43,9 @@ export function passwordFault(password: string, email = ''): string | null {
 
 export async function signUp(db: Db, form: { email: string; password: string; adult: boolean; area: boolean; abroad: boolean }, source: string, now: Date):
 Promise<Outcome<{ user: User; recovery: string }>> {
-  if (await tooMany(db.query, 'signup', source, 10, now, DAY)) return no('form', 'Too many new accounts from here today')
+  if (await tooMany(db.query, 'signup', `ip:${source}`, 10, now, DAY)) return no('form', 'Too many new accounts from here today')
   const email = tidy(form.email)
-  if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return no('email', 'Enter an email address, like name@example.com')
+  if (!isEmail(email)) return no('email', 'Enter an email address, like name@example.com')
   const fault = passwordFault(form.password, email)
   if (fault) return no('password', fault)
   if (!form.adult) return no('adult', 'Only for people of 18 and older')
@@ -62,6 +65,15 @@ Promise<Outcome<{ user: User; recovery: string }>> {
 export const consent = (query: Query, user: string, kind: Consent, given: boolean, now: Date) =>
   query('insert into consents (user_id, kind, given, wording, at) values ($1, $2, $3, $4, $5)', [user, kind, given, `${WORDING}: ${CONSENTS[kind]}`, now])
 
+/** Starts or stops counting a home in the figures of its area. Stopping deletes the hours that were summed up for them. */
+export async function share(db: Db, user: string, given: boolean, now: Date): Promise<void> {
+  await db.tx(async (query) => {
+    await consent(query, user, 'area', given, now)
+    if (!given) await query('delete from meter_days where device = (select device from meters where user_id = $1)', [user])
+    await query('update meters set closed_to = null where user_id = $1', [user])
+  })
+}
+
 export async function consented(query: Query, user: string, kind: Consent): Promise<boolean> {
   const [row] = await query<{ given: boolean }>('select given from consents where user_id = $1 and kind = $2 order by id desc limit 1', [user, kind])
   return row?.given ?? false
@@ -69,25 +81,28 @@ export async function consented(query: Query, user: string, kind: Consent): Prom
 
 export async function logIn(db: Db, form: { email: string; password: string }, source: string, now: Date): Promise<Outcome<{ user: User }>> {
   const email = tidy(form.email)
-  // By place and by account: neither one address trying many accounts, nor many addresses trying one.
-  const [here, both, account] = [
-    await tooMany(db.query, 'login', source, 30, now),
-    await tooMany(db.query, 'login', `${source} ${email}`, 8, now),
-    await tooMany(db.query, 'login', email, 60, now),
-  ]
-  if (here || both || account) return TOO_MANY
+  const wrong = no('password', 'Wrong email or password')
+  // Neither one address trying many accounts, nor many addresses trying one. A try that is refused for its own address
+  // does not count against the account: otherwise one stranger could lock somebody out.
+  if (await tooMany(db.query, 'login', `ip:${source}`, 30, now)) return TOO_MANY
+  if (!isEmail(email)) return wrong
+  if (await tooMany(db.query, 'login', `pair:${source} ${email}`, 8, now)) return TOO_MANY
+  if (await tooMany(db.query, 'login', `mail:${email}`, 100, now)) return TOO_MANY
   const [user] = await db.query<User & { password: string }>('select id, email, password from users where email = $1', [email])
-  if (!(await passwordMatches(form.password.slice(0, 200), user?.password))) return no('password', 'Wrong email or password')
-  await db.query(`delete from attempts where kind = 'login' and who = $1`, [`${source} ${email}`])
+  if (!(await passwordMatches(form.password.slice(0, 200), user?.password))) return wrong
+  await db.query(`delete from attempts where kind = 'login' and who = $1`, [`pair:${source} ${email}`])
   return { ok: true, user: { id: user.id, email: user.email } }
 }
 
-/** A new password with the recovery code. The code is used up and replaced, and every device is signed out. */
+/** A new password with the recovery code. The code is used up and replaced, and every device is signed out and gets no more alerts. */
 export async function recover(db: Db, form: { email: string; code: string; password: string }, source: string, now: Date): Promise<Outcome<{ user: User; recovery: string }>> {
   const email = tidy(form.email)
-  if (await tooMany(db.query, 'recover', source, 8, now) || await tooMany(db.query, 'recover', email, 20, now)) return TOO_MANY
+  // The code is too long to guess, so tries are counted by address only: nobody can block another's way back in.
+  if (await tooMany(db.query, 'recover', `ip:${source}`, 8, now)) return TOO_MANY
   const fault = passwordFault(form.password, email)
   if (fault) return no('password', fault)
+  const [known] = await db.query('select 1 from users where email = $1 and recovery = $2', [email, recoveryPrint(form.code)])
+  if (!known) return no('code', 'Wrong email or code')
   const password = await hashPassword(form.password)
   const recovery = newRecoveryCode()
   return db.tx(async (query) => {
@@ -95,6 +110,7 @@ export async function recover(db: Db, form: { email: string; code: string; passw
       email, recoveryPrint(form.code), password, recoveryPrint(recovery)])
     if (!user) return no('code', 'Wrong email or code')
     await query('delete from sessions where user_id = $1', [user.id])
+    await query('delete from push_subscriptions where user_id = $1', [user.id])
     return { ok: true, user, recovery }
   })
 }
@@ -115,11 +131,12 @@ export async function sessionUser(db: Db, token: string | undefined, now: Date):
 
 export const endSession = (db: Db, token: string) => db.query('delete from sessions where token = $1', [fingerprint(token)])
 
-/** Everything the app holds about one person, for them to keep or take elsewhere. */
-export async function exportAccount(db: Db, user: string) {
+const PAGE = 20_000
+/** Everything the app holds about one person, for them to keep or take elsewhere: one JSON object, in pieces, because a year of minutes is large. */
+export async function* exportAccount(db: Db, user: string): AsyncGenerator<string> {
   const one = async (sql: string) => db.query(sql, [user])
   const mine = 'device = (select device from meters where user_id = $1)'
-  return {
+  const about = {
     account: (await one('select email, created_at from users where id = $1'))[0],
     consents: await one('select kind, given, wording, at from consents where user_id = $1 order by id'),
     home: (await one(`select device, place, band, placed_at, tariff, volts_low, volts_high, alert_out, alert_back, alert_volts
@@ -129,8 +146,17 @@ export async function exportAccount(db: Db, user: string) {
     outages: await one(`select started_at, ended_at, confirmed from outages where ${mine} order by started_at`),
     alerts: await one(`select kind, at, title, body from alerts where ${mine} order by at`),
     days: await one(`select day::text, lit, known, cuts, longest, low from meter_days where ${mine} order by day`),
-    readings: await one(`select minute, volts, volts_min, volts_max, amps, watts_max, energy_wh from readings where ${mine} order by minute`),
   }
+  yield `${JSON.stringify(about).slice(0, -1)},"readings":[`
+  for (let after = new Date(0), first = true; ;) {
+    const page = await db.query<{ minute: Date }>(
+      `select minute, volts, volts_min, volts_max, amps, watts_max, energy_wh from readings where ${mine} and minute > $2 order by minute limit ${PAGE}`, [user, after])
+    if (page.length) yield (first ? '' : ',') + JSON.stringify(page).slice(1, -1)
+    if (page.length < PAGE) break
+    after = page.at(-1)!.minute
+    first = false
+  }
+  yield ']}'
 }
 
 /** Removes the account and, with it, its home, readings, consents, sessions and phones. */
@@ -139,6 +165,6 @@ export async function deleteAccount(db: Db, user: string, password: string, now:
   const [row] = await db.query<{ password: string; email: string }>('select password, email from users where id = $1', [user])
   if (!row || !(await passwordMatches(password.slice(0, 200), row.password))) return no('password', 'Wrong password')
   await db.query('delete from users where id = $1', [user])
-  await db.query('delete from attempts where who = $1 or who = $2 or who like $3', [user, row.email, `% ${row.email}`])
+  await db.query(`delete from attempts where who = $1 or who = 'mail:' || $2 or (who like 'pair:%' and right(who, length($2) + 1) = ' ' || $2)`, [user, row.email])
   return { ok: true }
 }

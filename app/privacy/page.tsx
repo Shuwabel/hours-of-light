@@ -33,11 +33,11 @@ export default function Privacy() {
               <tr><th scope="row">Readings of the meter: volts, amps, watts, outages</th><td>Your own pages and alerts</td><td>Your account</td><td>{Math.round(KEEP.readings / DAY)} days</td></tr>
               <tr><th scope="row">Hours of light of each day</th><td>The figure of your area</td><td>Your consent, apart from the rest</td><td>{Math.round(KEEP.readings / DAY)} days, or until you stop sharing</td></tr>
               <tr><th scope="row">Address your browser gives for alerts</th><td>Phone alerts</td><td>You turned them on</td><td>Until you turn them off</td></tr>
-              <tr><th scope="row">Internet address of a sign-in</th><td>To stop people guessing passwords</td><td>Keeping accounts safe</td><td>One day</td></tr>
+              <tr><th scope="row">Internet address and email of a sign-in</th><td>To stop people guessing passwords</td><td>Keeping accounts safe</td><td>One day</td></tr>
             </tbody>
           </table></div>
           <h2>What others see</h2>
-          <p>Areas with {RULES.fewest} homes or more, in whole hours. Never one home, its readings, its use of electricity or its position.</p>
+          <p>Areas with {RULES.fewest} homes or more, in whole hours, moved on once a week. Never one home, its readings, its use of electricity or its position.</p>
           <h2>Where it is</h2>
           <p>In a database in Germany, run for this site by a hosting company. That is outside Nigeria, so it needs your consent at sign-up. Alerts pass through the service of your browser’s maker. Nobody else gets anything, and nothing is sold.</p>
           <h2>Cookies</h2>

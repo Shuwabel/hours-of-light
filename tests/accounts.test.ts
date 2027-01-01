@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, before, beforeEach, test } from 'node:test'
-import { consent, consented, deleteAccount, endSession, exportAccount, logIn, newSession, passwordFault, recover, sessionUser, signUp, tooMany } from '../lib/accounts.ts'
+import { consent, consented, deleteAccount, endSession, exportAccount, logIn, newSession, passwordFault, recover, sessionUser, share, signUp, tooMany } from '../lib/accounts.ts'
 import { cronMatches, hashPassword, newRecoveryCode, passwordMatches } from '../lib/auth.ts'
 import { openEmbedded, type Db } from '../lib/db.ts'
 import { addHome, homeOf, meterOfKey, moveHome, newKey } from '../lib/homes.ts'
@@ -20,6 +20,7 @@ const later = (ms: number) => new Date(now.getTime() + ms)
 // Made up for these tests only.
 const [FIRST, SECOND] = ['louvre-glass-and-rain', 'generator-off-at-nine']
 const form = { email: 'Ada@Example.com ', password: FIRST, adult: true, area: true, abroad: true }
+const exported = async (user: string) => JSON.parse((await Array.fromAsync(exportAccount(db, user))).join(''))
 const join = async (more: Partial<typeof form> = {}) => {
   const r = await signUp(db, { ...form, ...more }, '1.1.1.1', now)
   assert.ok(r.ok, JSON.stringify(r))
@@ -138,7 +139,7 @@ test('people can take their data with them and delete everything', async () => {
   await db.query(`insert into readings values ($1, $2, 220, 218, 222, 1, 200, 3)`, [device, now])
   await db.query(`insert into outages values ($1, $2, $2, true)`, [device, now])
   await consent(db.query, user.id, 'area', false, later(MINUTE))
-  const mine = await exportAccount(db, user.id)
+  const mine = await exported(user.id)
   assert.equal((mine.readings as unknown[]).length, 1)
   assert.equal(mine.consents.length, 4)
   assert.ok(!JSON.stringify(mine).includes('bola') && !/scrypt|recovery/.test(JSON.stringify(mine)))
@@ -167,4 +168,43 @@ test('the scheduler needs its key', () => {
   assert.equal(cronMatches('Bearer only-for-this-test'), true)
   for (const bad of [null, '', 'Bearer ', 'Bearer only-for-this-tesT', 'only-for-this-test']) assert.equal(cronMatches(bad), false)
   delete process.env.CRON_SECRET
+})
+
+test('a stranger cannot lock somebody out', async () => {
+  await join()
+  const email = 'ada@example.com'
+  for (let i = 0; i < 200; i++) await logIn(db, { email, password: SECOND }, '6.6.6.6', now)
+  assert.ok((await logIn(db, { email, password: FIRST }, '1.1.1.1', now)).ok, 'the owner, from another address')
+  // An address typed as an email counts against nobody's address.
+  for (let i = 0; i < 40; i++) await logIn(db, { email: '1.1.1.1', password: SECOND }, `7.7.7.${i}`, now)
+  assert.ok((await logIn(db, { email, password: FIRST }, '1.1.1.1', now)).ok)
+  const [{ n }] = await db.query<{ n: number }>('select count(*)::int as n from attempts')
+  assert.ok(n < 100, `refused tries are not written down: ${n}`)
+})
+
+test('nobody can block the way back in, and it ends the alerts of whoever was inside', async () => {
+  const { user, recovery } = await join()
+  for (let i = 0; i < 100; i++) await recover(db, { email: user.email, code: newRecoveryCode(), password: SECOND }, `8.8.8.${i % 20}`, now)
+  await db.query(`insert into push_subscriptions (endpoint, user_id, p256dh, auth) values ('https://fcm.googleapis.com/x', $1, 'k', 'a')`, [user.id])
+  assert.ok((await recover(db, { email: user.email, code: recovery, password: SECOND }, '1.1.1.1', now)).ok)
+  assert.equal((await db.query('select 1 from push_subscriptions')).length, 0)
+})
+
+test('no longer sharing deletes the hours summed up for the area', async () => {
+  const { user } = await join()
+  const made = await addHome(db, user.id, 'kano/dala', 'B', now)
+  await db.query(`insert into meter_days values ($1, '2026-12-30', $2, $2, 0, 0, 0)`, [made!.device, Array(24).fill(60)])
+  await share(db, user.id, false, now)
+  assert.equal((await db.query('select 1 from meter_days')).length, 0)
+  assert.equal(await consented(db.query, user.id, 'area'), false)
+})
+
+test('a large export comes whole', async () => {
+  const { user } = await join()
+  const made = await addHome(db, user.id, 'kano/dala', 'B', now)
+  await db.query(`insert into readings select $1, m, 220, 220, 220, 1, 200, 3 from generate_series($2::timestamptz - interval '45000 minutes', $2::timestamptz, interval '1 minute') m`, [made!.device, now])
+  const mine = await exported(user.id)
+  assert.equal(mine.readings.length, 45_001)
+  assert.equal(new Set(mine.readings.map((r: { minute: string }) => r.minute)).size, 45_001)
+  assert.equal(mine.account.email, user.email)
 })

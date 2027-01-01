@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   if (input.device !== device) return Response.json({ error: 'this key belongs to another meter' }, { status: 403 })
 
   const result = await checkIn(store, input, now)
-  if (!result.ok) return Response.json({ next: result.next }, { status: 409 })
+  if (!result.ok) return Response.json({ next: result.next }, { status: result.soon ? 429 : 409 })
   await push(store, device, result.alerts)
   return Response.json({ next: result.next })
 }

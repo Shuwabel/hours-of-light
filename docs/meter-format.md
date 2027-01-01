@@ -52,3 +52,6 @@ To check on the device: that minutes without power are absent rather than zero, 
 | 403 | the key belongs to another meter than `device` |
 | 409 | minutes were skipped; go back to `next` |
 | 413 | larger than 64 kB |
+| 429 | a message without new minutes less than 2 seconds after the last one |
+
+Readings are taken up to 60 days back. A meter that was away for longer is told so by `next`; the time before stays unknown.

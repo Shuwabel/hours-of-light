@@ -30,7 +30,7 @@ The demo needs nothing of this page. It is for whoever runs the real app, with a
 npm run setup && npm run build && npm start
 ```
 
-Put a proxy with HTTPS in front that **sets** the header `X-Forwarded-For` itself. The app counts failed sign-ins by it; a proxy that passes on what a visitor sent lets them dodge the count by address. The count by account holds either way.
+Put a proxy with HTTPS in front that adds the visitor's address to `X-Forwarded-For`, as the usual ones do. The app counts failed sign-ins by the last address in that header. Without a proxy a visitor can write anything there and dodge the count by address; the count by account holds either way. Two proxies in a row make everybody look like one visitor: then let the inner one pass the header on unchanged.
 
 ## On Vercel with Supabase
 
