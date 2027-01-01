@@ -31,7 +31,7 @@ export type Status =
 export async function status(db: Db, device: string, now: Date): Promise<Status> {
   const [meter] = await db.query<{ seen_at: Date; volts: number; amps: number; watts: number }>(
     'select seen_at, volts, amps, watts from meters where device = $1', [device])
-  if (!meter) return { state: 'none' }
+  if (!meter?.seen_at) return { state: 'none' }
   const [last] = await db.query<Outage>(
     'select * from outages where device = $1 order by started_at desc limit 1', [device])
   const live = { seenAt: meter.seen_at, volts: meter.volts, amps: meter.amps, watts: meter.watts }

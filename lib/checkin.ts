@@ -82,9 +82,11 @@ export function gaps(from: number, to: number, minutes: number[]): [number, numb
 }
 
 interface MeterRow {
-  seen_at: Date
-  covered_to: Date
+  seen_at: Date | null
+  covered_to: Date | null
   volts_alert: 'low' | 'high' | null
+  volts_low: number
+  volts_high: number
 }
 
 async function save(query: Query, device: string, at: Date, alert: Alert) {
@@ -101,8 +103,9 @@ async function save(query: Query, device: string, at: Date, alert: Alert) {
 export async function checkIn(db: Db, c: CheckIn, now: Date): Promise<CheckInResult> {
   return db.tx(async (query) => {
     const [meter] = await query<MeterRow>(
-      'select seen_at, covered_to, volts_alert from meters where device = $1 for update', [c.device])
-    const known = meter?.covered_to.getTime()
+      'select seen_at, covered_to, volts_alert, volts_low, volts_high from meters where device = $1 for update', [c.device])
+    if (!meter) throw new Error('unknown meter')
+    const known = meter.covered_to?.getTime()
     if (known !== undefined && c.from * 1000 > known && !c.lost) return { ok: false, next: known / 1000 }
 
     if (c.records.length) {
@@ -120,7 +123,7 @@ export async function checkIn(db: Db, c: CheckIn, now: Date): Promise<CheckInRes
     const from = Math.max(known ?? 0, c.from * 1000)
     const to = Math.max(from, c.to * 1000)
     const booted = now.getTime() - c.uptime * 1000
-    const seen = meter?.seen_at.getTime() ?? Infinity
+    const seen = meter.seen_at?.getTime() ?? Infinity
     const missing = gaps(from, to, c.records.map((r) => r[0] * 1000).filter((m) => m >= from))
       // The last check-in and the start-up time are more exact than whole minutes.
       .map(([start, end]): [number, number] => [
@@ -156,13 +159,12 @@ export async function checkIn(db: Db, c: CheckIn, now: Date): Promise<CheckInRes
       alerts.push({ kind: 'offline', title: 'Light stayed on', body: `Only the internet was down, from ${clock(suspect.started_at)}` })
     }
 
-    const [limits] = await query<{ volts_low: number; volts_high: number }>('select volts_low, volts_high from settings')
-    const was = meter?.volts_alert ?? null
+    const was = meter.volts_alert
     const volts = Math.round(c.live.volts)
     // Five volts of slack before an alert clears, so it does not flap around the limit.
     const state =
-      volts < limits.volts_low + (was === 'low' ? 5 : 0) ? 'low'
-      : volts > limits.volts_high - (was === 'high' ? 5 : 0) ? 'high'
+      volts < meter.volts_low + (was === 'low' ? 5 : 0) ? 'low'
+      : volts > meter.volts_high - (was === 'high' ? 5 : 0) ? 'high'
       : null
     if (state && state !== was) {
       const title = state === 'low' ? 'Low voltage' : 'High voltage'
@@ -172,18 +174,14 @@ export async function checkIn(db: Db, c: CheckIn, now: Date): Promise<CheckInRes
         alerts.push({
           kind: 'volts',
           title,
-          body: `${volts} V, limit ${state === 'low' ? limits.volts_low : limits.volts_high} V`,
+          body: `${volts} V, limit ${state === 'low' ? meter.volts_low : meter.volts_high} V`,
         })
       }
     }
     for (const alert of alerts) await save(query, c.device, now, alert)
 
     await query(
-      `insert into meters (device, seen_at, booted_at, covered_to, volts, amps, watts, volts_alert)
-       values ($1,$2,$3,$4,$5,$6,$7,$8)
-       on conflict (device) do update set seen_at = excluded.seen_at, booted_at = excluded.booted_at,
-         covered_to = excluded.covered_to, volts = excluded.volts, amps = excluded.amps,
-         watts = excluded.watts, volts_alert = excluded.volts_alert`,
+      `update meters set seen_at = $2, booted_at = $3, covered_to = $4, volts = $5, amps = $6, watts = $7, volts_alert = $8 where device = $1`,
       [c.device, now, new Date(booted), new Date(to), c.live.volts, c.live.amps, c.live.watts, state],
     )
     return { ok: true, next: to / 1000, alerts }
@@ -191,24 +189,25 @@ export async function checkIn(db: Db, c: CheckIn, now: Date): Promise<CheckInRes
 }
 
 /**
- * Notices a meter that went quiet. Runs every 5 seconds.
+ * Notices the meters that went quiet. Runs every 5 seconds.
  * If this check itself was not running for a while, silence is counted from when it resumed:
  * a server that was off must not report an outage.
  */
-export async function noticeSilence(db: Db, device: string, now: Date): Promise<Alert[]> {
+export async function noticeSilence(db: Db, now: Date): Promise<{ device: string; alert: Alert }[]> {
   return db.tx(async (query) => {
     const [{ resumed_at: resumed }] = await query<{ resumed_at: Date }>(watchSql('$1::timestamptz'), [now])
-
-    const [meter] = await query<MeterRow>('select seen_at from meters where device = $1 for update', [device])
-    if (!meter) return []
-    if (now.getTime() - Math.max(meter.seen_at.getTime(), resumed.getTime()) <= SILENT_AFTER) return []
-    const added = await query(
-      `insert into outages (device, started_at) select $1, $2
-       where not exists (select 1 from outages where device = $1 and ended_at is null)
-       on conflict do nothing returning 1`, [device, meter.seen_at])
-    if (!added.length) return []
-    const alert: Alert = { kind: 'out', title: 'Light is out', body: `Since ${clock(meter.seen_at)}` }
-    await save(query, device, now, alert)
-    return [alert]
+    const limit = new Date(now.getTime() - SILENT_AFTER)
+    if (resumed >= limit) return []
+    // A meter that is checking in right now is passed over: it is not silent.
+    const silent = await query<{ device: string; started_at: Date }>(
+      `with quiet as (
+         select device, seen_at from meters m
+         where seen_at < $1 and not exists (select 1 from outages o where o.device = m.device and o.ended_at is null)
+         for update skip locked)
+       insert into outages (device, started_at) select device, seen_at from quiet
+       on conflict do nothing returning device, started_at`, [limit])
+    const found = silent.map(({ device, started_at }) => ({ device, alert: { kind: 'out', title: 'Light is out', body: `Since ${clock(started_at)}` } as Alert }))
+    for (const { device, alert } of found) await save(query, device, now, alert)
+    return found
   })
 }

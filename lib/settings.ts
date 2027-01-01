@@ -9,10 +9,8 @@ export interface Settings {
   alert_volts: boolean
 }
 
-export async function readSettings(db: Db): Promise<Settings> {
+export async function readSettings(db: Db, device: string): Promise<Settings> {
   const [row] = await db.query<Settings & { tariff: string | null }>(
-    'select tariff, volts_low, volts_high, alert_out, alert_back, alert_volts from settings')
+    'select tariff, volts_low, volts_high, alert_out, alert_back, alert_volts from meters where device = $1', [device])
   return { ...row, tariff: row.tariff === null ? null : Number(row.tariff) }
 }
-
-export const meterId = () => process.env.METER_ID || 'sim-01'

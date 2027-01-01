@@ -16,12 +16,11 @@ export async function exposedTables(db: Db): Promise<string[]> {
 }
 
 /**
- * Has Supabase look for a silent meter every 5 seconds, and call the app only when it finds one.
- * That keeps the app's host almost idle. Running it again replaces the jobs.
+ * Has Supabase look for silent meters every 5 seconds, and call the app only when it finds one,
+ * or when the hourly round is due. That keeps the app's host almost idle. Running it again replaces the jobs.
  * The address and key are kept in Supabase's vault, so the job itself does not show them.
  */
-export async function scheduleTick(db: Db, appUrl: string, secret: string, meter: string): Promise<void> {
-  if (!/^[\w-]{1,64}$/.test(meter)) throw new Error('METER_ID may hold letters, digits, - and _')
+export async function scheduleTick(db: Db, appUrl: string, secret: string): Promise<void> {
   const [has] = await db.query<{ cron: boolean; net: boolean }>(
     `select to_regnamespace('cron') is not null as cron, to_regnamespace('net') is not null as net`)
   if (!has.cron) await db.query('create extension if not exists pg_cron')
@@ -40,11 +39,13 @@ export async function scheduleTick(db: Db, appUrl: string, secret: string, meter
         'Content-Type', 'application/json',
         'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'upnepa_tick_secret')),
       body := '{}'::jsonb,
-      timeout_milliseconds := 15000)
-    from watching, public.meters m
-    where m.device = '${meter}'
-      and greatest(m.seen_at, watching.resumed_at) < now() - interval '${SILENT_AFTER} milliseconds'
-      and not exists (select 1 from public.outages o where o.device = m.device and o.ended_at is null)`])
+      timeout_milliseconds := 55000)
+    from watching
+    where exists (select 1 from public.meters m
+        where m.seen_at < now() - interval '${SILENT_AFTER} milliseconds'
+          and watching.resumed_at < now() - interval '${SILENT_AFTER} milliseconds'
+          and not exists (select 1 from public.outages o where o.device = m.device and o.ended_at is null))
+      or not exists (select 1 from public.jobs j where j.name = 'rollup' and j.ran_at > now() - interval '61 minutes')`])
   // The scheduler never clears its own history, which at this pace would outgrow the readings.
   await db.query('select cron.schedule($1, $2, $3)', ['upnepa-clean-history', '7 * * * *',
     `delete from cron.job_run_details where end_time < now() - interval '6 hours'`])

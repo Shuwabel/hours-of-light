@@ -37,7 +37,16 @@ const ALSO: Record<string, string[]> = {
 /** One line of a CSV file, quotes included. */
 export function cells(line: string): string[] {
   if (!line.includes('"')) return line.split(',')
-  return [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => m[1]?.replaceAll('""', '"') ?? m[2])
+  const found = ['']
+  let quoted = false
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i]
+    if (c === '"' && quoted && line[i + 1] === '"') { found[found.length - 1] += '"'; i++ }
+    else if (c === '"') quoted = !quoted
+    else if (c === ',' && !quoted) found.push('')
+    else found[found.length - 1] += c
+  }
+  return found
 }
 
 export const dataFile = (name: string) => readFileSync(join(process.cwd(), 'data', name), 'utf8')

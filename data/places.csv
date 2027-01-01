@@ -108,6 +108,7 @@ abia/arochukwu/umuzomgbo,Umuzomgbo,village,5.4605,7.8986,,gn:2320311
 abia/arochukwu/utughugwu,Utughugwu,village,5.3972,7.9049,,gn:7073561
 abia/arochukwu/ututu,Ututu,village,5.4206,7.9212,,wd:Q139447541
 abia/bende/ozuitem,Ozuitem,town,5.6453,7.6094,,wd:Q126077557
+abia/bende/world-bank-housing-estate,World Bank Housing Estate,estate,5.6269,7.5239,,nerc
 abia/bende/afia-usu,Afia Usu,village,5.6702,7.6257,,gn:2352253
 abia/bende/afo-ukwu,Afo-Ukwu,village,5.7209,7.6297,,gn:2352216
 abia/bende/agba-akoli,Agba Akoli,village,5.735,7.5941,,gn:7073249
@@ -665,6 +666,7 @@ abia/umuahia-north/umuejehie,Umuejehie,area,5.6482,7.4315,,osm:w872243432
 abia/umuahia-north/umuezeama,Umuezeama,area,5.63,7.4311,,osm:w873125461
 abia/umuahia-north/umungasi,Umungasi,area,5.6082,7.4513,,osm:w874478878
 abia/umuahia-north/umuohu-udume,Umuohu-Udume,area,5.5126,7.5008,,gn:2320379
+abia/umuahia-north/ubani-housing-estate,Ubani Housing Estate,estate,5.5324,7.4924,ugba,nerc
 abia/umuahia-north/ahiaeke-ndume,Ahiaeke Ndume,village,5.5104,7.5291,,gn:7075614
 abia/umuahia-north/ajata-isieke,Ajata-Isieke,village,5.5446,7.5304,,gn:2351459
 abia/umuahia-north/ajata-okwuru,Ajata-Okwuru,village,5.5349,7.5442,,gn:2351458
@@ -7144,6 +7146,10 @@ akwa-ibom/uyo/ukim-idoro,Ukim-Idoro,area,5.0285,7.8733,,wd:Q141841218
 akwa-ibom/uyo/use-offot,Use Offot,area,5.0226,7.9711,,wd:Q141859437
 akwa-ibom/uyo/uyo-offot,Uyo Offot,area,5.0225,7.9711,,wd:Q141859354
 akwa-ibom/uyo/akpasak-estate,Akpasak Estate,estate,4.981,7.984,,osm:w605674638
+akwa-ibom/uyo/ewet-housing-estate,Ewet Housing Estate,estate,5.0252,7.9463,ewet,nerc
+akwa-ibom/uyo/federal-housing-estate,Federal Housing Estate,estate,5.0322,7.9248,iboko,nerc
+akwa-ibom/uyo/shelter-afrique-estate,Shelter Afrique Estate,estate,5.0109,7.8388,,nerc
+akwa-ibom/uyo/uyeh-estate,Uyeh Estate,estate,5.0109,7.8388,,nerc
 akwa-ibom/uyo/anan-ikono,Anan Ikono,village,5.0039,7.8444,,wd:Q141851434
 akwa-ibom/uyo/ediene,Ediene,village,5.0222,7.8519,,gn:2344031
 akwa-ibom/uyo/ifa-ikot-abia-ntuen,Ifa Ikot Abia Ntuen,village,4.9625,7.9811,,wd:Q141852241
@@ -7420,6 +7426,7 @@ anambra/ihiala/uruobo-okija,Uruobo-Okija,village,5.9003,6.8431,,wd:Q33510813
 anambra/njikoka/abagana,Abagana,town,6.1833,6.9833,,wd:Q89380599
 anambra/njikoka/enugwu-ukwu,Enugwu-Ukwu,town,6.1709,7.0045,,osm:n501438883
 anambra/njikoka/nimo,Nimo,town,6.1574,6.988,,wd:Q122511953
+anambra/njikoka/ngozika-estate,Ngozika Estate,estate,6.22,7.0111,,nerc
 anambra/njikoka/enuagu,Enuagu,village,6.1945,7.0183,,wd:Q129367657
 anambra/njikoka/enugu-agidi,Enugu-Agidi,village,6.22,7.0111,,gn:2343277
 anambra/njikoka/enugu-ukwu,Enugu-Ukwu,village,6.1714,7.0053,,wd:Q33435401
@@ -7757,6 +7764,8 @@ bauchi/bauchi/sabon-kaura,Sabon Kaura,area,10.2891,9.7827,,osm:w1089580994
 bauchi/bauchi/shadowanka,Shadowanka,area,10.3369,9.8143,,gn:2323430
 bauchi/bauchi/sir-abubakar-tafawa-balewa-tomb,Sir Abubakar Tafawa Balewa Tomb,area,10.3176,9.8196,,wd:Q120500478
 bauchi/bauchi/southern-region,Southern Region,area,10.306,9.8404,,wd:Q65118969
+bauchi/bauchi/tafawa-balewa-estate,Tafawa Balewa Estate,estate,10.3148,9.8454,yakoba,nerc
+bauchi/bauchi/unity-estate,Unity Estate,estate,10.3303,9.785,,nerc
 bauchi/bauchi/anguwan-dirti,Anguwan Dirti,village,9.9835,9.7731,,gn:2349876
 bauchi/bauchi/badagari,Badagari,village,10.0394,9.735,,gn:2348397
 bauchi/bauchi/bagali,Bagali,village,10.2661,10.0244,,gn:2348300
@@ -16076,6 +16085,7 @@ benue/makurdi/gide,Gide,area,7.7693,8.5172,,gn:9915501
 benue/makurdi/kubeli,Kubeli,area,7.7608,8.5712,,gn:2333742
 benue/makurdi/makurdi-north,Makurdi North,area,7.7493,8.5508,,gn:2331138
 benue/makurdi/walmayo,Walmayo,area,7.7309,8.5431,,gn:2319268
+benue/makurdi/bhd-eskay-estate,Bhd Eskay Estate,estate,7.7313,8.5384,walmayo,nerc
 benue/makurdi/aaregh,Aaregh,village,7.7507,8.4012,,gn:9498451
 benue/makurdi/abagi,Abagi,village,7.6556,8.4319,,gn:6852732
 benue/makurdi/achin,Achin,village,7.7373,8.481,,gn:9507358
@@ -25467,6 +25477,9 @@ cross-river/calabar-municipal/ikot-ansa,Ikot Ansa,area,5.0034,8.3371,,gn:2338160
 cross-river/calabar-municipal/ikot-efana-nkpa,Ikot Efana Nkpa,area,5.0376,8.355,,osm:n501484644
 cross-river/calabar-municipal/ishie-town,Ishie Town,area,4.9936,8.3372,,gn:6915258
 cross-river/calabar-municipal/summit-hills,Summit Hills,area,5.0312,8.3337,,wd:Q17109342
+cross-river/calabar-municipal/federal-housing-estate,Federal Housing Estate,estate,4.9796,8.3374,ishie-town,nerc
+cross-river/calabar-municipal/lemna-estate,Lemna Estate,estate,4.9796,8.3374,ishie-town,nerc
+cross-river/calabar-municipal/state-housing-estate,State Housing Estate,estate,4.9796,8.3374,ishie-town,nerc
 cross-river/calabar-south/anantigha,Anantigha,town,4.9179,8.3253,,osm:n10622103437
 cross-river/calabar-south/eniong-abatim,Eniong Abatim,town,4.9449,8.3264,,wd:Q124803169
 cross-river/calabar-south/atimbo,Atimbo,area,4.9471,8.3878,,osm:n501494315
@@ -27877,7 +27890,9 @@ delta/warri-south/ugborikoko,Ugborikoko,area,5.5371,5.7645,,osm:n501340239
 delta/warri-south/ugboroke,Ugboroke,area,5.5469,5.7537,,wd:Q139494162
 delta/warri-south/ugbuwague,Ugbuwague,area,5.5229,5.7176,,gn:2320843
 delta/warri-south/ugbuwangue,Ugbuwangue,area,5.5285,5.7155,,osm:r12101265
+delta/warri-south/bendel-estate,Bendel Estate,estate,5.5371,5.7645,ugborikoko,nerc
 delta/warri-south/edjeba-estate,Edjeba Estate,estate,5.5372,5.735,ejeba,osm:r12126058
+delta/warri-south/isoko-estate,Isoko Estate,estate,5.5371,5.7645,ugborikoko,nerc
 delta/warri-south/aja-etan,Aja-Etan,village,5.557,5.69,,osm:n12645861482
 delta/warri-south/ajademadema,Ajademadema,village,5.5356,5.6674,,gn:7028010
 delta/warri-south/ajademadema-warri-island,Ajademadema Warri Island,village,5.5346,5.6682,,osm:n501497945
@@ -29346,6 +29361,8 @@ edo/orhionmwon/wiri-ale,Wiri-Ale,village,6.3525,6.2335,,gn:7504993
 edo/ovia-north-east/okada,Okada,town,6.7327,5.3899,,osm:n501454812
 edo/ovia-north-east/oluku,Oluku,town,6.4497,5.597,,osm:n501519405
 edo/ovia-north-east/uhogua,Uhogua,town,6.65,5.6167,,wd:Q111938369
+edo/ovia-north-east/igbinedion-estate,Igbinedion Estate,estate,6.7327,5.3899,okada,nerc
+edo/ovia-north-east/iguosa-estate,Iguosa Estate,estate,6.7327,5.3899,okada,nerc
 edo/ovia-north-east/iguosa-housing-estate,Iguosa Housing Estate,estate,6.4475,5.6008,oluku,osm:w30814530
 edo/ovia-north-east/abiala,Abiala,village,6,5.3167,,gn:2352913
 edo/ovia-north-east/abilogun,Abilogun,village,5.9532,5.3336,,gn:11121659
@@ -30163,6 +30180,7 @@ enugu/enugu-east/garden-estate,Garden Estate,estate,6.4788,7.5286,abakpa,osm:w24
 enugu/enugu-east/green-roof-estate,Green Roof Estate,estate,6.4724,7.483,trans-ekulu,osm:w241649181
 enugu/enugu-east/harmony-estate,Harmony Estate,estate,6.487,7.5405,abakpa-phase-2,osm:w1430936083
 enugu/enugu-east/network-estate,Network Estate,estate,6.5592,7.5178,,osm:w613857938
+enugu/enugu-east/sunrise-estate,Sunrise Estate,estate,6.4754,7.5851,emene,nerc
 enugu/enugu-east/akpawfu,Akpawfu,village,6.5333,7.6333,,wd:Q4701578
 enugu/enugu-east/ama-awji,Ama-Awji,village,6.5168,7.5209,,gn:6856238
 enugu/enugu-east/effokwo,Effokwo,village,6.5747,7.5417,,osm:n501514061
@@ -30193,11 +30211,14 @@ enugu/enugu-north/okwonjo-ngwo,Okwonjo-Ngwo,area,6.4525,7.4472,,osm:w273509984
 enugu/enugu-north/secreteriat,Secreteriat,area,6.4433,7.4862,,osm:n13172434258
 enugu/enugu-north/coal-city-garden-estate,Coal City Garden Estate,estate,6.4484,7.4891,okpara,osm:w240553384
 enugu/enugu-north/ebeano-housing-estate,Ebeano Housing Estate,estate,6.4566,7.511,82-division-army-barracks,osm:w241653723
+enugu/enugu-north/gburugburu-estate,Gburugburu Estate,estate,6.4497,7.5137,independence-layout,nerc
+enugu/enugu-north/golf-estate,Golf Estate,estate,6.448,7.5018,ogui,nerc
 enugu/enugu-north/nonyelum-estate,Nonyelum Estate,estate,6.4567,7.524,new-haven-layout,osm:w241654363
 enugu/enugu-north/nwandu-estate,Nwandu Estate,estate,6.4549,7.5257,new-haven-layout,osm:w267617003
 enugu/enugu-north/unachukwu-estate,Unachukwu Estate,estate,6.4559,7.5255,new-haven-layout,osm:w267617183
 enugu/enugu-north/unity-estate,Unity Estate,estate,6.421,7.5164,maryland,osm:w240559038
 enugu/enugu-north/victory-estate,Victory Estate,estate,6.4325,7.5121,obiagu,osm:n2460131394
+enugu/enugu-north/zoo-estate,Zoo Estate,estate,6.4497,7.5137,independence-layout,nerc
 enugu/enugu-south/achara,Achara,area,6.4176,7.4804,,osm:n13170463399
 enugu/enugu-south/agbani,Agbani,area,6.3994,7.4861,,osm:n13172378168
 enugu/enugu-south/akwuke,Akwuke,area,6.3832,7.476,,osm:w273509925
@@ -30707,34 +30728,44 @@ fct/abuja-municipal/wuye-district,Wuye District,area,9.0498,7.4425,,osm:n8337402
 fct/abuja-municipal/yanyan,Yanyan,area,9.025,7.5755,,gn:2590348
 fct/abuja-municipal/zoge-village-abuja,Zoge Village Abuja,area,9.0723,7.4913,,wd:Q141063748
 fct/abuja-municipal/zokutu-village-abuja,Zokutu Village Abuja,area,9.0723,7.4913,,wd:Q141063922
+fct/abuja-municipal/abacha-estate,Abacha Estate,estate,9.0706,7.4675,wuse,nerc
+fct/abuja-municipal/algamji-estate,Algamji Estate,estate,9.0603,7.4237,jabi,nerc
+fct/abuja-municipal/alongin-estate,Alongin Estate,estate,9.0603,7.4237,jabi,nerc
 fct/abuja-municipal/basic-estate-lokogoma,"Basic Estate, Lokogoma",estate,8.9661,7.4737,wumba,osm:w662282646
 fct/abuja-municipal/bilaad-estate,Bilaad Estate,estate,9.0609,7.425,jabi,osm:w1495479751
 fct/abuja-municipal/bua-estate,BUA Estate,estate,9.0896,7.4177,kado-district,osm:w560215445
 fct/abuja-municipal/cosgrove-estate,Cosgrove Estate,estate,9.1041,7.4772,residence-of-the-british-high-commissioner,osm:w1441756550
+fct/abuja-municipal/dalhatu-estate,Dalhatu Estate,estate,9.0706,7.4675,wuse,nerc
 fct/abuja-municipal/dme-estates,DME Estates,estate,9.0123,7.4354,brains-and-hammers-games-village,osm:w1207250016
+fct/abuja-municipal/efab-estate,Efab Estate,estate,9.0603,7.4237,jabi,nerc
 fct/abuja-municipal/efab-global-estate,Efab Global Estate,estate,9.0447,7.3926,gidan-nbora,osm:w543955444
 fct/abuja-municipal/efab-sun-city-estate,Efab Sun City Estate,estate,8.9366,7.4946,pigwa,osm:w887854446
 fct/abuja-municipal/fcda-housing-estate-site-1,"Fcda Housing Estate, Site 1",estate,9.0243,7.4846,gerki,osm:r12214177
 fct/abuja-municipal/gaduwa-estate,Gaduwa Estate,estate,9.0046,7.4658,dirimi-sabo,osm:n14024364216
 fct/abuja-municipal/gold-court-estate,Gold Court Estate,estate,9.1055,7.4503,jahi,osm:w1484022953
 fct/abuja-municipal/gwarinpa-federal-housing,Gwarinpa Federal Housing,estate,9.1099,7.4042,tungan-sarkin,wd:Q138972296
+fct/abuja-municipal/imani-estate,Imani Estate,estate,9.0845,7.4917,maitama,nerc
 fct/abuja-municipal/ivory-crown-estate,Ivory Crown Estate,estate,8.9887,7.4943,dutsekpa,osm:w1049219329
 fct/abuja-municipal/ivory-crown-estate-apo,"Ivory Crown Estate, Apo",estate,8.989,7.4951,dutsekpa,osm:n14338191468
+fct/abuja-municipal/jew-estate,Jew Estate,estate,9.0534,7.5276,asokoro,nerc
 fct/abuja-municipal/kabusa-gardens-estate,Kabusa Gardens Estate,estate,8.965,7.4387,galadimawa,osm:w701173098
 fct/abuja-municipal/karu-estate,Karu Estate,estate,9.0248,7.5871,paputache,osm:w1132011788
 fct/abuja-municipal/living-faith-chuurch-trademore-estate,Living Faith Chuurch Trademore Estate,estate,8.9556,7.3758,lugbe,osm:w1121645933
 fct/abuja-municipal/maccido-royal-estate,Maccido Royal Estate,estate,8.9889,7.4191,galadimawa-village,osm:w172204339
 fct/abuja-municipal/naf-valley-estate,NAF Valley Estate,estate,9.0425,7.5494,kugbo,osm:w882832494
+fct/abuja-municipal/obansanjo-estate,Obansanjo Estate,estate,9.0131,7.4813,garki,nerc
 fct/abuja-municipal/patnasonic-estate,Patnasonic Estate,estate,9.0428,7.3962,gidan-nbora,osm:w543954393
 fct/abuja-municipal/prince-and-princess-estate,Prince And Princess Estate,estate,9.0091,7.4596,durumi-district,osm:n14024356487
 fct/abuja-municipal/river-park-estate,River Park Estate,estate,8.98,7.3406,cbn-quaters-lugbe-phase-2,osm:w1531261741
 fct/abuja-municipal/royal-anchor-estate,Royal Anchor Estate,estate,9.0147,7.4271,karonmajigi,osm:w1207249999
 fct/abuja-municipal/same-global-housing-estate,Same Global Housing Estate,estate,8.9687,7.441,galadimawa,osm:w701173099
+fct/abuja-municipal/shell-estate,Shell Estate,estate,9.0845,7.4917,maitama,nerc
 fct/abuja-municipal/sigma-estate,Sigma Estate,estate,9.0635,7.4294,jabi,osm:w1495479753
 fct/abuja-municipal/southern-bridge-estate,Southern Bridge Estate,estate,9.0474,7.413,dakibiyu-district,osm:n14024422940
 fct/abuja-municipal/spring-meadows-estate,Spring Meadows Estate,estate,8.9637,7.4944,mgbuka,osm:w709711930
 fct/abuja-municipal/sub-urban-rock-estate,Sub urban rock Estate,estate,9.0628,7.3878,gidan-nbora,osm:n14266586001
 fct/abuja-municipal/sunnyvale-estate,SunnyVale Estate,estate,8.9858,7.4418,galadimawa,osm:w1287033960
+fct/abuja-municipal/tinubu-estate,Tinubu Estate,estate,9.0534,7.5276,asokoro,nerc
 fct/abuja-municipal/trademore-estate,Trademore Estate,estate,8.9758,7.4888,dutsekpa,osm:w1382348626
 fct/abuja-municipal/voice-of-nigeria-estate,Voice Of Nigeria Estate,estate,8.9681,7.3685,lugbe,osm:n14024364107
 fct/abuja-municipal/woodfield-estate,Woodfield Estate,estate,9.0617,7.4256,jabi,osm:w1495479752
@@ -30840,7 +30871,9 @@ fct/bwari/shishipe,Shishipe,area,9.1618,7.5202,,osm:n501456397
 fct/bwari/tudun-danzaria,Tudun Danzaria,area,9.12,7.46,,wd:Q139077418
 fct/bwari/yayidna,Yayidna,area,9.12,7.43,,wd:Q139076545
 fct/bwari/aso-grove-estate,Aso Grove Estate,estate,9.1032,7.5014,alpines,osm:w794633718
+fct/bwari/dantata-estate,Dantata Estate,estate,9.1527,7.3411,kubwa,nerc
 fct/bwari/exsa-estate,Exsa Estate,estate,9.105,7.497,alpines,osm:r13457181
+fct/bwari/mal-global-estate,Mal Global Estate,estate,9.2021,7.3994,balogun-okharle,nerc
 fct/bwari/sagama-orchids-estate,Sagama Orchids Estate,estate,9.1242,7.3909,dutsen-alhaji,osm:n14024356453
 fct/bwari/baban-rafi,Baban-Rafi,village,9.2993,7.5869,,gn:10642996
 fct/bwari/barangoni-villege-abuja,Barangoni villege abuja,village,9.202,7.399,,wd:Q140137595
@@ -31561,6 +31594,7 @@ gombe/kwami/maleri,Maleri,town,10.5418,11.4234,,osm:n501414441
 gombe/kwami/mallam-sidi,Mallam Sidi,town,10.4682,11.2936,,osm:n501501539
 gombe/kwami/wuro-dole,Wuro Dole,town,10.3833,11.2556,,osm:n501521436
 gombe/kwami/new-investmet-quaters,New Investmet Quaters,area,10.3348,11.1284,,osm:w1206067385
+gombe/kwami/tunfure-estate,Tunfure Estate,estate,10.383,11.2066,gombe,nerc
 gombe/kwami/anchau,Anchau,village,10.5498,11.0097,,gn:2349952
 gombe/kwami/azume,Azume,village,10.4686,11.2853,,osm:n501517414
 gombe/kwami/barde,Barde,village,10.3692,10.9872,,gn:2347652
@@ -34565,6 +34599,7 @@ kaduna/kaduna-south/tudun-ilu,Tudun Ilu,area,10.5126,7.4215,,osm:w768246697
 kaduna/kaduna-south/tudun-nupawa,Tudun Nupawa,area,10.5144,7.4185,,osm:n2986619510
 kaduna/kaduna-south/tudun-wada,Tudun Wada,area,10.5122,7.4124,,gn:2321641
 kaduna/kaduna-south/unguwan-muazu-kaduna,"Unguwan Muazu, Kaduna",area,10.4905,7.398,,wd:Q133189472
+kaduna/kaduna-south/shagari-estate,Shagari Estate,estate,10.4834,7.4348,barnawa,nerc
 kaduna/kagarko/sabon-wuse,Sabon Wuse,town,9.3342,7.2611,,gn:10182387
 kaduna/kagarko/kenyi,Kenyi,area,9.5513,7.928,,osm:w1109119440
 kaduna/kagarko/kenyi-2,Kenyi,area,9.5241,7.9278,,osm:w1383793394
@@ -36629,6 +36664,7 @@ kano/fagge/sabon-gari,Sabon Gari,area,12.0185,8.5382,,osm:n2974797975
 kano/fagge/sabon-gari-west,Sabon Gari West,area,12.0206,8.5316,,osm:n2974797974
 kano/fagge/yammata,Yammata,area,12.062,8.4763,,osm:n7503343713
 kano/fagge/zangeru,Zangeru,area,12.0279,8.5261,,osm:n2974797988
+kano/fagge/foutain-estate,Foutain Estate,estate,12.0619,8.5442,jaba,nerc
 kano/fagge/yakudima-estate,Yakudima Estate,estate,12.0325,8.5225,custom-officers-mess,osm:n2990890931
 kano/gabasawa/tahade,Tahade,town,12.1792,8.9125,,osm:n7503444194
 kano/gabasawa/zakirai,Zakirai,town,12.1003,8.8852,,gn:2317897
@@ -37542,6 +37578,7 @@ kano/kumbotso/unguwar-yan-awaki,Unguwar Yan Awaki,area,11.9441,8.5747,,osm:n2994
 kano/kumbotso/yan-kusa,Yan Kusa,area,11.916,8.4883,,gn:2318328
 kano/kumbotso/yan-lemo,Yan Lemo,area,11.9256,8.5464,,osm:n2994124124
 kano/kumbotso/zara-unguwan-dawa,Zara Unguwan Dawa,area,11.9269,8.6077,,osm:n2994124126
+kano/kumbotso/danladi-nasidi-housing-estate,Danladi Nasidi Housing Estate,estate,11.9486,8.6174,mariri,nerc
 kano/kumbotso/chalawa,Chalawa,village,11.8831,8.4574,,gn:7065509
 kano/kumbotso/chalawa-2,Chalawa,village,11.9069,8.4217,,osm:n501488773
 kano/kumbotso/dulo,Dulo,village,11.9395,8.6151,,osm:n7503372392
@@ -38438,6 +38475,7 @@ kano/tarauni/waje,Waje,area,11.9725,8.545,,gn:2592333
 kano/tarauni/walawai,Walawai,area,11.959,8.5812,,osm:n2974797985
 kano/tarauni/yan-awaki,Yan Awaki,area,11.9466,8.5689,,osm:n2994124123
 kano/tarauni/yar-akwa,Yar Akwa,area,11.9404,8.5598,,osm:n2994124125
+kano/tarauni/royal-city-estate,Royal City Estate,estate,11.9543,8.5463,karkasara,nerc
 kano/tofa/tofa,Tofa,town,12.0579,8.2731,,gn:2322040
 kano/tofa/yar-kasuwa,Yar Kasuwa,town,12.0578,8.2733,,osm:n7501082973
 kano/tofa/bugai,Bugai,village,12.0442,8.3175,,osm:n7501082971
@@ -43401,6 +43439,7 @@ kogi/yagba-west/okoto,Okoto,village,8.2726,5.5743,,gn:12326389
 kogi/yagba-west/okunron,Okunron,village,8.2833,5.45,,osm:n501524200
 kogi/yagba-west/omi,Omi,village,8.2155,5.6342,,gn:2326260
 kogi/yagba-west/sanlu,Sanlu,village,8.4823,5.484,,osm:n501498657
+kwara/asa/mandate-estate,Mandate Estate,estate,8.3854,4.4616,,nerc
 kwara/asa/aba-yawu,Aba Yawu,village,8.4079,4.5886,,wd:Q110907807
 kwara/asa/abemi,Abemi,village,8.748,4.2237,,gn:13449298
 kwara/asa/abemi-2,Abemi,village,8.7814,4.2172,,gn:2352950
@@ -44658,6 +44697,7 @@ kwara/ilorin-south/oko-olowo,Oko-Olowo,area,8.5306,4.4853,,gn:12220044
 kwara/ilorin-south/onikonga,Onikonga,area,8.4669,4.5918,,gn:12502101
 kwara/ilorin-south/sobe-rock,Sobe Rock,area,8.5612,4.5489,,wd:Q110968661
 kwara/ilorin-south/tolo-tolo,Tolo Tolo,area,8.5393,4.4967,,wd:Q110907622
+kwara/ilorin-south/oloje-estate,Oloje Estate,estate,8.5161,4.4826,ogidi,nerc
 kwara/ilorin-south/abelu,Abelu,village,8.4162,4.7042,,gn:12501933
 kwara/ilorin-south/adalawo,Adalawo,village,8.5484,4.4862,,gn:12220045
 kwara/ilorin-south/afeyin-odo,Afeyin-Odo,village,8.4981,4.6739,,gn:12501930
@@ -45637,9 +45677,21 @@ lagos/alimosho/orile,Orile,area,6.6333,3.3,,gn:2325764
 lagos/alimosho/rosellas-amusement-parks,Rosellas Amusement parks,area,6.5665,3.2522,,wd:Q113486557
 lagos/alimosho/subero-oje,Subero Oje,area,6.6447,3.2664,,gn:10419299
 lagos/alimosho/suberu-oje,Suberu Oje,area,6.6667,3.2667,,gn:2322828
+lagos/alimosho/coker-estate,Coker Estate,estate,6.6083,3.3032,akowonjo,nerc
 lagos/alimosho/fha-estate,FHA Estate,estate,6.5653,3.2457,rosellas-amusement-parks,gn:10418732
 lagos/alimosho/grace-land-estate,Grace Land Estate,estate,6.5873,3.2761,oduwole,osm:w1566818915
 lagos/alimosho/high-castle-estate-ipaja,"High Castle Estate, Ipaja",estate,6.6067,3.2624,akinyele,osm:w1262193738
+lagos/alimosho/hillitop-estate,Hillitop Estate,estate,6.6083,3.3032,akowonjo,nerc
+lagos/alimosho/idera-estate,Idera Estate,estate,6.6083,3.3032,akowonjo,nerc
+lagos/alimosho/kuidrat-estate,Kuidrat Estate,estate,6.6479,3.3046,abule-egba,nerc
+lagos/alimosho/manacola-estate,Manacola Estate,estate,6.6479,3.3046,abule-egba,nerc
+lagos/alimosho/maplewood-estate,Maplewood Estate,estate,6.6479,3.3046,abule-egba,nerc
+lagos/alimosho/omotoye-estate,Omotoye Estate,estate,6.6083,3.3032,akowonjo,nerc
+lagos/alimosho/opic-estate,Opic Estate,estate,6.5726,3.2888,isheri-olofin,nerc
+lagos/alimosho/seliat-estate,Seliat Estate,estate,6.6083,3.3032,akowonjo,nerc
+lagos/alimosho/tinubu-estate,Tinubu Estate,estate,6.5726,3.2888,isheri-olofin,nerc
+lagos/alimosho/williams-estate,Williams Estate,estate,6.6083,3.3032,akowonjo,nerc
+lagos/alimosho/yusuf-estate,Yusuf Estate,estate,6.6479,3.3046,abule-egba,nerc
 lagos/amuwo-odofin/festac,Festac,town,6.4683,3.2839,,osm:n6295450969
 lagos/amuwo-odofin/mile-2,Mile 2,town,6.4588,3.3134,,osm:n14165428102
 lagos/amuwo-odofin/abule-ado,Abule Ado,area,6.4526,3.245,,gn:10418711
@@ -45992,6 +46044,7 @@ lagos/eti-osa/chevyview-estate,Chevyview Estate,estate,6.4437,3.527,chevron,osm:
 lagos/eti-osa/cooplag-gardens-lekki,Cooplag Gardens Lekki,estate,6.4295,3.5726,okunaja,osm:w787296091
 lagos/eti-osa/cowrie-creek-estate,Cowrie Creek Estate,estate,6.4521,3.4947,kaplan-shortlet,osm:w785691858
 lagos/eti-osa/crown-estate,Crown Estate,estate,6.4656,3.6473,sangotedo,osm:w732547184
+lagos/eti-osa/dideolu-estate,Dideolu Estate,estate,6.43,3.426,victoria-island,nerc
 lagos/eti-osa/divine-homes-estate,Divine Homes Estate,estate,6.4787,3.579,unity-homes,osm:w1547341948
 lagos/eti-osa/dolphin-estate,Dolphin Estate,estate,6.4587,3.4167,igbo,osm:n14161700676
 lagos/eti-osa/eleganza-gardens,Eleganza Gardens,estate,6.4598,3.5584,ikota,osm:w629564844
@@ -46024,6 +46077,7 @@ lagos/eti-osa/oba-adeyinka-estate,Oba Adeyinka Estate,estate,6.4359,3.4757,mobol
 lagos/eti-osa/ocean-bay-estate,Ocean Bay Estate,estate,6.4293,3.5519,lafiaji-community,osm:w787296073
 lagos/eti-osa/ocean-palm-estate,Ocean Palm Estate,estate,6.4712,3.6198,olokonla,osm:w988261507
 lagos/eti-osa/ocean-parade-estate,Ocean Parade Estate,estate,6.4665,3.4448,banana-island,osm:w604051531
+lagos/eti-osa/olori-mojisola-estate,Olori Mojisola Estate,estate,6.4523,3.4281,ikoyi,nerc
 lagos/eti-osa/oniru-estate,Oniru Estate,estate,6.4243,3.4456,victoria-island-annex,osm:w152407759
 lagos/eti-osa/oriola-fagbeyiro-estate,Oriola Fagbeyiro Estate,estate,6.4716,3.565,ajah,osm:w1444105668
 lagos/eti-osa/osborne-foreshore-estate,Osborne Foreshore Estate,estate,6.4651,3.4252,residence-of-the-us-consul-general,osm:w773557386
@@ -46132,6 +46186,11 @@ lagos/ifako-ijaiye/wasimi-ojokoro,Wasimi Ojokoro,area,6.6622,3.2953,,gn:2566703
 lagos/ifako-ijaiye/wasimi-aiyetoro,Wasimi-Aiyetoro,area,6.6836,3.2675,,wd:Q109909519
 lagos/ifako-ijaiye/adfarm-estate,Adfarm Estate,estate,6.6821,3.2735,akinde,osm:w447020759
 lagos/ifako-ijaiye/beckley-estate,Beckley Estate,estate,6.6575,3.2974,jibowu,osm:w4945970
+lagos/ifako-ijaiye/county-estate,County Estate,estate,6.6403,3.3314,ifako-agege,nerc
+lagos/ifako-ijaiye/dideolu-estate,Dideolu Estate,estate,6.6326,3.3408,ogba,nerc
+lagos/ifako-ijaiye/ijaiye-housing-estate,Ijaiye Housing Estate,estate,6.6326,3.3408,ogba,nerc
+lagos/ifako-ijaiye/ijaiye-medium-estate,Ijaiye Medium Estate,estate,6.6326,3.3408,ogba,nerc
+lagos/ifako-ijaiye/lsdpc-estate,Lsdpc Estate,estate,6.6326,3.3408,ogba,nerc
 lagos/ifako-ijaiye/runsewe-estate,Runsewe Estate,estate,6.6633,3.2923,ifako-ijaiye,osm:w442507872
 lagos/ikeja/ikeja,Ikeja,city,6.6016,3.3516,,osm:n501540907
 lagos/ikeja/eyo-esu,Eyo-Esu,town,6.6072,3.3368,,wd:Q108303779
@@ -46157,11 +46216,22 @@ lagos/ikeja/opebi,Opebi,area,6.5893,3.3619,,osm:n14178015856
 lagos/ikeja/oregun,Oregun,area,6.601,3.3645,,osm:n501514506
 lagos/ikeja/oshosun,Oshosun,area,6.591,3.3762,,osm:n501479339
 lagos/ikeja/res1,Res1,area,6.6116,3.3559,,osm:w1176583274
+lagos/ikeja/adeoni-estate,Adeoni Estate,estate,6.6416,3.3685,ojodu-berger,nerc
 lagos/ikeja/alfred-garden-estate,Alfred Garden Estate,estate,6.5903,3.3718,olusosun,osm:w742228363
 lagos/ikeja/cornerstone-construction-estate,Cornerstone Construction Estate,estate,6.6202,3.3622,alausa,osm:w747457387
 lagos/ikeja/g-cappa-estate,G. Cappa Estate,estate,6.5787,3.3618,maryland,osm:w136430379
 lagos/ikeja/idiroko-estate,Idiroko Estate,estate,6.5631,3.3651,onigbongbo,osm:w8064881
+lagos/ikeja/ismail-estate,Ismail Estate,estate,6.5704,3.3641,onigbongbo,nerc
+lagos/ikeja/joel-odumosu-estate,Joel Odumosu Estate,estate,6.6016,3.3516,411-studio,nerc
+lagos/ikeja/justice-g-b-a-coker-estate,Justice G B A Coker Estate,estate,6.6208,3.3611,alausa,nerc
 lagos/ikeja/mko-abiola-gardens,M.K.O Abiola Gardens,estate,6.623,3.3609,alausa,osm:w747457384
+lagos/ikeja/minimah-estate,Minimah Estate,estate,6.6016,3.3516,411-studio,nerc
+lagos/ikeja/morgan-estate,Morgan Estate,estate,6.6443,3.3641,ojodu,nerc
+lagos/ikeja/odutola-estate,Odutola Estate,estate,6.6016,3.3516,411-studio,nerc
+lagos/ikeja/omole-estate,Omole Estate,estate,6.6016,3.3516,411-studio,nerc
+lagos/ikeja/peace-estate,Peace Estate,estate,6.6016,3.3516,411-studio,nerc
+lagos/ikeja/royal-standard-estate,Royal Standard Estate,estate,6.623,3.3609,alausa,nerc
+lagos/ikeja/shonibare-estate,Shonibare Estate,estate,6.5771,3.3662,maryland,nerc
 lagos/ikorodu/ikorodu,Ikorodu,city,6.6191,3.5041,,osm:n501483970
 lagos/ikorodu/abosan,Abosan,area,6.5722,3.5184,,gn:2349104
 lagos/ikorodu/agunfoye,Agunfoye,area,6.5667,3.55,,gn:2351727
@@ -46197,11 +46267,22 @@ lagos/ikorodu/ologode,Ologode,area,6.6169,3.4683,,osm:n501440142
 lagos/ikorodu/oreta,Oreta,area,6.5323,3.523,,osm:n501393368
 lagos/ikorodu/ososun,Ososun,area,6.5509,3.4842,,gn:2566660
 lagos/ikorodu/tapa,Tapa,area,6.65,3.45,,gn:2322430
+lagos/ikorodu/alogba-estate,Alogba Estate,estate,6.5414,3.4849,ilemere,nerc
 lagos/ikorodu/ayangburen-jubilee-estate,Ayangburen Jubilee Estate,estate,6.6352,3.5153,glory-garden,osm:w745773517
 lagos/ikorodu/egbin-housing-estate,Egbin Housing Estate,estate,6.5669,3.6005,,osm:w746008855
+lagos/ikorodu/elepe-royal-estate,Elepe Royal Estate,estate,6.6191,3.5041,alaru,nerc
+lagos/ikorodu/fishfarm-estate,Fishfarm Estate,estate,6.6191,3.5041,alaru,nerc
+lagos/ikorodu/green-leaf-estate,Green Leaf Estate,estate,6.6191,3.5041,alaru,nerc
 lagos/ikorodu/his-glory-estate,His Glory Estate,estate,6.6379,3.5159,glory-garden,osm:w778625548
+lagos/ikorodu/igbo-oluwo-estate,Igbo Oluwo Estate,estate,6.6191,3.5041,alaru,nerc
+lagos/ikorodu/jubilee-estate,Jubilee Estate,estate,6.6191,3.5041,alaru,nerc
+lagos/ikorodu/low-cost-estate,Low Cost Estate,estate,6.6191,3.5041,alaru,nerc
 lagos/ikorodu/oba-adeborua-housing-estate,Oba Adeborua Housing Estate,estate,6.5641,3.5363,ilado-ogunu,osm:w743165522
+lagos/ikorodu/progress-estate,Progress Estate,estate,6.6012,3.6218,,nerc
+lagos/ikorodu/shagari-estate,Shagari Estate,estate,6.6191,3.5041,alaru,nerc
 lagos/ikorodu/solebo-estate,Solebo Estate,estate,6.6039,3.5029,odogunyan,osm:w448349338
+lagos/ikorodu/solomade-estate,Solomade Estate,estate,6.6191,3.5041,alaru,nerc
+lagos/ikorodu/valley-view-estate,Valley View Estate,estate,6.6191,3.5041,alaru,nerc
 lagos/ikorodu/abule-eko,Abule-Eko,village,6.5837,3.5951,,osm:n501395906
 lagos/ikorodu/agbaku,Agbaku,village,6.65,3.5833,,osm:n501397491
 lagos/ikorodu/agbede,Agbede,village,6.6674,3.4893,,osm:n501485345
@@ -46289,16 +46370,24 @@ lagos/kosofe/owode-onirin,Owode Onirin,area,6.6085,3.4149,,osm:n13240049114
 lagos/kosofe/oworonsoki,Oworonṣoki,area,6.5502,3.4022,,osm:n501392318
 lagos/kosofe/sagisa,Sagisa,area,6.5777,3.3885,,wd:Q109920241
 lagos/kosofe/shangisha,Shangisha,area,6.6084,3.3821,,osm:n501512869
+lagos/kosofe/anunoluwapo-estate,Anunoluwapo Estate,estate,6.5871,3.3791,ojota,nerc
 lagos/kosofe/asa-estate,Asa Estate,estate,6.5587,3.3866,gbagada,osm:w370306117
+lagos/kosofe/atunrase-estate,Atunrase Estate,estate,6.5638,3.3723,anthony,nerc
+lagos/kosofe/bako-estate,Bako Estate,estate,6.6085,3.4149,owode-onirin,nerc
 lagos/kosofe/ebun-otti-estate,Ebun Otti Estate,estate,6.571,3.3789,kosofe,osm:w226251923
+lagos/kosofe/medina-estate,Medina Estate,estate,6.5638,3.3723,anthony,nerc
+lagos/kosofe/mellinium-estate,Mellinium Estate,estate,6.5638,3.3723,anthony,nerc
 lagos/kosofe/millenium-estate,Millenium Estate,estate,6.5555,3.3778,gbagada,osm:w226379049
 lagos/kosofe/millennium-estates,Millennium Estates,estate,6.5546,3.3776,gbagada,osm:w772657241
 lagos/kosofe/ogudu-gra-estate,Ogudu GRA Estate,estate,6.577,3.384,ogudu-creek,osm:w742237730
+lagos/kosofe/shadia-estate,Shadia Estate,estate,6.5587,3.3866,gbagada,nerc
+lagos/kosofe/tos-benson-estate,Tos Benson Estate,estate,6.6085,3.4149,owode-onirin,nerc
 lagos/lagos-island/lagos,Lagos,city,6.4551,3.3942,,osm:n27565124
 lagos/lagos-island/lagos-island,Lagos Island,town,6.4546,3.3897,,osm:n14169062286
 lagos/lagos-island/obalende,Obalende,area,6.4491,3.4061,,osm:n14161700675
 lagos/lagos-island/olowogbowo,Olowogbowo,area,6.4583,3.3833,,wd:Q15263990
 lagos/lagos-island/dolphin-estate,Dolphin Estate,estate,6.4569,3.3969,lagos-island,osm:w166721532
+lagos/lagos-island/ilubirin-estate,Ilubirin Estate,estate,6.4546,3.3897,lagos-island,nerc
 lagos/lagos-mainland/aba,Aba,area,6.4945,3.3839,,gn:10418801
 lagos/lagos-mainland/abule-nla,Abule-Nla,area,6.4831,3.3742,,gn:2566643
 lagos/lagos-mainland/bruce-island,Bruce Island,area,6.4719,3.3792,,wd:Q109918693
@@ -46335,6 +46424,7 @@ lagos/mushin/obele,Obele,area,6.5167,3.35,,gn:2328311
 lagos/mushin/onipanu,Onipanu,area,6.5372,3.3603,,osm:n14161651103
 lagos/mushin/oshodi-apapa,Oshodi-Apapa,area,6.5512,3.3476,,wd:Q107204674
 lagos/mushin/papa-ajao,Papa Ajao,area,6.5406,3.3473,,osm:n14136561164
+lagos/mushin/canal-estate,Canal Estate,estate,6.5004,3.328,ijesha,nerc
 lagos/ojo/ijanikin,Ijanikin,town,6.4895,3.1398,,wd:Q24260589
 lagos/ojo/irewe,Irewe,town,6.4182,3.1421,,wd:Q25052892
 lagos/ojo/ojo,Ojo,town,6.4643,3.1902,,osm:n501483825
@@ -46391,9 +46481,24 @@ lagos/oshodi-isolo/oke-afa,Oke Afa,area,6.5211,3.3017,,gn:10418734
 lagos/oshodi-isolo/orile-oshodi,Orile Oshodi,area,6.5573,3.335,,gn:2566657
 lagos/oshodi-isolo/sanusi,Sanusi,area,6.5707,3.3359,,wd:Q109918405
 lagos/oshodi-isolo/shogunle,Shogunle,area,6.5742,3.3426,,gn:2566677
+lagos/oshodi-isolo/adam-estate,Adam Estate,estate,6.557,3.3494,oshodi,nerc
 lagos/oshodi-isolo/ajao-estate,Ajao Estate,estate,6.5458,3.3235,ewu,osm:n13615594756
+lagos/oshodi-isolo/aviation-estate,Aviation Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/borbar-estate,Borbar Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/brick-estate,Brick Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/crytal-estate,Crytal Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/daimon-estate-maid-land-estate,Daimon Estate Maid Land Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/first-estatem-raji-rasaki-estate,First Estatem Raji Rasaki Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/golden-estate,Golden Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/green-estate,Green Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/ican-estate,Ican Estate,estate,6.557,3.3494,oshodi,nerc
 lagos/oshodi-isolo/ire-akari-estate,Ire-Akari Estate,estate,6.5245,3.3225,isaga-tedo,osm:w535357582
+lagos/oshodi-isolo/irepo-estate,Irepo Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/lagoon-estate,Lagoon Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/liberty-estate,Liberty Estate,estate,6.557,3.3494,oshodi,nerc
+lagos/oshodi-isolo/lilly-estate,Lilly Estate,estate,6.557,3.3494,oshodi,nerc
 lagos/oshodi-isolo/orilowo-estate,Orilowo Estate,estate,6.5451,3.3019,ejigbo,osm:n13200722509
+lagos/oshodi-isolo/usbet-estate,Usbet Estate,estate,6.557,3.3494,oshodi,nerc
 lagos/oshodi-isolo/victory-estate,Victory Estate,estate,6.489,3.3041,ago-palace,osm:w1453357478
 lagos/shomolu/bariga,Bariga,town,6.5407,3.388,,osm:n501502941
 lagos/shomolu/shomolu,Shomolu,town,6.5389,3.3742,,gn:2323090
@@ -46403,6 +46508,15 @@ lagos/shomolu/akoka,Akoka,area,6.5287,3.3906,,osm:n13236892515
 lagos/shomolu/obanikoro,Obanikoro,area,6.5523,3.37,,osm:n14161659116
 lagos/shomolu/pedro,Pedro,area,6.5449,3.3736,,osm:n14161659117
 lagos/shomolu/somolu,Somolu,area,6.5384,3.3719,,osm:n501516175
+lagos/shomolu/aboshe-estate,Aboshe Estate,estate,6.5389,3.3742,shomolu,nerc
+lagos/shomolu/adediran-ajao-estate,Adediran Ajao Estate,estate,6.5389,3.3742,shomolu,nerc
+lagos/shomolu/adejobi-estate,Adejobi Estate,estate,6.5389,3.3742,shomolu,nerc
+lagos/shomolu/arowojogbe-estate,Arowojogbe Estate,estate,6.5389,3.3742,shomolu,nerc
+lagos/shomolu/ashafa-estate,Ashafa Estate,estate,6.5389,3.3742,shomolu,nerc
+lagos/shomolu/jof-estate,Jof Estate,estate,6.5523,3.37,obanikoro,nerc
+lagos/shomolu/obanikoro-estate,Obanikoro Estate,estate,6.5523,3.37,obanikoro,nerc
+lagos/shomolu/palmgroove-estate,Palmgroove Estate,estate,6.5389,3.3742,shomolu,nerc
+lagos/shomolu/unilag-estate,Unilag Estate,estate,6.5389,3.3742,shomolu,nerc
 lagos/surulere/surulere,Surulere,town,6.5008,3.3571,,osm:n501527946
 lagos/surulere/agani,Agani,area,6.4833,3.35,,gn:2352143
 lagos/surulere/akangba,Akangba,area,6.4948,3.3481,,wd:Q109908010
@@ -46418,9 +46532,11 @@ lagos/surulere/ikate,Ikate,area,6.5075,3.3443,,gn:10418797
 lagos/surulere/new-lagos,New Lagos,area,6.5028,3.3642,,wd:Q109908228
 lagos/surulere/ojuelegba,Ojuelegba,area,6.5108,3.3623,,osm:n14136598608
 lagos/surulere/osho,Osho,area,6.4833,3.3333,,gn:2325594
+lagos/surulere/fashola-estate,Fashola Estate,estate,6.5008,3.3571,surulere,nerc
 lagos/surulere/iponri-estate,Iponri Estate,estate,6.4898,3.3617,iganmu,osm:w10561275
 lagos/surulere/peanock-beach-estate,Peanock Beach Estate,estate,6.4908,3.3443,akangba,osm:n9413789503
 lagos/surulere/santos-estate,Santos Estate,estate,6.4854,3.3384,osho,osm:w206634569
+lagos/surulere/wilmer-estate,Wilmer Estate,estate,6.4793,3.3339,coker,nerc
 nasarawa/akwanga/akwanga,Akwanga,town,8.9113,8.408,,osm:n317967216
 nasarawa/akwanga/tabu,Tabu,town,8.9689,8.4304,,osm:n10567823049
 nasarawa/akwanga/aban,Aban,village,9.1402,8.3172,,gn:13428793
@@ -50190,6 +50306,9 @@ niger/mokwa/yelwa,Yelwa,village,9.2463,5.4112,,gn:12503283
 niger/mokwa/zamgba,Zamgba,village,9.4431,4.8042,,gn:12490335
 niger/munya/sarkin-pawa,Sarkin Pawa,town,10.0209,7.1124,,gn:2323622
 niger/munya/huts,Huts,area,9.7354,6.965,,osm:w832831322
+niger/munya/hillside-estate,Hillside Estate,estate,9.7874,7.0548,,nerc
+niger/munya/rock-side-estate,Rock Side Estate,estate,9.7874,7.0548,,nerc
+niger/munya/rockvilla-estate,Rockvilla Estate,estate,9.7874,7.0548,,nerc
 niger/munya/adjai,Adjai,village,9.7188,6.9517,,gn:10409673
 niger/munya/adnami,Adnami,village,10.0092,7.0817,,osm:n501401663
 niger/munya/amuko,Amuko,village,10.0054,7.0431,,gn:2350011
@@ -51781,6 +51900,9 @@ ogun/ifo/oluwo,Oluwo,area,6.7072,3.2992,,gn:2567541
 ogun/ifo/onibudo,Onibudo,area,6.6967,3.3597,,osm:n501469871
 ogun/ifo/opeilu,Opeilu,area,6.6998,3.2947,,gn:2566710
 ogun/ifo/otun,Otun,area,6.6884,3.3687,,gn:2325426
+ogun/ifo/diamond-estate,Diamond Estate,estate,6.6998,3.2947,opeilu,nerc
+ogun/ifo/egunla-estate,Egunla Estate,estate,6.7908,3.1989,ifo,nerc
+ogun/ifo/gowon-estate,Gowon Estate,estate,6.6908,3.3397,adiyan,nerc
 ogun/ifo/adenrele,Adenrele,village,6.8096,3.159,,gn:6826259
 ogun/ifo/ajangboju,Ajangboju,village,6.75,3.3167,,gn:2351476
 ogun/ifo/ajasa,Ajasa,village,6.7541,3.1371,,gn:6826263
@@ -52560,6 +52682,10 @@ ogun/obafemi-owode/okusa,Okusa,area,7.1253,3.3949,,gn:12071660
 ogun/obafemi-owode/oye,Oye,area,7.1348,3.39,,gn:2325240
 ogun/obafemi-owode/sogeke,Sogeke,area,7.1168,3.3332,,osm:n501458792
 ogun/obafemi-owode/solotan,Solotan,area,7.1218,3.3887,,gn:12071693
+ogun/obafemi-owode/forthright-estate,Forthright Estate,estate,6.6969,3.4197,arepo,nerc
+ogun/obafemi-owode/river-view-estate,River View Estate,estate,6.6969,3.4197,arepo,nerc
+ogun/obafemi-owode/spark-light-estate,Spark Light Estate,estate,6.6969,3.4197,arepo,nerc
+ogun/obafemi-owode/unity-estate,Unity Estate,estate,7.1269,3.3678,ijeun,nerc
 ogun/obafemi-owode/aare-village,Aare Village,village,6.9678,3.5859,,osm:n14433040379
 ogun/obafemi-owode/abaren,Abaren,village,6.8425,3.4126,,gn:2353031
 ogun/obafemi-owode/abata,Abata,village,7.0213,3.5069,,gn:12167386
@@ -53082,6 +53208,7 @@ ogun/obafemi-owode/wasimi-2,Wasimi,village,6.9707,3.4949,,gn:2319104
 ogun/obafemi-owode/woru,Woru,village,7.0619,3.5321,,gn:12167380
 ogun/odeda/kangudu,Kangudu,area,7.1916,3.4017,,gn:12071702
 ogun/odeda/obantoko,Obantoko,area,7.1774,3.3989,,gn:12071703
+ogun/odeda/ogd-estate,Ogd Estate,estate,7.255,3.3421,,nerc
 ogun/odeda/abaku,Abaku,village,7.2641,3.6941,,gn:2353093
 ogun/odeda/abata,Abata,village,7.1929,3.4725,,gn:12071716
 ogun/odeda/abbawusi,Abbawusi,village,7.2707,3.4195,,gn:2352984
@@ -53653,6 +53780,7 @@ ogun/shagamu/shagamu,Shagamu,town,6.8485,3.6463,,gn:2323411
 ogun/shagamu/ijoko,Ijoko,area,6.8324,3.643,,gn:2338370
 ogun/shagamu/makun,Makun,area,6.8545,3.6272,,gn:2331146
 ogun/shagamu/aunty-kenny-estate,Aunty KEnny Estate,estate,6.6905,3.5115,,osm:w856059663
+ogun/shagamu/lafarge-estate,Lafarge Estate,estate,6.8477,3.6441,shagamu,nerc
 ogun/shagamu/abafon,Abafon,village,6.6833,3.5167,,gn:2353124
 ogun/shagamu/aberebi,Aberebi,village,6.7904,3.5281,,gn:6826374
 ogun/shagamu/aguntoye,Aguntoye,village,6.7491,3.4627,,gn:6826336
@@ -53745,6 +53873,7 @@ ogun/shagamu/sowo,Sowo,village,6.762,3.661,,gn:6826439
 ogun/yewa-north/ayetoro,Ayetoro,town,7.2428,3.0264,,gn:2351541
 ogun/yewa-north/ile-ijoun,Ile Ijoun,town,7.1459,2.8572,,osm:n501410423
 ogun/yewa-north/oja-odan,Oja Odan,town,6.8948,2.8444,,osm:n501499154
+ogun/yewa-north/local-government-housing-estate,Local Government Housing Estate,estate,7.2428,3.0264,ayetoro,nerc
 ogun/yewa-north/aba-ale,Aba-Ale,village,6.945,2.8825,,gn:12094234
 ogun/yewa-north/abawo,Abawo,village,7.1361,2.9792,,gn:2352061
 ogun/yewa-north/abele,Abele,village,7.1754,3.069,,gn:2352953
@@ -56594,6 +56723,7 @@ osun/ife-central/olukotun,Olukotun,village,7.5839,4.5098,,gn:12074426
 osun/ife-central/oluwatedo,Oluwatedo,village,7.5964,4.5292,,gn:12074421
 osun/ife-central/onilare,Onilare,village,7.5548,4.5084,,gn:12074442
 osun/ife-east/ile-ife,Ile Ife,area,7.4667,4.5667,,wd:Q180084
+osun/ife-east/oduduwa-estate,Oduduwa Estate,estate,7.4667,4.5667,ile-ife,nerc
 osun/ife-east/aba,Aba,village,7.2819,4.5739,,gn:12135224
 osun/ife-east/aba-balogun,Aba Balogun,village,7.4863,4.6025,,gn:12131840
 osun/ife-east/aba-balogun-saga,Aba Balogun Saga,village,7.4944,4.6283,,gn:12131839
@@ -58448,6 +58578,7 @@ oyo/akinyele/ojoo,Ojoo,area,7.4703,3.9031,,wd:Q115915496
 oyo/akinyele/orile-aro,Orile Aro,area,7.4655,3.8952,,osm:n501406726
 oyo/akinyele/orogun,Orogun,area,7.4531,3.9148,,osm:n2819861346
 oyo/akinyele/sasa,Sasa,area,7.4851,3.9085,,osm:w969842324
+oyo/akinyele/olubadan-estate,Olubadan Estate,estate,7.4703,3.9031,ojoo,nerc
 oyo/akinyele/aba-isale,Aba-Isale,village,7.5549,3.8618,,gn:2353107
 oyo/akinyele/aba-odan,Aba-Odan,village,7.6753,3.9009,,gn:2591449
 oyo/akinyele/aba-ode,Aba-Ode,village,7.5795,3.968,,gn:2591626
@@ -59251,6 +59382,7 @@ oyo/ibarapa-central/seriki,Seriki,village,7.3677,3.3104,,gn:2323474
 oyo/ibarapa-east/abire,Abire,town,7.4521,3.5239,,wd:Q126083249
 oyo/ibarapa-east/eruwa,Eruwa,town,7.5333,3.4167,,osm:n501472284
 oyo/ibarapa-east/eruwa-titun,Eruwa Titun,town,7.55,3.45,,osm:n501360671
+oyo/ibarapa-east/owode-estate,Owode Estate,estate,7.5333,3.4167,eruwa,nerc
 oyo/ibarapa-east/aba,Aba,village,7.7,3.5667,,osm:n501501954
 oyo/ibarapa-east/aba-adefoju,Aba-Adefoju,village,7.5806,3.3813,,gn:2353138
 oyo/ibarapa-east/aba-ibadan,Aba-Ibadan,village,7.6814,3.5197,,gn:2353113
@@ -60129,6 +60261,11 @@ oyo/lagelu/oja-oba,Oja-Oba,area,7.4537,3.9522,,gn:2592610
 oyo/lagelu/olode,Olode,area,7.4155,3.9828,,osm:n501429595
 oyo/lagelu/olodo,Olodo,area,7.4395,3.9686,,osm:n501528415
 oyo/lagelu/onikokoro,Onikokoro,area,7.4501,3.9606,,gn:2326080
+oyo/lagelu/alafia-estate,Alafia Estate,estate,7.4406,3.9516,alegongo,nerc
+oyo/lagelu/bashorun-estate,Bashorun Estate,estate,7.4301,3.9389,akobo,nerc
+oyo/lagelu/bolajoko-estate,Bolajoko Estate,estate,7.4301,3.9389,akobo,nerc
+oyo/lagelu/kolapo-estate,Kolapo Estate,estate,7.4301,3.9389,akobo,nerc
+oyo/lagelu/monatan-estate,Monatan Estate,estate,7.4301,3.9389,akobo,nerc
 oyo/lagelu/aba-osa,Aba Osa,village,7.6333,4.0667,,osm:n501367226
 oyo/lagelu/aba-afa,Aba-Afa,village,7.581,4.1107,,gn:12600839
 oyo/lagelu/aba-bale,Aba-Bale,village,7.5162,4.0603,,gn:12600825
@@ -60971,6 +61108,7 @@ oyo/oluyole/olurinde,Olurinde,area,7.3188,3.9258,,gn:2326299
 oyo/oluyole/oteya,Oteya,area,7.33,3.8115,,gn:2592567
 oyo/oluyole/oyelakun,Oyelakun,area,7.3297,3.8298,,gn:2592575
 oyo/oluyole/podo,Podo,area,7.3153,3.87,,osm:n501498715
+oyo/oluyole/oluyole-estate,Oluyole Estate,estate,7.1838,3.8947,oluyole,nerc
 oyo/oluyole/aba-ige,Aba Ige,village,7.2661,3.8974,,osm:n501494805
 oyo/oluyole/abada,Abada,village,7.3046,3.8166,,gn:2592569
 oyo/oluyole/abailenla,Abailenla,village,7.2593,3.8915,,osm:n501417265
@@ -62600,6 +62738,7 @@ plateau/jos-north/sabon-gwong,Sabon Gwong,area,9.9276,8.9017,,gn:9113211
 plateau/jos-north/tudun-wada,Tudun Wada,area,9.909,8.8779,,gn:2321645
 plateau/jos-north/ungwan-rukuba,Ungwan Rukuba,area,9.9319,8.9137,,gn:9113212
 plateau/jos-north/university-junction,University Junction,area,9.9594,8.8889,,osm:n3441442330
+plateau/jos-north/mining-estate,Mining Estate,estate,9.9175,8.8979,gangare,nerc
 plateau/jos-north/arim,Arim,village,9.9151,8.9787,,wd:Q126122610
 plateau/jos-north/bar-bonga,Bar Bonga,village,9.9319,8.9691,,gn:9112633
 plateau/jos-north/barakin-babele,Barakin Babele,village,10.0184,8.9459,,osm:n501426399
@@ -64341,7 +64480,9 @@ rivers/obio-akpor/woji,Woji,area,4.8164,6.9894,,osm:n501513532
 rivers/obio-akpor/woji-2,Woji,area,4.8283,7.0579,,wd:Q118594163
 rivers/obio-akpor/new-haven-estate,New Haven Estate,estate,4.8476,7.0386,mgbuesilara,osm:w25111571
 rivers/obio-akpor/paccho-estate,Paccho Estate,estate,4.8753,6.9162,rumuokparali,osm:w521814248
+rivers/obio-akpor/radio-estate,Radio Estate,estate,4.8295,6.9814,rumuepirikom,nerc
 rivers/obio-akpor/rumuogba-estate,Rumuogba Estate,estate,4.8404,7.0343,rumuobiakani,osm:w24869527
+rivers/obio-akpor/victory-estate,Victory Estate,estate,4.8283,7.0579,woji-2,nerc
 rivers/obio-akpor/alakahia,Alakahia,village,4.8856,6.9259,,osm:n501514587
 rivers/obio-akpor/alakohia,Alakohia,village,4.8856,6.9244,,gn:2591107
 rivers/obio-akpor/aleparawan,Aleparawan,village,4.8359,6.9262,,gn:6826221
@@ -64692,6 +64833,9 @@ rivers/port-harcourt/rumukalagba,Rumukalagba,area,4.8121,7.0113,,gn:2591738
 rivers/port-harcourt/rumukalagbor,Rumukalagbor,area,4.8125,7.0125,,osm:n501515650
 rivers/port-harcourt/rumuoparali,Rumuoparali,area,4.8029,7.0283,,gn:2591747
 rivers/port-harcourt/yam-zone,Yam Zone,area,4.7578,7.0271,,osm:n7108115533
+rivers/port-harcourt/ama-polo-estate,Ama Polo Estate,estate,4.7698,7.0272,marine-base,nerc
+rivers/port-harcourt/black-man-estate,Black Man Estate,estate,4.7698,7.0272,marine-base,nerc
+rivers/port-harcourt/civil-servant-estate,Civil Servant Estate,estate,4.7698,7.0272,marine-base,nerc
 rivers/port-harcourt/golf-estate,Golf Estate,estate,4.8005,7.0581,okuru-ama,osm:n3605463945
 rivers/tai/aabom,Aabom,village,4.7912,7.1936,,gn:2591752
 rivers/tai/ban-ogol,Ban Ogol,village,4.8021,7.2261,,gn:2347802
@@ -70114,6 +70258,8 @@ yobe/fika/dumbulwa,Dumbulwa,town,11.1247,11.4768,,osm:n12344333772
 yobe/fika/fika,Fika,town,11.285,11.3122,,osm:n12344332857
 yobe/fika/gadaka,Gadaka,town,11.2852,11.2206,,osm:n501463359
 yobe/fika/shana,Shana,town,11.546,10.9896,,osm:n12344268996
+yobe/fika/buhari-estate,Buhari Estate,estate,11.5348,11.1933,,nerc
+yobe/fika/shagari-estate,Shagari Estate,estate,11.5348,11.1933,,nerc
 yobe/fika/adamawa,Adamawa,village,11.4833,10.9667,,gn:2352603
 yobe/fika/alibokolo,Alibokolo,village,11.5811,11.285,,gn:2350431
 yobe/fika/allabuzum,Allabuzum,village,11.6451,11.2484,,gn:2350389

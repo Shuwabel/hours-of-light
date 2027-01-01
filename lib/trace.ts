@@ -1,4 +1,4 @@
-import type { Band, Trace } from './figure.ts'
+import { RULES, type Band, type Trace } from './figure.ts'
 import type { Span } from './stats.ts'
 
 const DAY = 1440
@@ -29,7 +29,7 @@ export function traceOf(meter: string, band: Band | null, days: number, out: Spa
     const [from, to] = [Math.max(0, a), Math.min(end, b)]
     if (to <= from) continue
     take(lit, from, to)
-    if (a >= 0) cuts[Math.floor(a / DAY)]++
+    if (a >= 0 && b - a >= RULES.shortest) cuts[Math.floor(a / DAY)]++
     for (let d = Math.floor(from / DAY); d * DAY < to; d++) {
       longest[d] = Math.max(longest[d], Math.round(Math.min(to, (d + 1) * DAY) - Math.max(from, d * DAY)))
     }

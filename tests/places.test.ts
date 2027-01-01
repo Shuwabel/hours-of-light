@@ -61,6 +61,7 @@ test('edits counts a swap of two letters as one', () => {
 
 test('a CSV line with quotes and commas keeps its cells', () => {
   assert.deepEqual(cells('a,"b, ""c""",,d'), ['a', 'b, "c"', '', 'd'])
+  assert.deepEqual(cells(',x,"y, z",'), ['', 'x', 'y, z', ''])
 })
 
 test('neighbours keep one shared border after simplifying', () => {

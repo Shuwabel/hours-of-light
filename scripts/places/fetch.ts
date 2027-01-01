@@ -7,6 +7,8 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 const FOLDER = '.data/source'
 const OVERPASS = 'https://overpass-api.de/api/interpreter'
 const WIKIDATA = 'https://query.wikidata.org/sparql'
+/** NERC's and the states' feeder orders, turned into tables by the naija-grid project (CC BY 4.0). */
+const GRID = 'https://raw.githubusercontent.com/Godzilla-lab/naija-grid/main/data'
 const BOUNDARIES = 'https://www.geoboundaries.org/api/current/gbOpen/NGA/ADM2/'
 
 const inNigeria = (selectors: string[]) => `[out:json][timeout:100];area["ISO3166-1"="NG"][admin_level=2]->.n;
@@ -35,6 +37,8 @@ const jobs: Record<string, () => Promise<Response>> = {
   'lga.geojson': async () => get(((await (await get(BOUNDARIES)).json()) as { gjDownloadURL: string }).gjDownloadURL),
   ...Object.fromEntries(KINDS.map((kind) => [`wikidata-${kind}.csv`, () =>
     get(WIKIDATA, { method: 'POST', headers: { accept: 'text/csv' }, body: new URLSearchParams({ query: settlements(kind) }) })])),
+  'grid-feeders.csv': () => get(`${GRID}/clean/feeders.csv`),
+  'grid-areas.csv': () => get(`${GRID}/reference/feeder_areas.csv`),
   'geonames.zip': () => get('https://download.geonames.org/export/dump/NG.zip'),
 }
 

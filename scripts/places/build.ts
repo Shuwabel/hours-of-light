@@ -2,9 +2,11 @@
 //
 //   data/areas.json    states and LGAs
 //   data/places.csv    towns, neighbourhoods, estates and villages
+//   data/feeders.csv   the regulators' feeder lists: band, and the places each one serves
 //   data/borders.json  simplified borders, shared between neighbours
 import { readFileSync, writeFileSync } from 'node:fs'
 import { inflateRawSync } from 'node:zlib'
+import { feederRows } from './feeders.ts'
 import { LGA_NAMES, LGA_OTHER_NAMES, STATE_CODES } from './names.ts'
 import { inside, simplify, topology, type Point, type Ring, type Shape } from './topology.ts'
 
@@ -87,7 +89,7 @@ function lgaOf(lng: number, lat: number): number {
 
 const ESTATE = /\b(estates?|housing|low ?cost|phase \w+|gardens|g\.? ?r\.? ?a\.?)\b/i
 /** Names that say what a thing is, not where it is. */
-const NOT_A_PLACE = /\b(school|college|university|polytechnic|hospital|clinic|church|mosque|ministry|hostel|hall|hotel|household|building|compound|block|flats?|plot|ground|farm|market|station|camp|office|unnamed|unknown|residential|residents?|rehabilitation|secretariat|police|army|barracks?|cemetery|prison|plaza|street|road|close|crescent|avenue|lane|driveway|drive|gate|junction|bus ?stop|idp|complex|centre|corporate|company|ltd|limited|staff|doctors?|officers?|house|mall|faculty)\b/i
+const NOT_A_PLACE = /\b(school|college|university|polytechnic|hospital|clinic|church|mosque|ministry|hostel|hall|hotel|household|building|compound|block|flats?|plot|ground|farm|market|station|camp|office|unnamed|unknown|residential|residents?|rehabilitation|secretariat|police|army|barracks?|cemetery|prison|plaza|street|road|close|crescent|avenue|lane|driveway|drive|gate|junction|bus ?stop|idp|complex|centre|corporate|company|ltd|limited|staff|doctors?|officers?|house|mall|faculty|industrial)\b/i
 /** One building, or one family's home. Those stay off a public list. */
 const ONE_HOME = /['’]s\b|\b(court|villas?|apartments?|towers?|suites|alh|alhaji|chief|colonel|prof|engr|mr|mrs|dr)\b/i
 const TOO_PLAIN = /^(the |new |old |my |our )?(estates?|homes?|houses?|villages?|layout|quarters|staff quarters|(\d+ )?housing estate|phase \w+|villa|gardens?|apartments?|town|area|gra|g\.r\.a\.?|flat|court|low ?cost|lowcost housing estate|area \w|zone \w|sector \w|site \w+)$/i
@@ -172,6 +174,40 @@ for (const p of places) if (p.kind === 'village' || p.kind === 'town') {
   if (p.kind === 'village' && centres.some((c) => km(c, p) < (CITIES[c.name] ?? 2.5) * reach)) { p.kind = 'area'; turned++ }
 }
 
+// The regulators' feeder lists name the places a feeder serves. A name counts only where the company works,
+// and of several places with one name, the one nearest to the feeder's other places.
+const feeders = feederRows()
+const named = new Map<string, Place[]>()
+const index = (p: Place) => { const k = `${lgas[p.lga].id.split('/')[0]}|${plain(p.name)}`; named.set(k, [...(named.get(k) ?? []), p]) }
+places.forEach(index)
+const settled = feeders.map((f) => {
+  const find = (name: string) => f.states.flatMap((s) => named.get(`${s}|${plain(name)}`) ?? [])
+  const found = f.areas.map(find).map((list) => { const urban = list.filter((p) => p.kind !== 'village'); return urban.length ? urban : list })
+  const office = f.office ? find(f.office).filter((p) => p.kind !== 'village') : []
+  const anchor = (office.length === 1 ? office[0] : undefined) ?? found.find((list) => list.length === 1 && list[0].kind !== 'village')?.[0] ?? found.find((list) => list.length === 1)?.[0]
+  const mine = [...new Set(found.flatMap((list) => {
+    const near = anchor && list.map((p) => [km(p, anchor), p] as const).sort((a, b) => a[0] - b[0])[0]
+    return near && near[0] < 30 ? [near[1]] : []
+  }))]
+  return { mine, near: mine.find((p) => p.kind !== 'village') ?? mine[0] ?? anchor }
+})
+const serves = settled.map((s) => s.mine)
+// The lists also name estates that no open map has yet. They get the position of the area their feeder serves.
+feeders.forEach((f, i) => {
+  const at = settled[i].near
+  if (!at) return
+  for (const text of f.areas) {
+    const name = text.match(/^([A-Z][A-Z'’ -]{2,28} ESTATE)S?$/)?.[1]?.replace(/\s+/g, ' ')
+    if (!name || TOO_PLAIN.test(name) || NOT_A_PLACE.test(name) || ONE_HOME.test(name) || /\b(off|to|along|by|behind|from|the|opp|via|entire|whole|inside|around|road|rd|str|st)\b/i.test(name)) continue
+    const nice = name.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (c) => c.toUpperCase())
+    const state = lgas[at.lga].id.split('/')[0]
+    const known = (named.get(`${state}|${plain(nice)}`) ?? []).find((p) => km(p, at) < 15)
+    if (known) { if (!serves[i].includes(known)) serves[i].push(known); continue }
+    const place: Place = { name: nice, kind: 'estate', lat: at.lat, lng: at.lng, lga: at.lga, id: '', parent: '', source: 'nerc' }
+    places.push(place); index(place); serves[i].push(place)
+  }
+})
+
 // An estate belongs to the nearest neighbourhood or town of its LGA.
 const inLga = Map.groupBy(places, (p) => p.lga)
 for (const list of inLga.values()) {
@@ -196,6 +232,10 @@ const cellOf = (text: string) => (/[",\n]/.test(text) ? `"${text.replaceAll('"',
 const rows = [...inLga].sort(([a], [b]) => a - b).flatMap(([, list]) => list)
 writeFileSync('data/places.csv', ['id,name,kind,lat,lng,parent,source',
   ...rows.map((p) => [p.id, cellOf(p.name), p.kind, p.lat, p.lng, p.parent, p.source].join(','))].join('\n') + '\n')
+writeFileSync('data/feeders.csv', ['company,lga,name,band,month,places', ...feeders.flatMap((f, i) => {
+  const area = settled[i].near ? lgas[settled[i].near!.lga].id : f.states.length === 1 ? f.states[0] : ''
+  return area ? [[f.company, area, cellOf(f.name), f.band, f.month, serves[i].map((p) => p.id).join(' ')].join(',')] : []
+}).sort()].join('\n') + '\n')
 writeFileSync('data/areas.json', `{"states":[\n${states.map((s) => JSON.stringify(s)).join(',\n')}\n],\n"lgas":[\n${lgas.map((l) => JSON.stringify(l)).join(',\n')}\n]}\n`)
 
 // Borders, in two levels of detail: the whole country, and one state on the screen.
@@ -222,3 +262,5 @@ writeFileSync('data/borders.json', JSON.stringify(borders) + '\n')
 const count = (by: (p: Place) => string) => Object.fromEntries([...Map.groupBy(places, by)].map(([k, v]) => [k, v.length]))
 console.log({ states: states.length, lgas: lgas.length, places: places.length, outside, turned, ...count((p) => p.kind) })
 console.log(count((p) => p.source.split(':')[0]), { arcs: net.arcs.length, points: borders.coarse.arcs.flat().length / 2, finePoints: borders.fine.arcs.flat().length / 2 })
+const matched = serves.filter((s) => s.length).length
+console.log({ feeders: feeders.length, withPlaces: matched, placesWithFeeder: new Set(serves.flat()).size, urbanWithFeeder: new Set(serves.flat().filter((p) => p.kind !== 'village')).size })

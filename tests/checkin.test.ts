@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict'
 import { after, before, beforeEach, test } from 'node:test'
 import { checkIn, noticeSilence, parseCheckIn, type CheckIn, type MinuteRecord } from '../lib/checkin.ts'
-import { openEmbedded, type Db } from '../lib/db.ts'
+import type { Db } from '../lib/db.ts'
+import { plug, withHome } from './helpers.ts'
 
 let db: Db
-before(async () => { db = await openEmbedded() })
+before(async () => { db = await withHome() })
 after(() => db.close())
-beforeEach(() => db.query('truncate readings, meters, outages, alerts, watch'))
+beforeEach(async () => {
+  await db.query('truncate readings, outages, alerts, watch')
+  await db.query(`delete from users where email <> 'm@example.com'`)
+  await db.query('update meters set seen_at = null, booted_at = null, covered_to = null, volts_alert = null')
+})
 
 const T0 = Date.parse('2026-12-01T12:00:00Z') / 1000
 const at = (minutes: number) => new Date((T0 + minutes * 60) * 1000)
@@ -25,7 +30,7 @@ const outages = () => db.query<{ started_at: Date; ended_at: Date | null; confir
 /** Checks for silence every half minute, as the running app does. */
 async function watch(from: number, to: number) {
   const alerts = []
-  for (let m = from; m <= to; m += 0.5) alerts.push(...(await noticeSilence(db, 'm', at(m))))
+  for (let m = from; m <= to; m += 0.5) alerts.push(...(await noticeSilence(db, at(m))))
   return alerts
 }
 const send = async (c: CheckIn) => {
@@ -38,7 +43,7 @@ test('a long outage is noticed and gets exact times when the light returns', asy
   await send(beat(0, 0, []))
   await send(beat(10, 0, range(0, 10)))
   const out = await watch(10, 40)
-  assert.deepEqual(out.map((a) => a.kind), ['out'])
+  assert.deepEqual(out.map((a) => a.alert.kind), ['out'])
   assert.equal((await outages())[0].confirmed, false)
 
   // Starts up at minute 40.5, checks in 30 seconds later.
@@ -55,9 +60,9 @@ test('a long outage is noticed and gets exact times when the light returns', asy
 test('the alarm comes within half a minute, and a one-minute outage is not taken for an internet drop', async () => {
   const s = (seconds: number) => 10 + seconds / 60
   await send(beat(10, 0, range(0, 10)))
-  await noticeSilence(db, 'm', at(10))
+  await noticeSilence(db, at(10))
   let out: number | undefined
-  for (let t = 5; t <= 50; t += 5) if ((await noticeSilence(db, 'm', at(s(t)))).length) out ??= t
+  for (let t = 5; t <= 50; t += 5) if ((await noticeSilence(db, at(s(t)))).length) out ??= t
   assert.equal(out, 30)
   const back = await send({ ...beat(s(65), 10, []), uptime: 5 })
   assert.deepEqual(back.alerts.map((a) => [a.title, a.body]), [['Light is back', 'Out for 1 min, since 13:10']])
@@ -67,8 +72,8 @@ test('the alarm comes within half a minute, and a one-minute outage is not taken
 
 test('a few lost heartbeats do not raise an alarm', async () => {
   await send(beat(10, 0, range(0, 10)))
-  await noticeSilence(db, 'm', at(10))
-  for (let t = 5; t <= 25; t += 5) assert.equal((await noticeSilence(db, 'm', at(10 + t / 60))).length, 0)
+  await noticeSilence(db, at(10))
+  for (let t = 5; t <= 25; t += 5) assert.equal((await noticeSilence(db, at(10 + t / 60))).length, 0)
   const back = await send(beat(10 + 26 / 60, 10, []))
   assert.equal(back.alerts.length, 0)
   assert.equal((await outages()).length, 0)
@@ -118,10 +123,10 @@ test('sending the same check-in twice changes nothing', async () => {
 
 test('a server that was switched off does not report an outage', async () => {
   await send(beat(10, 0, range(0, 10)))
-  await noticeSilence(db, 'm', at(10))
+  await noticeSilence(db, at(10))
   // The first look after a break only starts the clock: the meter gets time to report.
-  assert.equal((await noticeSilence(db, 'm', at(500))).length, 0)
-  assert.equal((await noticeSilence(db, 'm', at(500 + 20 / 60))).length, 0)
+  assert.equal((await noticeSilence(db, at(500))).length, 0)
+  assert.equal((await noticeSilence(db, at(500 + 20 / 60))).length, 0)
   assert.equal((await watch(500.5, 505)).length, 1, 'but real silence after that still counts')
 })
 
@@ -143,4 +148,20 @@ test('malformed check-ins are refused', () => {
     { ...good, records: [rec(3), rec(3)] }, { ...good, records: [rec(10)] },
     { ...good, records: [[rec(1)[0], NaN, 1, 1, 1, 1, 1]] }, { ...good, to: good.to + 600 },
   ]) assert.equal(typeof parseCheckIn(bad, at(10)), 'string')
+})
+
+test('of many meters only the silent ones are noticed, each once', async () => {
+  for (const name of ['n', 'o', 'p']) await plug(db, name)
+  for (const device of ['m', 'n', 'o']) await send({ ...beat(10, 0, range(0, 10)), device })
+  await noticeSilence(db, at(10))
+  for (let s = 5; s <= 25; s += 5) assert.equal((await noticeSilence(db, at(10 + s / 60))).length, 0)
+  await send({ ...beat(10 + 25 / 60, 10, []), device: 'n' })
+  const found = await noticeSilence(db, at(10 + 30 / 60))
+  assert.deepEqual(found.map((f) => f.device).sort(), ['m', 'o'], 'n has just reported, p never has')
+  assert.equal((await noticeSilence(db, at(10 + 35 / 60))).length, 0)
+  assert.equal((await db.query(`select 1 from alerts where kind = 'out'`)).length, 2)
+})
+
+test('a meter the app does not know is refused', async () => {
+  await assert.rejects(checkIn(db, { ...beat(10, 0, []), device: 'stranger' }, at(10)), /unknown meter/)
 })

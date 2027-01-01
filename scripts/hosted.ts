@@ -28,7 +28,7 @@ if (/^DATABASE_CA=\s*$/m.test(text) && existsSync(CERTIFICATE)) {
   console.log(`Put the certificate from ${CERTIFICATE} into ${FILE}.`)
 }
 process.loadEnvFile(FILE)
-const { DATABASE_URL, DATABASE_CA, APP_URL, CRON_SECRET, METER_ID = 'sim-01' } = process.env
+const { DATABASE_URL, DATABASE_CA, APP_URL, CRON_SECRET } = process.env
 
 if (!DATABASE_URL) stop(`Next: in ${FILE}, set DATABASE_URL to the "Transaction pooler" address from Supabase (Connect).`)
 if (DATABASE_URL.includes('[YOUR-PASSWORD]')) stop('Next: in DATABASE_URL, replace [YOUR-PASSWORD] with the database password.')
@@ -48,8 +48,8 @@ try {
   } else if (!APP_URL.startsWith('https://')) {
     throw new Error('APP_URL has to start with https://')
   } else {
-    await scheduleTick(db, APP_URL, CRON_SECRET!, METER_ID)
-    console.log('The database now looks for a silent meter every 5 seconds.')
+    await scheduleTick(db, APP_URL, CRON_SECRET!)
+    console.log('The database now looks for silent meters every 5 seconds.')
   }
 } catch (error) {
   console.error('Failed:', (error as Error).message)

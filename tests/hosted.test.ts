@@ -6,6 +6,7 @@ import { createTables, exposedTables, scheduleTick } from '../lib/hosting.ts'
 import { readSettings } from '../lib/settings.ts'
 import { days, halfHours, status } from '../lib/stats.ts'
 import { addDays, parseDay } from '../lib/time.ts'
+import { plug } from './helpers.ts'
 import { serve } from './wire.ts'
 
 let server: Awaited<ReturnType<typeof serve>>
@@ -14,6 +15,7 @@ before(async () => {
   server = await serve()
   db = await openHosted(server.url + '?sslmode=disable')
   await createTables(db)
+  await plug(db, 'm')
 })
 after(async () => {
   await db.close()
@@ -40,8 +42,8 @@ test('a day with an outage reads the same through the network driver', async () 
 
   await checkIn(db, beat(60, 0, range(0, 60)), at(60))
   const alerts = []
-  for (let m = 60; m <= 90; m += 0.5) alerts.push(...(await noticeSilence(db, 'm', at(m))))
-  assert.deepEqual(alerts.map((a) => a.title), ['Light is out'])
+  for (let m = 60; m <= 90; m += 0.5) alerts.push(...(await noticeSilence(db, at(m))))
+  assert.deepEqual(alerts.map((a) => a.alert.title), ['Light is out'])
   assert.equal((await status(db, 'm', at(90))).state, 'out')
 
   const back = await checkIn(db, beat(120, 60, range(100, 120), 20 * 60), at(120))
@@ -49,16 +51,16 @@ test('a day with an outage reads the same through the network driver', async () 
   const [d] = await days(db, 'm', day, addDays(day, 1), at(120))
   assert.deepEqual([d.light, d.on, d.out, d.energyWh], [80, [[0, 60], [100, 120]], [[60, 100]], 440])
   assert.deepEqual((await halfHours(db, 'm', day)).slice(0, 4), [330, 330, null, 330])
-  assert.deepEqual(await readSettings(db), {
+  assert.deepEqual(await readSettings(db, 'm'), {
     tariff: null, volts_low: 200, volts_high: 250, alert_out: true, alert_back: true, alert_volts: true })
 })
 
 test('a failed transaction leaves nothing behind and the connection usable', async () => {
   await assert.rejects(db.tx(async (query) => {
-    await query(`insert into login_attempts (source) values ('x')`)
+    await query(`insert into attempts (kind, who) values ('x', 'y')`)
     await query('select nonsense')
   }))
-  assert.equal((await db.query('select 1 from login_attempts')).length, 0)
+  assert.equal((await db.query('select 1 from attempts')).length, 0)
 })
 
 test('scheduling again replaces the address and key', async () => {
@@ -77,8 +79,8 @@ test('scheduling again replaces the address and key', async () => {
     create table net.sent (url text, headers jsonb);
     create function net.http_post(url text, body jsonb, headers jsonb, timeout_milliseconds int) returns bigint language sql as
       'insert into net.sent values (url, headers) returning 1::bigint'`)
-  await scheduleTick(db, 'https://old.example', 'old', 'm')
-  await scheduleTick(db, 'https://new.example/', 'fresh', 'm')
+  await scheduleTick(db, 'https://old.example', 'old')
+  await scheduleTick(db, 'https://new.example/', 'fresh')
   const jobs = await db.query<{ jobname: string; command: string }>('select * from cron.job order by 1')
   assert.deepEqual(jobs.map((j) => j.jobname), ['upnepa-clean-history', 'upnepa-tick'])
   assert.ok(jobs.every((j) => !j.command.includes('fresh')), 'the key is not written into the job')
@@ -88,6 +90,7 @@ test('scheduling again replaces the address and key', async () => {
   const run = async (seen: string, resumed = '1 hour') => {
     await db.query(`truncate net.sent; truncate outages;
       update meters set seen_at = now() - interval '${seen}';
+      insert into jobs values ('rollup', now()) on conflict (name) do update set ran_at = now();
       insert into watch values (1, now(), now() - interval '${resumed}')
         on conflict (id) do update set ticked_at = excluded.ticked_at, resumed_at = excluded.resumed_at`)
     await db.query(jobs[1].command)
@@ -102,4 +105,7 @@ test('scheduling again replaces the address and key', async () => {
   await db.query(`truncate net.sent; insert into outages (device, started_at) values ('m', now())`)
   await db.query(jobs[1].command)
   assert.equal((await calls()).length, 0, 'an outage already known is not reported again')
+  await db.query(`update jobs set ran_at = now() - interval '2 hours'`)
+  await db.query(jobs[1].command)
+  assert.equal((await calls()).length, 1, 'the hourly round wakes the app too')
 })

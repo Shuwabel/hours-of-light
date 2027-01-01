@@ -10,26 +10,38 @@ export const PROMISE: Record<Band, number> = { A: 20, B: 16, C: 12, D: 8, E: 4 }
 export const bandOf = (hours: number): Band | null => BANDS.find((b) => hours >= PROMISE[b]) ?? null
 
 export const RULES = {
-  /** Fewer meters than this are never shown, so that no figure is one home's. */
+  /** Fewer homes than this are never shown, so that no figure is one home's. */
   fewest: 5,
   /** The figure looks back over this many days. */
   recent: 90,
-  /** A new meter counts once it has this many whole days. */
-  newcomer: 7,
+  /** A new meter counts once it has this many known days. */
+  newcomer: 14,
   /** A day counts when this share of it is known: light or no light, not "no internet". */
-  knownDay: 0.9,
+  knownDay: 0.8,
   /** Meters that go dark together this closely (Cohen's kappa) hang on the same line. */
-  sameLine: 0.6,
-  /** A dark hour is the house's own when this share of its line had light… */
-  lineLit: 0.75,
-  /** …and at least this many of its neighbours can say so. */
+  sameLine: 0.75,
+  /** An hour is the house's own doing when this share of its line says otherwise… */
+  lineAgrees: 0.75,
+  /** …and at least this many neighbours can say so. */
   witnesses: 3,
-  /** Share of meters left out at each end before the average is taken. */
+  /** A meter with more than this share of its hours struck out is left out altogether. */
+  odd: 0.2,
+  /** A line counts in full from this many meters on, so that single made-up meters cannot outvote a street. */
+  fullLine: 3,
+  /** From this many lines on, a tenth is left out at each end before the average is taken. */
+  trimFrom: 10,
   trim: 0.1,
-  /** The spread between homes is shown from this many meters on. */
-  spreadFrom: 10,
+  /** Lines are never taken to differ by less than this many hours: a small sample that happens to agree proves little. */
+  leastSpread: 1.5,
+  /** The spread between homes is shown from this many on. */
+  spreadFrom: 20,
+  /** What a grade needs: homes, lines, days, and a margin of at most so many hours. */
+  good: { homes: 20, lines: 8, days: 30, margin: 2 },
+  fair: { homes: 10, lines: 3, days: 30, margin: 4 },
   /** Volts under which the light counts as low: 230 V less ten percent. */
   lowVolts: 207,
+  /** Outages shorter than this many minutes are not counted, as in IEEE 1366. */
+  shortest: 5,
   evening: [18, 23] as const,
 }
 
@@ -42,7 +54,7 @@ export interface Trace {
   lit: Uint8Array
   /** Minutes the app knows about, with or without light, in every hour. */
   known: Uint8Array
-  /** Outages that began on each day. */
+  /** Outages of five minutes and more that began on each day. */
   cuts: Uint8Array
   /** Minutes of the longest outage that touched each day, as far as it lay in that day. */
   longest: Uint16Array
@@ -61,13 +73,12 @@ export interface Summary {
   cuts: number
   longest: number
   low: number
-  /** Share of days on which the band's promise was kept. */
-  kept: number | null
   /** Hours a day for each stretch of 1/12 of the run, when the run is a year. */
   months: (number | null)[]
 }
 
-export type Reason = 'new' | 'backup'
+/** Too new, never dark, or too often at odds with its line. */
+export type Reason = 'new' | 'backup' | 'odd'
 export interface Cleaned { meters: Summary[]; left: { meter: string; why: Reason }[] }
 
 const median = (values: number[]) => {
@@ -75,7 +86,6 @@ const median = (values: number[]) => {
   const mid = sorted.length >> 1
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
 }
-const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length
 
 const bits = (n: number) => {
   n -= (n >>> 1) & 0x55555555
@@ -132,20 +142,25 @@ export function linesOf(traces: Trace[]): Trace[][] {
   return lines.map((l) => l.members)
 }
 
-/** The hours in which a house was dark although its line had light: a tripped switch or an empty prepaid meter. */
-export function ownFaults(line: Trace[]): Map<Trace, number[]> {
-  const faults = new Map<Trace, number[]>()
-  if (line.length <= RULES.witnesses) return faults
+/**
+ * The hours that are a house's own doing. Dark although its line had light: a tripped switch or an empty
+ * prepaid meter. Lit although its line was dark: a generator or an inverter.
+ */
+export function ownHours(line: Trace[]): Map<Trace, number[]> {
+  const own = new Map<Trace, number[]>()
+  if (line.length <= RULES.witnesses) return own
   for (let h = 0; h < line[0].lit.length; h++) {
     let [known, lit] = [0, 0]
     for (const t of line) if (t.known[h] >= 30) { known++; if (t.lit[h] * 2 >= t.known[h]) lit++ }
-    if (lit === known || lit < RULES.witnesses) continue
+    if (lit === known || !lit || known - 1 < RULES.witnesses) continue
     for (const t of line) {
-      if (t.known[h] < 30 || t.lit[h] * 2 >= t.known[h]) continue
-      if (lit >= RULES.witnesses && lit / (known - 1) >= RULES.lineLit) faults.set(t, [...(faults.get(t) ?? []), h])
+      if (t.known[h] < 30) continue
+      const on = t.lit[h] * 2 >= t.known[h]
+      const against = on ? known - lit : lit
+      if (against >= RULES.witnesses && against / (known - 1) >= RULES.lineAgrees) own.set(t, [...(own.get(t) ?? []), h])
     }
   }
-  return faults
+  return own
 }
 
 /** Takes out what is not about the light of the area, and sums up what remains of each meter. */
@@ -153,26 +168,29 @@ export function clean(traces: Trace[], place = ''): Cleaned {
   const left: Cleaned['left'] = []
   const counted = traces.filter((t) => {
     let whole = 0
-    for (let d = 0; d < t.days && whole < RULES.newcomer; d++) if (sum(t.known, d * 24, 24) >= RULES.knownDay * 1440) whole++
+    for (let d = Math.max(0, t.days - RULES.recent); d < t.days && whole < RULES.newcomer; d++) if (sum(t.known, d * 24, 24) >= RULES.knownDay * 1440) whole++
     if (whole < RULES.newcomer) left.push({ meter: t.meter, why: 'new' })
     return whole >= RULES.newcomer
   })
 
   // A meter that never goes dark while its neighbours do is fed by an inverter, or made up.
+  // Three of them together are a line that is simply good.
   const dark = (t: Trace) => 1 - sum(t.lit, 0, t.lit.length) / Math.max(1, sum(t.known, 0, t.known.length))
   const shares = new Map(counted.map((t) => [t, dark(t)]))
-  const real = counted.filter((t) => {
-    const others = counted.filter((o) => o !== t).map((o) => shares.get(o)!)
-    const backup = shares.get(t)! < 0.002 && others.length >= 4 && median(others) > 0.05
-    if (backup) left.push({ meter: t.meter, why: 'backup' })
-    return !backup
-  })
+  const never = counted.filter((t) => shares.get(t)! < 0.002)
+  const others = counted.filter((t) => !never.includes(t)).map((t) => shares.get(t)!)
+  const backup = never.length < RULES.witnesses && others.length >= 4 && median(others) > 0.05 ? never : []
+  for (const t of backup) left.push({ meter: t.meter, why: 'backup' })
 
   const meters: Summary[] = []
-  linesOf(real).forEach((line, n) => {
-    const faults = ownFaults(line)
+  linesOf(counted.filter((t) => !backup.includes(t))).forEach((line, n) => {
+    const own = ownHours(line)
     for (const t of line) {
-      const summary = summarise(t, faults.get(t) ?? [], `${place}#${n}`)
+      const struck = own.get(t) ?? []
+      const recent = (t.days - Math.min(t.days, RULES.recent)) * 24
+      const compared = t.known.subarray(recent).reduce((n, k) => n + (k >= 30 ? 1 : 0), 0)
+      if (struck.filter((h) => h >= recent).length > RULES.odd * compared) { left.push({ meter: t.meter, why: 'odd' }); continue }
+      const summary = summarise(t, struck, `${place}#${n}`)
       if (summary) meters.push(summary)
       else left.push({ meter: t.meter, why: 'new' })
     }
@@ -186,12 +204,12 @@ const sum = (values: Uint8Array | Uint16Array, from: number, count: number) => {
   return total
 }
 
-function summarise(t: Trace, faults: number[], line: string): Summary | null {
-  const mine = new Set(faults)
+function summarise(t: Trace, own: number[], line: string): Summary | null {
+  const mine = new Set(own)
   const first = Math.max(0, t.days - RULES.recent)
   const [litAt, knownAt] = [new Float64Array(24), new Float64Array(24)]
   const longest: number[] = []
-  let [days, cuts, low, lit, kept] = [0, 0, 0, 0, 0]
+  let [days, cuts, low, lit] = [0, 0, 0, 0]
   const months = Array.from({ length: 12 }, () => [0, 0])
   const year = t.days >= 360
 
@@ -213,7 +231,6 @@ function summarise(t: Trace, faults: number[], line: string): Summary | null {
     low += t.low[d]
     // The outages of a faulty day are partly the house's own.
     if (!faulty) { cuts += t.cuts[d]; longest.push(t.longest[d]) }
-    if (t.band && light >= PROMISE[t.band]) kept++
     for (let h = 0; h < 24; h++) if (!mine.has(d * 24 + h)) { litAt[h] += t.lit[d * 24 + h]; knownAt[h] += t.known[d * 24 + h] }
   }
   if (days < RULES.newcomer) return null
@@ -224,84 +241,122 @@ function summarise(t: Trace, faults: number[], line: string): Summary | null {
     cuts: longest.length ? cuts / longest.length : 0,
     longest: longest.length ? median(longest) : 0,
     low: lit ? low / lit : 0,
-    kept: t.band ? kept / days : null,
     months: months.map(([total, n]) => (year && n >= 5 ? total / n : null)),
   }
 }
 
 export type Sure = 'low' | 'fair' | 'good'
+/** Whether a promise is kept, broken, or too close to say with the meters there are. */
+export type Verdict = 'kept' | 'short' | 'close'
 
 /** What the public sees of an area. Everything in it is rounded, and about no fewer than RULES.fewest homes. */
 export interface Figure {
+  /** Homes, and the lines they hang on. */
   meters: number
   lines: number
-  /** Hours of light a day. */
+  /** Hours of light a day, and how far that may be off; null when a single line is all there is. */
   light: number
-  /** Between these hours lies the light of most homes; null with few meters. */
-  spread: [number, number] | null
+  margin: number | null
   sure: Sure
-  /** Share of each hour of the day that had light, in percent. */
+  /** Between these hours lies the light of most homes; null with few homes. */
+  spread: [number, number] | null
+  /** Percent of each hour of the day that had light. */
   profile: number[]
-  /** Outages a day, and minutes of a usual day's longest one. */
+  /** Outages a week, and minutes of a usual day's longest one. */
   cuts: number
   longest: number
   /** Percent of the time with light in which the voltage was low. */
   low: number
-  bands: { band: Band; meters: number; light: number; kept: number }[]
+  bands: { band: Band; meters: number; light: number; verdict: Verdict }[]
   months: (number | null)[]
 }
 
-const half = (n: number) => Math.round(n * 2) / 2
-
-/** The average of the middle: the ends are left out, so that a few odd meters cannot move it. */
-export function middleMean(values: number[], trim = RULES.trim): number {
-  const sorted = values.toSorted((a, b) => a - b)
-  const cut = Math.floor(sorted.length * trim)
-  return mean(sorted.slice(cut, sorted.length - cut))
-}
-
 /** 95% points of Student's t, for 1, 2, 3… degrees of freedom. */
-const T = [12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26, 2.23, 2.2, 2.18, 2.16, 2.14, 2.13]
+const T = [12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26, 2.23, 2.2, 2.18, 2.16, 2.14, 2.13, 2.12, 2.11, 2.1, 2.09, 2.09]
 
-/** How far the average may be off, in hours. Homes on one line share their outages, so lines count, not meters. */
-export function margin(meters: Summary[]): number {
-  const all = mean(meters.map((m) => m.light))
-  const lines = [...Map.groupBy(meters, (m) => m.line).values()]
-  const within = meters.reduce((s, m) => s + (m.light - mean(lines.find((l) => l.includes(m))!.map((x) => x.light))) ** 2, 0) / Math.max(1, meters.length - lines.length)
-  if (lines.length < 2) return 1.96 * Math.sqrt(within / meters.length)
-  const between = lines.reduce((s, l) => s + ((l.length / meters.length) * (mean(l.map((m) => m.light)) - all)) ** 2, 0) * (lines.length / (lines.length - 1))
-  return (T[lines.length - 2] ?? 1.96) * Math.sqrt(between + within / meters.length)
+/** One value for each line: the middle of its meters, with the weight the line has earned. */
+function lineValues(meters: Summary[], pick: (m: Summary) => number | null): { value: number; weight: number }[] {
+  return [...Map.groupBy(meters, (m) => m.line).values()].flatMap((line) => {
+    const values = line.map(pick).filter((v) => v !== null)
+    return values.length ? [{ value: median(values), weight: Math.min(values.length, RULES.fullLine) / RULES.fullLine }] : []
+  })
 }
 
-/** The figure of an area, or null when too few meters back it. */
+/** The average over lines; with many lines, without the tenth at each end. */
+export function overLines(values: { value: number; weight: number }[]): number {
+  const all = values.reduce((s, v) => s + v.weight, 0)
+  const cut = values.length >= RULES.trimFrom ? all * RULES.trim : 0
+  let [passed, total, counted] = [0, 0, 0]
+  for (const { value, weight } of values.toSorted((a, b) => a.value - b.value)) {
+    const part = Math.max(0, Math.min(passed + weight, all - cut) - Math.max(passed, cut))
+    total += value * part
+    counted += part
+    passed += weight
+  }
+  return total / counted
+}
+
+/**
+ * How far the average may be off, in hours, with 95% confidence; null for a single line.
+ * Homes on one line share their outages, so it is the number of lines that counts, not of homes.
+ */
+export function margin(meters: Summary[]): number | null {
+  const lines = lineValues(meters, (m) => m.light)
+  const all = lines.reduce((s, l) => s + l.weight, 0)
+  // So many full lines would be worth as much as these.
+  const worth = all ** 2 / lines.reduce((s, l) => s + l.weight ** 2, 0)
+  if (worth < 1.5) return null
+  const middle = lines.reduce((s, l) => s + l.value * l.weight, 0) / all
+  const spread = Math.sqrt((lines.reduce((s, l) => s + l.weight * (l.value - middle) ** 2, 0) / all) * (worth / (worth - 1)))
+  return ((T[Math.max(0, Math.floor(worth) - 2)] ?? 1.96) * Math.max(spread, RULES.leastSpread)) / Math.sqrt(worth)
+}
+
+const verdict = (light: number, off: number | null, promise: number): Verdict =>
+  off === null ? (light >= promise ? 'kept' : light < promise - 2 ? 'short' : 'close') : light - off >= promise ? 'kept' : light + off < promise ? 'short' : 'close'
+
+/** The figure of an area, or null when too few homes back it. */
 export function figure(meters: Summary[]): Figure | null {
   if (meters.length < RULES.fewest) return null
-  const light = middleMean(meters.map((m) => m.light))
+  const average = (pick: (m: Summary) => number, of = meters) => overLines(lineValues(of, pick))
+  const light = average((m) => m.light)
   const lines = new Set(meters.map((m) => m.line)).size
   const off = margin(meters)
   const sorted = meters.map((m) => m.light).sort((a, b) => a - b)
-  const at = (share: number) => sorted[Math.round(share * (sorted.length - 1))]
-  const average = (pick: (m: Summary) => number) => middleMean(meters.map(pick))
-  const shape = Array.from({ length: 24 }, (_, h) => mean(meters.map((m) => m.profile[h])))
+  const at = (share: number) => Math.round(sorted[Math.round(share * (sorted.length - 1))])
+  const days = median(meters.map((m) => m.days))
+  const earns = (g: typeof RULES.good) => meters.length >= g.homes && lines >= g.lines && days >= g.days && off !== null && off <= g.margin
+  const shape = Array.from({ length: 24 }, (_, h) => average((m) => m.profile[h]))
   const scale = light / Math.max(0.01, shape.reduce((a, b) => a + b, 0))
   return {
     meters: meters.length,
     lines,
-    light: half(light),
-    spread: meters.length >= RULES.spreadFrom ? [half(at(0.1)), half(at(0.9))] : null,
-    sure: meters.length >= 30 && off <= 1.5 ? 'good' : meters.length >= 10 && off <= 3 ? 'fair' : 'low',
+    light: Math.round(light),
+    margin: off === null ? null : Math.ceil(off),
+    sure: earns(RULES.good) ? 'good' : earns(RULES.fair) ? 'fair' : 'low',
+    spread: meters.length >= RULES.spreadFrom ? [at(0.1), at(0.9)] : null,
     profile: shape.map((s) => Math.min(100, Math.round(s * scale * 100))),
-    cuts: half(average((m) => m.cuts)),
-    longest: Math.round(median(meters.map((m) => m.longest)) / 15) * 15,
-    low: Math.round(average((m) => m.low) * 100),
-    bands: BANDS.flatMap((band) => {
-      const mine = meters.filter((m) => m.band === band)
-      if (mine.length < RULES.fewest) return []
-      return [{ band, meters: mine.length, light: half(middleMean(mine.map((m) => m.light))), kept: Math.round(mean(mine.map((m) => m.kept!)) * 100) }]
-    }),
+    cuts: Math.round(average((m) => m.cuts) * 7),
+    longest: Math.round(average((m) => m.longest) / 30) * 30,
+    low: Math.round(average((m) => m.low) * 20) * 5,
+    bands: byBand(meters),
     months: Array.from({ length: 12 }, (_, i) => {
-      const values = meters.map((m) => m.months[i]).filter((v) => v !== null)
-      return values.length >= RULES.fewest ? half(middleMean(values)) : null
+      const there = meters.filter((m) => m.months[i] !== null)
+      return there.length >= RULES.fewest ? Math.round(average((m) => m.months[i]!, there)) : null
     }),
   }
+}
+
+/** The light in each billed band. A band is held back when it, or what is left after showing it, would be a few homes only. */
+function byBand(meters: Summary[]): Figure['bands'] {
+  const groups = BANDS.map((band) => ({ band, mine: meters.filter((m) => m.band === band) })).filter((g) => g.mine.length >= RULES.fewest)
+  let rest = meters.length - groups.reduce((n, g) => n + g.mine.length, 0)
+  while (rest > 0 && rest < RULES.fewest && groups.length) {
+    const smallest = groups.reduce((a, b) => (b.mine.length < a.mine.length ? b : a))
+    groups.splice(groups.indexOf(smallest), 1)
+    rest += smallest.mine.length
+  }
+  return groups.map(({ band, mine }) => {
+    const light = overLines(lineValues(mine, (m) => m.light))
+    return { band, meters: mine.length, light: Math.round(light), verdict: verdict(light, margin(mine), PROMISE[band]) }
+  })
 }

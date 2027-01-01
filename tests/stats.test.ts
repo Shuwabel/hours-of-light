@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
-import { newSession, passwordMatches, validSession } from '../lib/auth.ts'
-import { openEmbedded, type Db } from '../lib/db.ts'
+import type { Db } from '../lib/db.ts'
 import { record, scheduledLight } from '../lib/house.ts'
 import { days, firstDay, halfHours, monthStart, nextMonth, status } from '../lib/stats.ts'
+import { withHome } from './helpers.ts'
 import { addDays, dayKey, parseDay, span } from '../lib/time.ts'
 
 let db: Db
@@ -11,7 +11,7 @@ const day = parseDay('2026-12-10')!
 const at = (minute: number) => new Date(day.getTime() + minute * 60_000)
 
 before(async () => {
-  db = await openEmbedded()
+  db = await withHome()
   // Light 22:00 to 02:00 over midnight, out 02:00 to 05:30, light 05:30 to 06:00.
   await db.query(
     `insert into readings select 'm', t, 220, 215, 225, 1, 130, 2 from generate_series($1::timestamptz, $2, '1 minute') t
@@ -39,7 +39,7 @@ test('half hours without light are empty, not zero', async () => {
 })
 
 test('status says since when', async () => {
-  await db.query(`insert into meters values ('m', $1, $2, $1, 220, 1, 120)`, [at(360), at(330)])
+  await db.query(`update meters set seen_at = $1, booted_at = $2, covered_to = $1, volts = 220, amps = 1, watts = 120`, [at(360), at(330)])
   const on = await status(db, 'm', at(360))
   assert.ok(on.state === 'on' && on.since?.getTime() === at(330).getTime())
   assert.equal((await status(db, 'm', at(370))).state, 'silent')
@@ -60,17 +60,4 @@ test('the made-up house repeats itself exactly', () => {
   assert.deepEqual(record(t), record(t))
   const lit = Array.from({ length: 30 * 1440 }, (_, i) => scheduledLight(t + i * 60)).filter(Boolean).length / (30 * 1440)
   assert.ok(lit > 0.5 && lit < 0.95, `light ${Math.round(lit * 100)}% of the time`)
-})
-
-test('sessions expire, cannot be forged, and end when the password changes', () => {
-  process.env.SESSION_SECRET = 'test-secret-value'
-  process.env.APP_PASSWORD = 'test-password-1'
-  const token = newSession()
-  assert.ok(validSession(token))
-  assert.ok(!validSession(token, Date.now() + 61 * 86_400_000))
-  assert.ok(!validSession(`${Date.now() + 1e12}.${token.split('.')[1]}`))
-  assert.ok(!validSession(undefined) && !validSession('') && !validSession('x.y.z'))
-  assert.ok(passwordMatches('test-password-1') && !passwordMatches('test-password-2'))
-  process.env.APP_PASSWORD = 'test-password-2'
-  assert.ok(!validSession(token))
 })
