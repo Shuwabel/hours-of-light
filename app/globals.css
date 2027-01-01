@@ -258,8 +258,7 @@ dd { margin: 0; }
 .find li b, .hits b { font-size: 20px; font-weight: 500; white-space: nowrap; } .find li b small, .hits b small { font-size: 14px; color: var(--soft); } .find li em, .hits em { font-style: normal; font-size: 13px; color: var(--soft); white-space: nowrap; }
 @keyframes turn { to { transform: rotate(360deg); } } .find svg { transform-origin: center; }
 
-/* The (i) beside a term */@media (max-width: 350px) { .top > nav a { padding: 0 6px; font-size: 14px; } }
-
+/* The (i) beside a term */
 .info { display: inline-block; position: relative; font-weight: 400; vertical-align: middle; }
 .info summary { list-style: none; display: grid; place-items: center; width: 28px; height: 28px; margin: -8px 0 -8px 2px; cursor: pointer; position: relative; border-radius: 50%; } .info summary::-webkit-details-marker { display: none; }
 .info summary::before { content: ''; position: absolute; inset: -8px; }
@@ -415,4 +414,4 @@ dd { margin: 0; }
   .login .day { gap: 2px; padding: 10px; } .login .day i, .day i::after { border-radius: 1px; } .foot nav { gap: 16px; } .foot p { padding-bottom: 8px; }
   .companies thead { display: none; } .companies tr { display: grid; grid-template-columns: 1fr auto; } .companies th { grid-column: 1 / 2; } .companies td { padding: 0 0 10px; font-size: 14px; } .companies td:nth-of-type(1) { grid-area: 2 / 1; } .companies td:nth-of-type(2) { grid-area: 1 / 2; align-self: center; } .companies td:nth-of-type(3) { grid-area: 2 / 2; text-align: right; } .companies td:nth-of-type(4) { display: none; } .companies [data-part] th { padding-left: 0; }
 }
-
+@media (max-width: 350px) { .top > nav a { padding: 0 5px; font-size: 14px; } }
