@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import type { Db } from './db.ts'
 import { RULES, clean, figure, type Band, type Figure, type Summary, type Trace } from './figure.ts'
 import { company, companyAt } from './companies.ts'
@@ -152,14 +153,16 @@ async function nationalBlackouts(db: Db, start: Date, end: Date): Promise<number
   return rows.map((r) => Math.round((parseDay(r.day)!.getTime() - start.getTime()) / DAY) * 24 + r.hour).sort((a, b) => a - b)
 }
 
-/** Works out the public figures of every place afresh, from the homes whose owners agreed to it. */
-export async function makeFigures(db: Db, now: Date): Promise<number> {
+/** Works out the public figures of every place afresh, from the homes whose owners agreed to it. Null when nothing changed since the last time. */
+export async function makeFigures(db: Db, now: Date): Promise<number | null> {
   const end = figuresUpTo(now)
   const start = addDays(end, -YEAR)
-  const homes = await db.query<{ device: string; place: string; band: Band | null; placed_at: Date }>(
-    `select device, place, band, placed_at from meters m
+  const homes = await db.query<{ device: string; place: string; band: Band | null; placed_at: Date; closed: string }>(
+    `select device, place, band, placed_at, least(closed_to, $2::date)::text as closed from meters m
      where ${AGREED}
-       and exists (select 1 from meter_days d where d.device = m.device and d.day >= $1)`, [dayKey(start)])
+       and exists (select 1 from meter_days d where d.device = m.device and d.day >= $1) order by device`, [dayKey(start), dayKey(end)])
+  const stamp = `figures ${createHash('sha256').update(JSON.stringify([end, RULES, homes])).digest('hex')}`
+  if ((await db.query('select 1 from jobs where name = $1', [stamp])).length) return null
   const counted: { place: string; summary: Summary }[] = []
   const down = await nationalBlackouts(db, start, end)
   // Neighbours are the meters of one LGA.
@@ -188,6 +191,8 @@ export async function makeFigures(db: Db, now: Date): Promise<number> {
       await query('insert into figures (id, figure, made_at) values ($1, $2, $3) on conflict (id) do update set figure = excluded.figure, made_at = excluded.made_at', [id, JSON.stringify(f), now])
     }
     await query('delete from figures where not id = any($1)', [made.map(([id]) => id)])
+    await query(`delete from jobs where name like 'figures %'`)
+    await query('insert into jobs (name, ran_at) values ($1, $2) on conflict (name) do nothing', [stamp, now])
   })
   return made.length
 }

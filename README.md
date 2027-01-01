@@ -48,7 +48,7 @@ npm run sim       # a simulated meter
 
 | Command | What it does |
 |---|---|
-| `npm test`, `npm run typecheck` | 79 tests, and the types |
+| `npm test`, `npm run typecheck` | 80 tests, and the types |
 | `npm run places:fetch`, `npm run places:build` | download the open place data and build `data/areas.json`, `places.csv`, `borders.json` and `feeders.csv` from it |
 | `npm run data` | generate a year of homes and work out every figure, under a minute |
 | `npm run data:check` | hold the figures against the known truth of the generated homes |

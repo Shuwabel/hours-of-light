@@ -6,8 +6,9 @@ import { hashPassword } from '../lib/auth.ts'
 import { openEmbedded, type Db } from '../lib/db.ts'
 import type { Figure, Summary } from '../lib/figure.ts'
 import { moveHome } from '../lib/homes.ts'
-import { closeDays, figuresUpTo, makeFigures, publish, rollUp, tidyUp, KEEP } from '../lib/rollup.ts'
+import { closeDays, figuresUpTo, makeFigures, publish, rollUp, tally, tidyUp, KEEP } from '../lib/rollup.ts'
 import { DAY, HOUR, MINUTE, addDays, dayStart } from '../lib/time.ts'
+import { places } from '../lib/places.ts'
 import { plug } from './helpers.ts'
 
 let db: Db
@@ -70,6 +71,7 @@ test('homes of an area become its figure, and that of everything above it', asyn
   await plug(db, 'kano', 'kano/dala', 'B', addDays(TODAY, -40)); await lived('kano', 20, [0, 12])
   await closeDays(db, NOW)
   await makeFigures(db, NOW)
+  assert.equal(await makeFigures(db, NOW), null, 'nothing changed, nothing is done')
   const made = await figures()
   // Nothing for the whole country: less the FCT, it would be the one home in Kano.
   assert.deepEqual([...made.keys()].sort(), ['company:aedc', 'fct', 'fct/abuja-municipal', GWARINPA])
@@ -151,4 +153,29 @@ test('one dark neighbourhood is not taken for the national grid', async () => {
   await closeDays(db, NOW)
   await makeFigures(db, NOW)
   assert.equal((await figures()).get('kano/dala')?.meters, 5)
+})
+
+test('whatever homes there are, no published group less the published groups inside it is one to four homes', () => {
+  const states = ['fct', 'niger', 'kogi', 'lagos', 'ogun']
+  const spots = states.flatMap((s) => places().children(s).slice(0, 4).flatMap((lga) => places().children(lga.id).filter((p) => p.kind !== 'village').slice(0, 5))).map((p) => p.id)
+  let seed = 7
+  const random = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n }
+  let shown = 0
+  for (let round = 0; round < 60; round++) {
+    const meters = spots.filter(() => random(3) === 0).flatMap((place) => home(place, 1 + random(9)))
+    const groups = new Map([...tally(meters)].map(([id, list]) => [id, new Set(list)]))
+    const made = [...publish(meters).keys()]
+    shown += made.length
+    for (const whole of made) {
+      const all = groups.get(whole)!
+      const inside = made.filter((id) => id !== whole && groups.get(id)!.size < all.size && [...groups.get(id)!].every((m) => all.has(m)))
+      const left = (ids: string[]) => { const rest = new Set(all); for (const id of ids) for (const m of groups.get(id)!) rest.delete(m); return rest.size }
+      const named = (id: string) => id.startsWith('company:')
+      for (const taken of [...inside.map((id) => [id]), inside.filter((id) => !named(id)), inside.filter(named)]) {
+        const rest = left(taken)
+        assert.ok(!taken.length || rest === 0 || rest >= 5, `${whole || 'the country'} less ${taken} leaves ${rest}`)
+      }
+    }
+  }
+  assert.ok(shown > 300, `and still shows something: ${shown}`)
 })

@@ -51,7 +51,7 @@ One app, two modes. Without settings it is the demo: figures from a file, and a 
 
 ## Limits
 
-- **Size.** The hourly round reads a year of days for every home that takes part. That is fine for a few thousand homes on one small database. Beyond that, keep each home's summary and only work out the local governments where a day was closed.
+- **Size.** When a home joined, left or caught up, and at the start of a week, the hourly round reads a year of days for every home that takes part. 2,000 homes with 200 days each take about 14 seconds on an ordinary computer, so a few thousand are fine. Beyond that, keep each home's summary and only work out the local governments where a day was closed.
 - **The embedded database** allows one process. Use a hosted Postgres for more than one copy of the app.
 - **Invented homes.** Accounts are not checked against a bill, so somebody with enough of them can bend a small area's figure: three meters that agree on the same invented outages count as a line. And whoever runs four of an area's five homes can learn, week by week and roughly, about the fifth. Opening sign-up by invitation is the answer while areas are small. `/method` says what is caught.
 - **Sign-up tells whether an address has an account.** Without sending e-mail this cannot be hidden; ten sign-ups a day from one address is the brake.
