@@ -22,6 +22,10 @@ How many hours of light does an area in Nigeria really get, and is that what its
 
 ![A place page: hours of light, bands against their promise, and the usual day as a louvre window](docs/images/place.png)
 
+![Three places side by side, each with its usual day as a window](docs/images/compare.png)
+
+![A home on the day the light went at 14:20: the window of today, the last seven days, outages, power and cost](docs/images/today.png)
+
 ## Run it
 
 Node 24 or later.

@@ -258,7 +258,8 @@ dd { margin: 0; }
 .find li b, .hits b { font-size: 20px; font-weight: 500; white-space: nowrap; } .find li b small, .hits b small { font-size: 14px; color: var(--soft); } .find li em, .hits em { font-style: normal; font-size: 13px; color: var(--soft); white-space: nowrap; }
 @keyframes turn { to { transform: rotate(360deg); } } .find svg { transform-origin: center; }
 
-/* The (i) beside a term */
+/* The (i) beside a term */@media (max-width: 350px) { .top > nav a { padding: 0 6px; font-size: 14px; } }
+
 .info { display: inline-block; position: relative; font-weight: 400; vertical-align: middle; }
 .info summary { list-style: none; display: grid; place-items: center; width: 28px; height: 28px; margin: -8px 0 -8px 2px; cursor: pointer; position: relative; border-radius: 50%; } .info summary::-webkit-details-marker { display: none; }
 .info summary::before { content: ''; position: absolute; inset: -8px; }
