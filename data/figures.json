@@ -2,14 +2,14 @@
   "generated": true,
   "from": "2026-01-01",
   "to": "2026-12-31",
-  "homes": 157351,
-  "lines": 12312,
-  "counted": 150370,
+  "homes": 157743,
+  "lines": 20615,
+  "counted": 149595,
   "left": {
-    "new": 791,
-    "backup": 6190,
+    "new": 797,
+    "backup": 7351,
     "odd": 0
   },
-  "minutes": 57169282142,
-  "figures": 7670
+  "minutes": 57292788995,
+  "figures": 7657
 }

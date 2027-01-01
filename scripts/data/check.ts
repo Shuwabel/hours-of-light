@@ -1,6 +1,7 @@
 // How close do the rules come to the truth? For generated homes the truth is known: each line's own outages.
-//   npm run data:check
-import { PROMISE, RULES, blackouts, clean, linesOf, overLines, type Summary } from '../../lib/figure.ts'
+//   npm run data:check     prints the result and writes data/check.json for the method page
+import { writeFileSync } from 'node:fs'
+import { RULES, blackouts, clean, linesOf, overLines, type Summary } from '../../lib/figure.ts'
 import { homeTrace, outagesOf, type GridHome } from '../../lib/grid.ts'
 import { homesAt, linesAt, takesPart } from '../../lib/neighbourhood.ts'
 import { places } from '../../lib/places.ts'
@@ -53,4 +54,5 @@ console.log('hours off the truth, all meters averaged:', off(errors.raw))
 console.log('hours off the truth, after the rules:    ', off(errors.cleaned))
 console.log('left out by nature:', Object.fromEntries(Object.entries(caught).map(([k, [a, b]]) => [k, `${a} of ${b}`])))
 console.log(`lines: ${split} real, ${groups} found, ${mixed} found lines hold homes of more than one real line`)
-console.log('promises', PROMISE)
+const { worst, typical } = off(errors.cleaned)
+writeFileSync('data/check.json', JSON.stringify({ lgas: all.length, homes: all.reduce((n, l) => n + l.traces.length, 0), typical, worst }) + '\n')

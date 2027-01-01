@@ -2,53 +2,134 @@
 import { revalidatePath } from 'next/cache'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { SESSION, SESSION_DAYS, newSession, passwordMatches } from '@/lib/auth.ts'
+import { consent, deleteAccount, endSession, logIn, newSession, recover, signUp, tooMany, type Outcome } from '@/lib/accounts.ts'
+import { SESSION, SESSION_DAYS } from '@/lib/auth.ts'
 import { db } from '@/lib/db.ts'
 import { readDemo, writeDemo } from '@/lib/demo-cookie.ts'
-import { demoSource, isDemo } from '@/lib/demo.ts'
-import { requireLogin } from '@/lib/session.ts'
-import { clock, span } from '@/lib/time.ts'
+import { demoSource } from '@/lib/demo.ts'
+import { BANDS, type Band } from '@/lib/figure.ts'
+import { addHome, canLiveIn, homeOf, moveHome, newKey } from '@/lib/homes.ts'
+import { isDemo, signupsOpen } from '@/lib/mode.ts'
+import { linesAt } from '@/lib/neighbourhood.ts'
+import { places } from '@/lib/places.ts'
+import { isPushAddress } from '@/lib/push.ts'
+import { requireHome, requireUser } from '@/lib/session.ts'
+import { priceOf } from '@/lib/tariffs.ts'
+import { companyAt } from '@/lib/companies.ts'
+import { HOUR, clock, span } from '@/lib/time.ts'
 
-export type FormState = { error?: string }
+export type AccountState = { field?: string; error?: string; typed?: Record<string, string>; /** Shown once. */ recovery?: string }
 export type SettingsState = { error?: string; field?: string; saved?: boolean; typed?: Record<string, string> }
+export type HomeState = { error?: string; field?: string; /** Shown once. */ meter?: { device: string; key: string }; saved?: boolean }
 
-export async function login(_: FormState, form: FormData): Promise<FormState> {
-  if (isDemo()) redirect('/')
-  const store = await db()
-  const source = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'direct'
-  await store.query(`delete from login_attempts where at < now() - interval '15 minutes'`)
-  const [{ tries }] = await store.query<{ tries: number }>(
-    'select count(*)::int as tries from login_attempts where source = $1', [source])
-  if (tries >= 10) return { error: 'Too many attempts. Try again in 15 minutes.' }
+const text = (form: FormData, name: string) => String(form.get(name) ?? '').slice(0, 1000)
+const typed = (form: FormData, ...secret: string[]) => Object.fromEntries([...form].filter(([k]) => !k.startsWith('$') && !secret.includes(k)).map(([k, v]) => [k, String(v)]))
+/** Where a request came from, for counting tries. Trust it only behind a host that sets the header itself: docs/running.md. */
+const from = async () => (await headers()).get('x-forwarded-for')?.split(',')[0].trim().slice(0, 60) || 'direct'
 
-  if (!passwordMatches(String(form.get('password') ?? ''))) {
-    await store.query('insert into login_attempts (source) values ($1)', [source])
-    return { error: 'Wrong password' }
-  }
-  await store.query('delete from login_attempts where source = $1', [source])
-  ;(await cookies()).set(SESSION, newSession(), {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production' && !(await headers()).get('host')?.startsWith('localhost'),
-    path: '/',
-    maxAge: SESSION_DAYS * 86_400,
+async function startSession(user: string) {
+  const head = await headers()
+  ;(await cookies()).set(SESSION, await newSession(await db(), user, new Date()), {
+    httpOnly: true, sameSite: 'lax', path: '/', maxAge: SESSION_DAYS * 86_400,
+    secure: process.env.NODE_ENV === 'production' && !/^(localhost|127\.0\.0\.1)(:|$)/.test(head.get('host') ?? ''),
   })
-  redirect('/')
+}
+const refused = (outcome: Extract<Outcome<object>, { ok: false }>, form: FormData): AccountState =>
+  ({ field: outcome.field, error: outcome.error, typed: typed(form, 'password', 'code') })
+
+export async function join(_: AccountState, form: FormData): Promise<AccountState> {
+  if (isDemo()) redirect('/my/home')
+  if (!signupsOpen()) return { field: 'form', error: 'New accounts are closed' }
+  const outcome = await signUp(await db(), {
+    email: text(form, 'email'), password: text(form, 'password'), adult: form.has('adult'), area: form.has('area'), abroad: form.has('abroad'),
+  }, await from(), new Date())
+  if (!outcome.ok) return refused(outcome, form)
+  await startSession(outcome.user.id)
+  return { recovery: outcome.recovery }
+}
+
+export async function login(_: AccountState, form: FormData): Promise<AccountState> {
+  if (isDemo()) redirect('/my')
+  const outcome = await logIn(await db(), { email: text(form, 'email'), password: text(form, 'password') }, await from(), new Date())
+  if (!outcome.ok) return refused(outcome, form)
+  await startSession(outcome.user.id)
+  redirect('/my')
+}
+
+export async function resetPassword(_: AccountState, form: FormData): Promise<AccountState> {
+  if (isDemo()) redirect('/my')
+  const outcome = await recover(await db(), { email: text(form, 'email'), code: text(form, 'code'), password: text(form, 'password') }, await from(), new Date())
+  if (!outcome.ok) return refused(outcome, form)
+  await startSession(outcome.user.id)
+  return { recovery: outcome.recovery }
 }
 
 export async function logout() {
+  const jar = await cookies()
+  const token = jar.get(SESSION)?.value
+  if (token && !isDemo()) await endSession(await db(), token)
+  jar.delete(SESSION)
+  redirect('/')
+}
+
+/** Puts the home on the map, or moves it. The first time, the answer holds the meter's key. */
+export async function saveHome(_: HomeState, form: FormData): Promise<HomeState> {
+  const place = text(form, 'place')
+  const choice = text(form, 'band')
+  const band = BANDS.find((b) => b === choice) ?? null
+  if (!canLiveIn(place)) return { field: 'place', error: 'Choose your area from the list' }
+  if (!band && choice !== 'unknown') return { field: 'band', error: 'Choose your band, or that you do not know it' }
+  const now = new Date()
+  if (isDemo()) {
+    const state = await readDemo(now)
+    const price = band && priceOf(companyAt(place), band)
+    await writeDemo({ ...state, home: { place, band: band ?? linesAt(places().get(place)!)[0]?.band ?? 'C' }, settings: { ...state.settings, tariff: price?.naira ?? state.settings.tariff } })
+    redirect('/my')
+  }
+  const user = await requireUser()
+  const store = await db()
+  if (await homeOf(store, user.id)) {
+    await moveHome(store, user.id, place, band, now)
+    revalidatePath('/my', 'layout')
+    return { saved: true }
+  }
+  const made = await addHome(store, user.id, place, band, now)
+  const price = band && priceOf(companyAt(place), band)
+  if (made && price) await store.query('update meters set tariff = $2 where device = $1', [made.device, price.naira])
+  return made ? { meter: made } : { error: 'This account already has a home', field: 'form' }
+}
+
+/** Another key for the meter; the old one stops working. */
+export async function renewKey(): Promise<HomeState> {
+  if (isDemo()) return {}
+  const { user, home } = await requireHome()
+  const store = await db()
+  if (await tooMany(store.query, 'key', user.id, 10, new Date(), HOUR)) return { error: 'Too many new keys. Wait an hour', field: 'form' }
+  const key = await newKey(store, user.id)
+  return key ? { meter: { device: home.device!, key } } : {}
+}
+
+export async function shareWithArea(form: FormData) {
+  if (isDemo()) return
+  const user = await requireUser()
+  await consent((await db()).query, user.id, 'area', form.get('given') === 'yes', new Date())
+  revalidatePath('/my/settings')
+}
+
+export async function removeAccount(_: AccountState, form: FormData): Promise<AccountState> {
+  if (isDemo()) return {}
+  const user = await requireUser()
+  const outcome = await deleteAccount(await db(), user.id, text(form, 'password'), new Date())
+  if (!outcome.ok) return refused(outcome, form)
   ;(await cookies()).delete(SESSION)
-  redirect('/login')
+  redirect('/')
 }
 
 export async function saveSettings(_: SettingsState, form: FormData): Promise<SettingsState> {
-  await requireLogin()
   // A refused form comes back as it was typed.
-  const refuse = (field: string, error: string): SettingsState => ({
-    field, error, typed: Object.fromEntries([...form].map(([k, v]) => [k, String(v)])),
-  })
-  const text = String(form.get('tariff') ?? '').replace(/[₦,\s]/g, '')
-  const tariff = text === '' ? null : Number(text)
+  const refuse = (field: string, error: string): SettingsState => ({ field, error, typed: typed(form) })
+  const naira = text(form, 'tariff').replace(/[₦,\s]/g, '')
+  const tariff = naira === '' ? null : Number(naira)
   if (tariff !== null && !(tariff > 0 && tariff < 100_000)) return refuse('tariff', 'Enter an amount above 0, or leave it empty')
   const low = Number(form.get('volts_low'))
   const high = Number(form.get('volts_high'))
@@ -57,30 +138,35 @@ export async function saveSettings(_: SettingsState, form: FormData): Promise<Se
   const flags = { alert_out: form.has('alert_out'), alert_back: form.has('alert_back'), alert_volts: form.has('alert_volts') }
   if (isDemo()) {
     await writeDemo({ ...(await readDemo(new Date())), settings: { tariff, volts_low: low, volts_high: high, ...flags } })
-    revalidatePath('/', 'layout')
-    return { saved: true }
+  } else {
+    const { home } = await requireHome()
+    await (await db()).query(
+      'update meters set tariff = $2, volts_low = $3, volts_high = $4, alert_out = $5, alert_back = $6, alert_volts = $7 where device = $1',
+      [home.device, tariff, low, high, flags.alert_out, flags.alert_back, flags.alert_volts])
   }
-  await (await db()).query(
-    'update settings set tariff = $1, volts_low = $2, volts_high = $3, alert_out = $4, alert_back = $5, alert_volts = $6',
-    [tariff, low, high, flags.alert_out, flags.alert_back, flags.alert_volts])
-  revalidatePath('/', 'layout')
+  revalidatePath('/my', 'layout')
   return { saved: true }
 }
 
+const MOST_PHONES = 10
 export async function addDevice(input: { endpoint?: string; keys?: { p256dh?: string; auth?: string } }) {
   if (isDemo()) return
-  await requireLogin()
-  const { endpoint, keys } = input
-  if (!endpoint?.startsWith('https://') || endpoint.length > 2000 || !keys?.p256dh || !keys.auth) throw new Error('Invalid subscription')
-  await (await db()).query(
-    `insert into push_subscriptions (endpoint, p256dh, auth) values ($1, $2, $3)
-     on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth`, [endpoint, keys.p256dh, keys.auth])
+  const user = await requireUser()
+  const { endpoint, keys } = input ?? {}
+  const short = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length < 200
+  if (!isPushAddress(endpoint) || !short(keys?.p256dh) || !short(keys?.auth)) throw new Error('Invalid subscription')
+  await (await db()).tx(async (query) => {
+    await query(
+      `insert into push_subscriptions (endpoint, user_id, p256dh, auth) values ($1, $2, $3, $4)
+       on conflict (endpoint) do update set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth, created_at = now()`, [endpoint, user.id, keys!.p256dh, keys!.auth])
+    await query(`delete from push_subscriptions where user_id = $1 and endpoint not in (select endpoint from push_subscriptions where user_id = $1 order by created_at desc limit ${MOST_PHONES})`, [user.id])
+  })
 }
 
 export async function removeDevice(endpoint: string) {
   if (isDemo()) return
-  await requireLogin()
-  await (await db()).query('delete from push_subscriptions where endpoint = $1', [String(endpoint)])
+  const user = await requireUser()
+  await (await db()).query('delete from push_subscriptions where endpoint = $1 and user_id = $2', [String(endpoint), user.id])
 }
 
 /** Demo only: cuts or restores the light for this visitor, and returns the alert a phone would get. */
@@ -88,10 +174,12 @@ export async function switchLight(_: { title: string; body: string; at: number }
   if (!isDemo()) return null
   const now = new Date()
   const state = await readDemo(now)
+  const home = state.home
+  if (!home) return null
   const on = form.get('on') === 'yes'
-  const before = await demoSource(state, now).status()
+  const before = await demoSource({ ...state, home }, now).status()
   await writeDemo({ ...state, light: [...state.light, [now.getTime(), on]] })
-  revalidatePath('/', 'layout')
+  revalidatePath('/my', 'layout')
   const since = before.state === 'out' ? before.since : null
   return on
     ? { title: 'Light is back', body: since ? `Out for ${span(now.getTime() - since.getTime())}, since ${clock(since)}` : `Since ${clock(now)}`, at: now.getTime() }

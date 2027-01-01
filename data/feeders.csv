@@ -237,6 +237,7 @@ aedc,fct/abuja-municipal,132KV KUKWABA TS_33KV FDR L34_B6_6A,B,2026-09,fct/abuja
 aedc,fct/abuja-municipal,132KV KUKWABA TS_33KV FDR L34_WUYE1_10A,B,2026-09,
 aedc,fct/abuja-municipal,132KV KUKWABA TS_33KV FDR L34_WUYE2_7B,B,2026-09,fct/abuja-municipal/algamji-estate
 aedc,fct/abuja-municipal,132KV KUKWABA TS_33KV FDR L34_WUYE2_8B,B,2026-09,
+aedc,fct/abuja-municipal,132KV KUKWABA TS_33KV FDR L35_PL_PL,A,2026-09,fct/abuja-municipal/idu
 aedc,fct/abuja-municipal,132KV SULEJA TS_33KV DEIDEI FDR_JIWA_FD2 JIWA,C,2026-09,fct/abuja-municipal/jabi
 aedc,fct/abuja-municipal,AT2_GWARINPA FDR_M42_K14 A 383,A,2026-07,
 aedc,fct/abuja-municipal,AT2_GWARINPA FDR_M42_K14,A,2026-11,
@@ -409,6 +410,12 @@ aedc,nasarawa/akwanga,AT7_FDR 3(WATERBOARD)_PL_PL,A,2026-11,
 aedc,nasarawa/akwanga,AT8_KEFFI_PL_PL,B,2026-08,
 aedc,nasarawa/akwanga,FDR)_A20_FD1 AT7_FDR 1 (AKWANGA,D,2026-08,
 aedc,nasarawa/doma,330KV APIR-LAFIA LINE 1&2_132KV LAFIA TS_33KV FDR A2_DOMA_ANDOMA FDR,D,2026-09,nasarawa/doma/doma
+aedc,nasarawa/karu,132KV KARU TS 33KV FDR K4 J22 FD4,D,2026-09,nasarawa/karu/mararaba
+aedc,nasarawa/karu,132KV KARU TS_33KV FDR K3_PL_PL,B,2026-09,
+aedc,nasarawa/karu,132KV KARU TS_33KV FDR K4 J22_FD1,D,2026-09,nasarawa/karu/mararaba
+aedc,nasarawa/karu,132KV KARU TS_33KV FDR K4_J22_FD2,D,2026-09,
+aedc,nasarawa/karu,132KV KARU TS_33KV FDR K4_J22_FD3,D,2026-09,
+aedc,nasarawa/karu,132KV KARU TS_33KV FDR K4_PL_PL,B,2026-09,nasarawa/karu/mararaba
 aedc,nasarawa/karu,132KV KARU TS_33KV FDR K5_J32_FD1,D,2026-09,
 aedc,nasarawa/karu,132KV KARU TS_33KV FDR K5_J32_FD2,D,2026-09,nasarawa/karu/masaka nasarawa/karu/kuchikau
 aedc,nasarawa/karu,132KV KARU TS_33KV FDR K5_J32_FD8,D,2026-09,

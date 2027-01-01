@@ -28,8 +28,11 @@ const data = () => (store.__feeders ??= load())
 export const feedersAt = (id: string): Feeder[] => data().byPlace.get(id) ?? []
 export const feedersIn = (area: string): Feeder[] => data().byArea.get(area) ?? []
 
-/** How many lines and homes a place gets by its kind: [lines, fewest homes, most homes]. */
-const SIZE: Partial<Record<Kind, [number, number, number]>> = { city: [6, 60, 150], town: [3, 10, 60], area: [3, 8, 55], estate: [1, 3, 24], village: [1, 2, 14] }
+/** How many lines and homes a place gets by its kind. */
+const SIZE: Partial<Record<Kind, { lines: [number, number]; homes: [number, number] }>> = {
+  city: { lines: [8, 16], homes: [60, 150] }, town: { lines: [2, 6], homes: [10, 60] }, area: { lines: [2, 6], homes: [8, 55] },
+  estate: { lines: [1, 2], homes: [3, 24] }, village: { lines: [1, 1], homes: [2, 14] },
+}
 
 /** The lines that end in a place. */
 export function linesAt(place: Place): Line[] {
@@ -39,17 +42,17 @@ export function linesAt(place: Place): Line[] {
   const [state, lga] = place.id.split('/')
   const company = companyAt(place.id) ?? 'none'
   const real = feedersAt(place.id)
-  // Where the orders name the feeders, their bands are used. Elsewhere bands are drawn from the feeders around.
-  let bands: Band[] = real.map((f) => f.band).slice(0, 10)
-  if (!bands.length) {
-    const around = [feedersIn(`${state}/${lga}`), feedersIn(state)].find((list) => list.length >= 5) ?? []
-    const count = 1 + Math.floor(chance(seed, 1) * size[0])
-    bands = Array.from({ length: count }, (_, i) => {
+  // The feeders that the orders name come first, with their bands. The bands of the rest are drawn from the feeders around.
+  const around = [feedersIn(`${state}/${lga}`), feedersIn(state)].find((list) => list.length >= 5) ?? []
+  const count = size.lines[0] + Math.floor(chance(seed, 1) * (size.lines[1] - size.lines[0] + 1))
+  const bands: Band[] = [
+    ...real.map((f) => f.band).slice(0, 16),
+    ...Array.from({ length: Math.max(0, count - real.length) }, (_, i) => {
       const drawn = around.length ? around[Math.floor(chance(seed, 10 + i) * around.length)].band : BANDS[1 + Math.floor(chance(seed, 10 + i) * 4)]
       // Large users hang on most Band A feeders; homes in villages rarely do.
       return place.kind === 'village' && (drawn === 'A' || drawn === 'B') ? BANDS[2 + Math.floor(chance(seed, 30 + i) * 3)] : drawn
-    })
-  }
+    }),
+  ]
   return bands.map((band, i) => makeLine(`${place.id}~${i + 1}`, band, company, state))
 }
 
@@ -58,7 +61,7 @@ export function homesAt(place: Place, lines: Line[], share: number): GridHome[] 
   const size = SIZE[place.kind]
   if (!size || !lines.length) return []
   const seed = seedOf(place.id)
-  const wanted = (size[1] + chance(seed, 2) ** 1.6 * (size[2] - size[1])) * share
+  const wanted = (size.homes[0] + chance(seed, 2) ** 1.6 * (size.homes[1] - size.homes[0])) * share
   const count = Math.floor(wanted + chance(seed, 3))
   // Lines do not have equally many homes.
   const weights = lines.map((_, i) => 0.3 + chance(seed, 50 + i))

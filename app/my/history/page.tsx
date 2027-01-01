@@ -1,13 +1,11 @@
 import Link from 'next/link'
 import { Kwh, Naira } from '@/components/figures.tsx'
-import { Frame } from '@/components/frame.tsx'
-import { requireLogin } from '@/lib/session.ts'
+import { MyFrame } from '@/components/my-frame.tsx'
 import { source } from '@/lib/source.ts'
 import { monthStart, nextMonth, type Span } from '@/lib/stats.ts'
 import { DAY, MINUTE, clock, dateShort, dayKey, dayStart, longDay, monthName, parseDay, shortDay, span } from '@/lib/time.ts'
 
 export default async function History({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
-  await requireLogin()
   const now = new Date()
   const data = await source(now)
   const today = dayStart(now)
@@ -27,10 +25,10 @@ export default async function History({ searchParams }: { searchParams: Promise<
   const length = (o: (typeof outages)[number]) => (o.ended_at ?? now).getTime() - o.started_at.getTime()
   const longest = outages.toSorted((a, b) => length(b) - length(a))[0]
   const cost = (wh: number) => (settings.tariff === null ? null : (wh / 1000) * settings.tariff)
-  const link = (m: Date) => `/history?month=${dayKey(m).slice(0, 7)}`
+  const link = (m: Date) => `/my/history?month=${dayKey(m).slice(0, 7)}`
 
   return (
-    <Frame at="/history">
+    <MyFrame at="/my/history" home={data.home}>
       <main className="history">
         <section className="block month">
           <div className="stepper">
@@ -63,7 +61,7 @@ export default async function History({ searchParams }: { searchParams: Promise<
           <ul data-cost={settings.tariff !== null || undefined}>
             {list.toReversed().map((d) => (
               <li key={d.key}>
-                <Link href={d.key === dayKey(today) ? '/' : `/?day=${d.key}`}
+                <Link href={d.key === dayKey(today) ? '/my' : `/my?day=${d.key}`}
                   aria-label={`${longDay(d.start)}: ${span(d.light * MINUTE)} of light, ${d.out.length} outages, ${(d.energyWh / 1000).toFixed(1)} kWh`}>
                   <span>{shortDay(d.start)}</span>
                   <Strip on={d.on} out={d.out} />
@@ -77,7 +75,7 @@ export default async function History({ searchParams }: { searchParams: Promise<
           </ul>
         </section>
       </main>
-    </Frame>
+    </MyFrame>
   )
 }
 

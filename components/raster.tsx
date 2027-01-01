@@ -23,3 +23,13 @@ export function MiniWindow({ on, out, only }: { on: Span[]; out: Span[]; only?: 
     </svg>
   )
 }
+
+/** The usual day of an area in small: each slat lit as far across as that hour had light. */
+export function MiniUsual({ profile }: { profile: number[] }) {
+  const lit = profile.flatMap((p, h): Span[] => (p ? [[h * 60, h * 60 + p * 0.6]] : []))
+  return (
+    <svg className="mini" viewBox="0 0 60 95" preserveAspectRatio="none" aria-hidden="true">
+      <path className="mini-out" d={path([[0, 1440]])} /><path className="mini-on" d={path(lit)} />
+    </svg>
+  )
+}

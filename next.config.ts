@@ -3,6 +3,11 @@ import type { NextConfig } from 'next'
 const config: NextConfig = {
   serverExternalPackages: ['@electric-sql/pglite', 'pg', 'web-push'],
   poweredByHeader: false,
+  // The pages read the place list and the figures from files.
+  outputFileTracingIncludes: { '/**': ['./data/*'] },
+  async redirects() {
+    return ['history', 'settings'].map((page) => ({ source: `/${page}`, destination: `/my/${page}`, permanent: false }))
+  },
   async headers() {
     return [
       {

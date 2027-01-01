@@ -23,12 +23,10 @@ export const LGA_NAMES: Record<string, string> = {
   'Kebbi/Koko-Besse': 'Koko/Besse',
 }
 
-/** Names people also type. */
+/** Names people also type, unless they are places of their own in the list. */
 export const LGA_OTHER_NAMES: Record<string, string[]> = {
   'fct/abuja-municipal': ['AMAC', 'Abuja', 'Municipal Area Council'],
-  'lagos/eti-osa': ['Lekki', 'Victoria Island', 'Ikoyi'],
-  'lagos/lagos-mainland': ['Yaba', 'Ebute Metta'],
-  'lagos/amuwo-odofin': ['Festac'],
+  'lagos/lagos-mainland': ['Yaba'],
   'rivers/port-harcourt': ['PH', 'Port Harcourt City', 'PHC'],
   'rivers/obio-akpor': ['Obio Akpor'],
   'ogun/yewa-north': ['Egbado North'],

@@ -1,0 +1,17 @@
+import { exportAccount, tooMany } from '@/lib/accounts.ts'
+import { db } from '@/lib/db.ts'
+import { isDemo } from '@/lib/mode.ts'
+import { currentUser } from '@/lib/session.ts'
+import { HOUR, dayKey } from '@/lib/time.ts'
+
+/** Everything the app holds about whoever is signed in, as a file. */
+export async function GET() {
+  if (isDemo()) return new Response('Not found', { status: 404 })
+  const user = await currentUser()
+  if (!user) return new Response('Sign in first', { status: 401 })
+  const store = await db()
+  const now = new Date()
+  if (await tooMany(store.query, 'export', user.id, 10, now, HOUR)) return new Response('Too many downloads. Wait an hour', { status: 429 })
+  return Response.json(await exportAccount(store, user.id), {
+    headers: { 'Content-Disposition': `attachment; filename="up-nepa-${dayKey(now)}.json"`, 'Cache-Control': 'private, no-store' } })
+}

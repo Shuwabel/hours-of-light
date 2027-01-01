@@ -92,6 +92,8 @@ const ESTATE = /\b(estates?|housing|low ?cost|phase \w+|gardens|g\.? ?r\.? ?a\.?
 const NOT_A_PLACE = /\b(school|college|university|polytechnic|hospital|clinic|church|mosque|ministry|hostel|hall|hotel|household|building|compound|block|flats?|plot|ground|farm|market|station|camp|office|unnamed|unknown|residential|residents?|rehabilitation|secretariat|police|army|barracks?|cemetery|prison|plaza|street|road|close|crescent|avenue|lane|driveway|drive|gate|junction|bus ?stop|idp|complex|centre|corporate|company|ltd|limited|staff|doctors?|officers?|house|mall|faculty|industrial)\b/i
 /** One building, or one family's home. Those stay off a public list. */
 const ONE_HOME = /['’]s\b|\b(court|villas?|apartments?|towers?|suites|alh|alhaji|chief|colonel|prof|engr|mr|mrs|dr)\b/i
+/** What people have put on the map as a neighbourhood and is none. */
+const NO_AREA = /\b(residences?|residencial|family|mansion|cottage|laborator\w+|cemetery|dump ?site|splash park|round ?about|junction|mess|school|channel|organi[sz]ation|palace|stadium|reserve|slum|service|council|management|aband\w+|abadoned|studio|games|apartments|homes?|police station|government house|ambassador)\b|_|^polytechnic$|^lakechad$/i
 const TOO_PLAIN = /^(the |new |old |my |our )?(estates?|homes?|houses?|villages?|layout|quarters|staff quarters|(\d+ )?housing estate|phase \w+|villa|gardens?|apartments?|town|area|gra|g\.r\.a\.?|flat|court|low ?cost|lowcost housing estate|area \w|zone \w|sector \w|site \w+)$/i
 
 interface Osm { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags: Record<string, string> }
@@ -106,7 +108,7 @@ function osm(file: string, kind: (t: Record<string, string>, name: string) => Ki
   for (const e of read(file).elements as Osm[]) {
     const at = e.center ?? { lat: e.lat!, lon: e.lon! }
     const name = clean(e.tags['name:en'] ?? e.tags.name)
-    const is = usable(name) ? kind(e.tags, name) : null
+    const is = usable(name) && (/\bestates?\b/i.test(name) || !NO_AREA.test(name)) ? kind(e.tags, name) : null
     if (is) list.push({ name, kind: is, lat: at.lat, lng: at.lon, source: `osm:${e.type[0]}${e.id}` })
   }
   return list
@@ -133,7 +135,7 @@ const found: Found[] = [
     readFileSync(`${SOURCE}/wikidata-${kind}.csv`, 'utf8').split(/\r?\n/).slice(1).flatMap((line): Found[] => {
       const m = line.match(/^.*\/(Q\d+),"?(.*?)"?,Point\(([\d.-]+) ([\d.-]+)\)$/)
       const name = m && clean(m[2])
-      if (!name || !usable(name) || TOO_PLAIN.test(name) || NOT_A_PLACE.test(name) || /post office/i.test(m[2])) return []
+      if (!name || !usable(name) || NO_AREA.test(name) || TOO_PLAIN.test(name) || NOT_A_PLACE.test(name) || /post office/i.test(m[2])) return []
       return [{ name, lat: Number(m[4]), lng: Number(m[3]), source: `wd:${m[1]}`,
         kind: ESTATE.test(name) && !/gra\b/i.test(name) ? 'estate' : ['Q123705', 'Q188509', 'Q2983893'].includes(kind) || /gra\b/i.test(name) ? 'area' : kind === 'Q3957' ? 'town' : 'village' }]
     })),
@@ -164,7 +166,7 @@ for (const f of found) {
 
 // The sources call most neighbourhoods villages. Inside a large city they are neighbourhoods.
 const CITIES: Record<string, number> = { // kilometres from the middle
-  Lagos: 24, Ikeja: 14, Kano: 10, Ibadan: 11, Abuja: 13, 'Port Harcourt': 11, 'Benin City': 9, Kaduna: 9, Aba: 6, Onitsha: 6, Enugu: 7, Jos: 7,
+  Lagos: 24, Ikeja: 14, Kano: 10, Ibadan: 11, Abuja: 17, 'Port Harcourt': 11, 'Benin City': 9, Kaduna: 9, Aba: 6, Onitsha: 6, Enugu: 7, Jos: 7,
   Ilorin: 8, Maiduguri: 8, Warri: 7, Abeokuta: 7, Owerri: 6, Uyo: 6, Calabar: 7, Akure: 6, Osogbo: 5, Sokoto: 6, Zaria: 6, Bauchi: 5, Makurdi: 5, Minna: 6, Yola: 5,
 }
 const centres = places.filter((p) => p.kind === 'city')

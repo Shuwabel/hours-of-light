@@ -1,6 +1,6 @@
 import { dataFile, places } from './places.ts'
 
-export interface Company { id: string; name: string; short: string; site: string | null; kind: 'disco' | 'subco' | 'ringfence'; parent: string | null }
+export interface Company { id: string; name: string; short: string; site: string | null; phone?: string | null; kind: 'disco' | 'subco' | 'ringfence'; parent: string | null }
 export interface StateMarket { state: string; companies: string[]; regulator: string | null; regulatorName: string | null; regulatorSince: string | null }
 interface File { companies: Company[]; states: StateMarket[]; splits: { state: string; company: string; lgas: string[]; confidence: 'confirmed' | 'likely' }[] }
 
@@ -45,4 +45,9 @@ export function companyAt(place: string): string | null {
 export const companySure = (place: string) => {
   const [state, lga] = place.split('/')
   return (data().byArea.get(`${state}/${lga}`) ?? data().byArea.get(state))?.sure ?? false
+}
+/** The states a company serves, in whole or in part; for one that was split up, those of its parts as well. */
+export function statesOf(id: string) {
+  const mine = new Set([id, ...data().companies.filter((c) => c.parent === id).map((c) => c.id)])
+  return places().children('').filter((s) => data().markets.get(s.id)?.companies.some((c) => mine.has(c)))
 }
