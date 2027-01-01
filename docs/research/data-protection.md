@@ -1,4 +1,4 @@
-# Data protection: what Up NEPA must do in Nigeria
+# Data protection: what Hours of Light must do in Nigeria
 
 This is a developer's summary, not legal advice.
 
@@ -133,7 +133,7 @@ The GAID lists what the NDPC notice contains: circumstances, dates, data involve
 
 Art. 7(l) adds privacy and cookie notices on the home page, and says a strip at the bottom that is easy to miss is not transparent. Art. 17(8)(b) lets closing a central notice count as implied consent for basic site functions only ([GAID][gaid], 2025-03-20, read 2027-01-01).
 
-For Up NEPA: use only a login cookie and no analytics or trackers. Then no consent tick should be needed, but show a short notice. See "Not settled".
+For Hours of Light: use only a login cookie and no analytics or trackers. Then no consent tick should be needed, but show a short notice. See "Not settled".
 
 ## Security
 
@@ -195,7 +195,7 @@ The rest is from [GAID][gaid] (2025-03-20, read 2027-01-01):
 
 From [GAID art. 28][gaid] (2025-03-20, read 2027-01-01):
 
-- Art. 28(3) makes a DPIA compulsory, and filed with the NDPC, for a list that includes **systematic monitoring**, **software for communicating with people** and **cross-border transfer**. Up NEPA with real users does all three (my reading).
+- Art. 28(3) makes a DPIA compulsory, and filed with the NDPC, for a list that includes **systematic monitoring**, **software for communicating with people** and **cross-border transfer**. Hours of Light with real users does all three (my reading).
 - A certified, NDPC-accredited DPO vets and signs it (art. 28(4), (12)).
 - File it before processing starts (art. 28(9)). Template: Schedule 4.
 - Art. 31(2)(a) also requires one before releasing software that tracks people.

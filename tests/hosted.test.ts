@@ -50,7 +50,7 @@ test('a day with an outage reads the same through the network driver', async () 
   assert.ok(back.ok && back.alerts[0].body === 'Out from 01:00 to 01:40')
   const [d] = await days(db, 'm', day, addDays(day, 1), at(120))
   assert.deepEqual([d.light, d.on, d.out, d.energyWh], [80, [[0, 60], [100, 120]], [[60, 100]], 440])
-  assert.deepEqual((await halfHours(db, 'm', day)).slice(0, 4), [330, 330, null, 330])
+  assert.deepEqual((await halfHours(db, 'm', day)).slice(0, 4).map((s) => s && s.watts), [330, 330, null, 330])
   assert.deepEqual(await readSettings(db, 'm'), {
     tariff: null, volts_low: 200, volts_high: 250, alert_out: true, alert_back: true, alert_volts: true })
 })
@@ -82,7 +82,7 @@ test('scheduling again replaces the address and key', async () => {
   await scheduleTick(db, 'https://old.example', 'old')
   await scheduleTick(db, 'https://new.example/', 'fresh')
   const jobs = await db.query<{ jobname: string; command: string }>('select * from cron.job order by 1')
-  assert.deepEqual(jobs.map((j) => j.jobname), ['upnepa-clean-history', 'upnepa-tick'])
+  assert.deepEqual(jobs.map((j) => j.jobname), ['light-clean-history', 'light-tick'])
   assert.ok(jobs.every((j) => !j.command.includes('fresh')), 'the key is not written into the job')
   await db.query(jobs[0].command)
 

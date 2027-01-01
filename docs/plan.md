@@ -11,6 +11,7 @@ The goal: somebody about to move can search any area in Nigeria and see how many
 | 5. A generated year of homes, set by published numbers | done, 157,000 homes |
 | 6. Map, place pages, comparison, companies, method, privacy | done |
 | 7. Checks: tests, speed, phone and computer, security, a fresh copy | done |
+| 8. New name, one day under one clock, light now, reports, company ranking, complaint letter | done |
 
 ## Next
 

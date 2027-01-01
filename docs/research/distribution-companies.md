@@ -1,6 +1,6 @@
 # Who distributes electricity in Nigeria, and who regulates it
 
-Research for Up NEPA. State of things on 1 January 2027. Machine-readable copy: `data/discos.json`.
+Research for Hours of Light. State of things on 1 January 2027. Machine-readable copy: `data/discos.json`.
 
 Every source was read on 2027-01-01. The date of each source is in [Sources](#sources). Anything marked "inferred" or "likely" is a judgement, not a quoted fact.
 

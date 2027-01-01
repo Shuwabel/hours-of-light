@@ -121,14 +121,17 @@ export function demoSource(state: Omit<DemoState, 'home'> & { home: DemoHome }, 
       return list
     },
     async halfHours(day) {
-      const sums = Array.from({ length: 48 }, () => [0, 0])
+      const sums = Array.from({ length: 48 }, () => ({ wh: 0, n: 0, low: Infinity, high: 0 }))
       for (let t = day.getTime(); t + MINUTE <= Math.min(day.getTime() + DAY, at); t += MINUTE) {
         if (!lit(t)) continue
         const slot = sums[Math.floor((t - day.getTime()) / (30 * MINUTE))]
-        slot[0] += record(t / 1000)[1] * 60
-        slot[1]++
+        const [, wh, , lo, hi] = record(t / 1000)
+        slot.wh += wh
+        slot.n++
+        slot.low = Math.min(slot.low, lo)
+        slot.high = Math.max(slot.high, hi)
       }
-      return sums.map(([sum, n]) => (n ? sum / n : null))
+      return sums.map(({ wh, n, low, high }) => (n ? { watts: (wh / n) * 60, low, high } : null))
     },
     async outagesBetween(from, to) {
       return outages.filter((o) => o.started_at < to && (o.ended_at ?? now) > from).reverse()

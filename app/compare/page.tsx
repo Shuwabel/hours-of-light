@@ -3,14 +3,14 @@ import Link from 'next/link'
 import { Frame } from '@/components/frame.tsx'
 import { Info } from '@/components/info.tsx'
 import { PlaceSearch } from '@/components/place-search.tsx'
-import { MiniUsual } from '@/components/raster.tsx'
+import { UsualPanes } from '@/components/window.tsx'
 import { company, companyAt } from '@/lib/companies.ts'
 import { BANDS, type Figure } from '@/lib/figure.ts'
 import { places, whereabouts, type Place } from '@/lib/places.ts'
 import { MINUTE, span } from '@/lib/time.ts'
 import { SURE, between, evening, figureFor, homesSaid, verdictSaid } from '@/lib/view.ts'
 
-export const metadata: Metadata = { title: 'Compare places | Up NEPA', description: 'Two to four places side by side: hours of light, evenings, outages and bands.', robots: { index: false } }
+export const metadata: Metadata = { title: 'Compare places', description: 'Two to four places side by side: hours of light, evenings, outages and bands.', robots: { index: false } }
 
 const MOST = 4
 const START = ['lagos/ikeja', 'fct/abuja-municipal', 'oyo/ibadan-north']
@@ -67,7 +67,7 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
               <tbody role="rowgroup">
                 <tr role="row" className="windows">
                   <th scope="row" role="rowheader">Usual day<Info about="the usual day">Midnight at the top. Each pane is an hour, lit as far across as that hour had light over the last 90 days.</Info></th>
-                  {list.map((c) => <td role="cell" key={c.place.id}>{c.figure && <div className="framed"><MiniUsual profile={c.figure.profile} /></div>}</td>)}
+                  {list.map((c) => <td role="cell" key={c.place.id}>{c.figure && <UsualPanes profile={c.figure.profile} />}</td>)}
                 </tr>
                 <tr role="row" className="keys">
                   <th scope="row" role="rowheader">Light a day</th>

@@ -22,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const figure = (await atlas()).figures.get(place.id)
   const name = [place.name, whereabouts(place)].filter(Boolean).join(', ')
   return {
-    title: `${place.name} | Up NEPA`,
+    title: place.name,
     description: `Hours of light in ${name}, against the band it is billed for.`,
     alternates: { canonical: `/${place.id}` },
     // Generated hours under the name of a real place do not belong in search engines.

@@ -8,12 +8,15 @@ import { feedersAt, feedersIn } from '@/lib/neighbourhood.ts'
 import { KIND_NAMES, places, type Place } from '@/lib/places.ts'
 import { pricesOf } from '@/lib/tariffs.ts'
 import { MINUTE, span } from '@/lib/time.ts'
-import { SURE, between, evening, feederSaid, figureFor, homesSaid, nearby, plural, under } from '@/lib/view.ts'
+import { SURE, between, feederSaid, figureFor, homesSaid, nearby, plural, under } from '@/lib/view.ts'
 import { Bands } from './bands.tsx'
 import { Info } from './info.tsx'
 import { PlaceRows } from './place-rows.tsx'
-import { UsualWindow } from './window.tsx'
+import { LightNow } from './light-now.tsx'
+import { ShareButton } from './share-button.tsx'
+import { UsualDay } from './window.tsx'
 
+export const USUAL = 'Each pane is an hour, lit as high as that hour had light over the last 90 days. Evening is 18:00 to 23:00. Most and least light are the three hours in a row with the most and the least of it.'
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const monthYear = (key: string) => { const [y, m] = key.split('-'); return m ? `${MONTHS[Number(m) - 1]} ${y}` : y }
 const shortName = (p: Place) => (p.id === 'fct' ? 'FCT' : p.name)
@@ -45,6 +48,7 @@ export async function PlaceView({ place }: { place: Place }) {
           <div className="actions">
             <Link className="button main" href={`/compare?p=${place.id}`} prefetch={false}>Compare</Link>
             {!state && <Link className="button" href={`/my/home?place=${place.id}`} prefetch={false}>My home is here</Link>}
+            <ShareButton title={`Light in ${place.name}`} />
           </div>
         </section>
         {shown && <Bands bands={shown.bands} of={of} company={serving} />}
@@ -52,20 +56,15 @@ export async function PlaceView({ place }: { place: Place }) {
       </div>
 
       {map ? <StateMap map={map} /> : shown && (
-        <section className="block wall" aria-labelledby="usual">
-          <div className="wall-head">
-            <div>
-              <h2 id="usual">Usual day{of && `, ${of}`}</h2>
-              <p className="wall-figure">{evening(shown).toFixed(1)}<small> of 5 h in the evening</small></p>
-            </div>
-            <Info about="the usual day">Each pane is an hour. It is lit as far across as that hour had light over the last 90 days. Evening is 18:00 to 23:00.</Info>
-          </div>
-          <UsualWindow profile={shown.profile} />
-        </section>
+        <div className="col">
+          <UsualDay figure={shown} of={of} info={<Info about="the usual day">{USUAL}</Info>} />
+          <Year figure={shown} of={of} year={to.getFullYear()} />
+        </div>
       )}
 
       <div className="col">
-        {shown && <Year figure={shown} of={of} year={to.getFullYear()} />}
+        <LightNow key={place.id} place={place.id} name={place.name} canTell={!state} />
+        {map && shown && <Year figure={shown} of={of} year={to.getFullYear()} />}
         {shown && <Outages figure={shown} of={of} />}
         <Serving place={place} />
       </div>

@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation'
 import { isDemo } from './mode.ts'
 import { requireHome } from './session.ts'
 import { readSettings, type Settings } from './settings.ts'
-import { days, firstDay, halfHours, outagesBetween, status, type Day, type Outage, type Status } from './stats.ts'
+import { days, firstDay, halfHours, outagesBetween, status, type Day, type Outage, type Slot, type Status } from './stats.ts'
 
 export interface AlertRow { id: string | number; kind: string; at: Date; title: string; body: string }
 
@@ -16,7 +16,7 @@ export interface Source {
   status(): Promise<Status>
   settings(): Promise<Settings>
   days(from: Date, to: Date): Promise<Day[]>
-  halfHours(day: Date): Promise<(number | null)[]>
+  halfHours(day: Date): Promise<(Slot | null)[]>
   outagesBetween(from: Date, to: Date): Promise<Outage[]>
   alerts(): Promise<AlertRow[]>
   devices(): Promise<number>

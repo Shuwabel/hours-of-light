@@ -6,7 +6,7 @@ Written 2027-01-01. Every link was read on 2027-01-01. "Search result only" mean
 
 Several people are already trying this. I found none that gives a mover a history of hours of light, down to estate level, across Nigeria, backed by meters. The nearest on method (NEPATrack) covers 3 feeders. The nearest on reach (FixNaija UpNepa) runs on taps and had no recent report in 749 of its 774 zones.
 
-**Name clash:** a live product already uses the name UpNepa ([FixNaija](https://fixnaija.app/upnepa/), undated live page, read 2027-01-01), and an app called UP NEPA was reported in 2015 ([Techpoint](https://techpoint.africa/general/nepa-wants-help-plan-life-around-phcn/), 2015-06-24, read 2027-01-01). I did not check trade marks.
+**Name:** this project was called Up NEPA until 2027-01-01. The name was taken: by [FixNaija](https://fixnaija.app/upnepa/) (live, read 2027-01-01), by a sensor service, Upnepa.ng ([its blog](https://medium.com/upnepa-nigeria/upnepa-nigeria-intro-9ec5c99f941d), search result only, read 2027-01-01) and by an app of 2015 ([Techpoint](https://techpoint.africa/general/nepa-wants-help-plan-life-around-phcn/), 2015-06-24, read 2027-01-01). For Hours of Light I found no app in the two stores and no Nigerian product on 2027-01-01. I did not check trade marks.
 
 ## In Nigeria: apps and sites
 
@@ -67,7 +67,7 @@ I found no open dataset of outage hours by area.
 | **PowerOutage.us** (USA) | Outage counts by city, with 90-day history | Yes, by search summary | Utilities | City level | [example](https://poweroutage.us/area/city/houston-tx), undated, search result only, read 2027-01-01 |
 | **Svitlo bots** (Ukraine) | Telegram bots that ping a device at home to see if power is on | Various | Home devices | A dead router looks like a dead grid | [dev.ua](https://dev.ua/en/news/bot-1672330814), 2022-12 or later, search result only, read 2027-01-01 |
 
-Lesson from India (my view): a meter network needs a reason for each host to keep the meter on. Up NEPA's own alerts and history are that reason.
+Lesson from India (my view): a meter network needs a reason for each host to keep the meter on. Hours of Light's own alerts and history are that reason.
 
 ## How Nigerians talk about it
 
@@ -96,12 +96,11 @@ For search and screens: accept "light", "NEPA", "power" and "electricity" as the
 
 These are advice blogs. I found no survey of what renters actually ask.
 
-## What this means for Up NEPA
+## What this means for Hours of Light
 
 - The open ground is history: hours per day over months, by place, with the number of meters shown.
 - Start each place from something real and labelled: the band from NERC orders (naija-grid, credited), until meters report.
 - Say plainly when a place has no data. Most crowd tools look empty or show made-up numbers.
-- Decide about the name before promoting the site.
 - NEPATrack is the product to watch.
 
 ## Not settled
@@ -112,4 +111,4 @@ These are advice blogs. I found no survey of what renters actually ask.
 - Whether naija-grid's figures are complete and right. I did not compare them with the orders.
 - Licence for reusing NERC and DisCo tables.
 - Apps in Hausa, Yoruba or Igbo, WhatsApp and Telegram bots beyond those named: not searched well.
-- Whether the UpNepa name is registered by anyone.
+- Whether anyone has registered Hours of Light as a trade mark.

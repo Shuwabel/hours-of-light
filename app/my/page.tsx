@@ -1,20 +1,24 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AlertsButton } from '@/components/alerts-button.tsx'
+import { DayChart } from '@/components/day-chart.tsx'
+import { Kwh, Naira } from '@/components/figures.tsx'
 import { LightSwitch } from '@/components/light-switch.tsx'
 import { MyFrame } from '@/components/my-frame.tsx'
-import { PowerBars, watts } from '@/components/power.tsx'
-import { MiniWindow } from '@/components/raster.tsx'
-import { LouvreWindow } from '@/components/window.tsx'
+import { MiniOutage } from '@/components/raster.tsx'
+import { DaysWindow } from '@/components/window.tsx'
 import { PROMISE, type Band } from '@/lib/figure.ts'
 import { isDemo } from '@/lib/mode.ts'
+import { lightAt } from '@/lib/now-source.ts'
+import { SAID, type Now } from '@/lib/now-said.ts'
+import { places } from '@/lib/places.ts'
 import { source } from '@/lib/source.ts'
-import { monthStart, splitByDay, type Day, type Outage, type Span, type Status } from '@/lib/stats.ts'
-import { MINUTE, addDays, clock, dateShort, dayKey, dayName, dayStart, longDay, parseDay, span, weekday } from '@/lib/time.ts'
-import { Kwh, Naira } from '@/components/figures.tsx'
-import { figureFor } from '@/lib/view.ts'
+import { monthStart, splitByDay, usualHours, usualOutage, type Day, type Outage, type Span, type Status } from '@/lib/stats.ts'
+import { MINUTE, addDays, clock, dateShort, dayKey, dayName, dayStart, longDay, parseDay, span } from '@/lib/time.ts'
+import { bestHours, figureFor, hoursSaid } from '@/lib/view.ts'
 
-export const metadata: Metadata = { title: 'Light at home | Up NEPA', robots: { index: false } }
+export const metadata: Metadata = { title: 'Light at home', robots: { index: false } }
+const PANES = 14
 
 export default async function Today({ searchParams }: { searchParams: Promise<{ day?: string }> }) {
   const now = new Date()
@@ -24,98 +28,81 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const first = (await data.firstDay()) ?? today
   const day = asked && asked >= first && asked <= today ? asked : today
   const isToday = day.getTime() === today.getTime()
-  const weekFrom = addDays(today, -6)
   const month = monthStart(day)
 
-  const [live, settings, week, monthDays, slots, outages, before, area] = await Promise.all([
+  const [live, settings, recent, monthDays, slots, outages, area, around] = await Promise.all([
     data.status(),
     data.settings(),
-    data.days(weekFrom, addDays(today, 1)),
+    data.days(addDays(today, -30), addDays(today, 1)),
     data.days(month, addDays(day, 1)),
     data.halfHours(day),
     data.outagesBetween(addDays(today, -30), addDays(today, 1)),
-    data.days(addDays(today, -30), today),
     figureFor(data.home.place),
+    lightAt(data.home.place, now),
   ])
   const shown = monthDays.at(-1)!
   const monthWh = monthDays.reduce((sum, d) => sum + d.energyWh, 0)
   const nowMinute = isToday ? (now.getTime() - today.getTime()) / MINUTE : null
   const link = (to: Date) => (to.getTime() === today.getTime() ? '/my' : `/my?day=${dayKey(to)}`)
   const cost = (wh: number) => (settings.tariff === null ? null : (wh / 1000) * settings.tariff)
+  const before = recent.slice(0, -1).filter((d) => d.start >= first)
+  const usual = usualHours(before)
+  const mine = usualLight(before, first)
+  const window = recent.slice(-PANES).toReversed()
+  const longest = shown.out.reduce((most, [a, b]) => Math.max(most, b - a), 0)
+  const { band } = data.home
 
   return (
     <MyFrame at="/my" home={data.home}>
       <main className="board">
         <div className="col">
-        <StatusBlock live={live} now={now} />
-
-        <section className="block week" aria-labelledby="week">
-          <div className="head">
-            <h2 id="week">Last 7 days</h2>
-            <span>{average(week, first, today)}</span>
-          </div>
-          <ul>
-            {week.map((d) => (
-              <li key={d.key}>
-                <Link href={link(d.start)} aria-current={d.key === shown.key ? 'date' : undefined} aria-label={`${longDay(d.start)}, ${span(d.light * MINUTE)} of light`} scroll={false}>
-                  <MiniWindow on={d.on} out={d.out} />
-                  <strong>{d.on.length || d.out.length ? Math.round(d.light / 60) : '–'}<small> h</small></strong>
-                  <span>{weekday(d.start)}<b> {dayKey(d.start).slice(8)}</b></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="block outages" aria-labelledby="outages">
-          <div className="head"><h2 id="outages">Outages</h2><span>30 days</span></div>
-          <OutageList outages={outages} now={now} />
-        </section>
+          <StatusBlock live={live} now={now} limits={[settings.volts_low, settings.volts_high]} usual={usualOutage(outages)} area={places().get(data.home.place)?.name ?? 'Area'} around={around} />
+          <section className="block outages" aria-labelledby="outages">
+            <div className="head"><h2 id="outages">Outages</h2><span>{outages.length} in 30 days</span></div>
+            <OutageList outages={outages} now={now} />
+          </section>
         </div>
-        <section className="block wall" aria-labelledby="light">
-          <div className="wall-head">
+
+        <section className="block day" aria-labelledby="light">
+          <div className="day-head">
             <div>
               <h2 id="light">{isToday ? 'Light today' : 'Light'}</h2>
-              <p className="wall-figure">{span(shown.light * MINUTE)}</p>
+              <p className="figure">{span(shown.light * MINUTE)}</p>
             </div>
+            <dl>
+              <div><dt>Outages</dt><dd>{shown.out.length}</dd></div>
+              <div><dt>Longest</dt><dd>{longest ? span(longest * MINUTE) : '–'}</dd></div>
+              <div><dt>Energy</dt><dd><Kwh wh={shown.energyWh} /></dd></div>
+              {settings.tariff !== null && <div><dt>Cost</dt><dd><Naira amount={cost(shown.energyWh)} /></dd></div>}
+              <Volts day={shown} low={settings.volts_low} high={settings.volts_high} />
+            </dl>
             <div className="stepper">
               <Step to={day > first ? link(addDays(day, -1)) : null} label="Previous day" d="M15 6l-6 6 6 6" />
               <span>{longDay(day)}</span>
               <Step to={isToday ? null : link(addDays(day, 1))} label="Next day" d="M9 6l6 6-6 6" />
             </div>
           </div>
-          <LouvreWindow key={shown.key} day={shown} nowMinute={nowMinute} />
+          <DayChart key={shown.key} on={shown.on} out={shown.out} slots={slots} usual={usual} nowMinute={nowMinute} limits={[settings.volts_low, settings.volts_high]} />
         </section>
-        <div className="col">
-        <section className="block power" aria-labelledby="power">
-          <div className="head">
-            <h2 id="power">Power</h2>
-            <span>{isToday ? 'Today' : dateShort(day)}</span>
+
+        <section className="block wall days" aria-labelledby="days">
+          <div className="wall-head">
+            <h2 id="days">Last {PANES} days</h2>
+            {usual && <p>Most light {hoursSaid(bestHours(usual).most[0])}, least {hoursSaid(bestHours(usual).least[0])}</p>}
           </div>
-          <p className="figure">
-            {isToday && live.state !== 'none' ? (live.state === 'on' ? watts(live.watts) : '0') : watts(Math.max(0, ...slots.map((s) => s ?? 0)))}
-            <small> W {isToday ? 'now' : 'highest half hour'}</small>
-          </p>
-          <PowerBars key={shown.key} slots={slots} current={nowMinute === null ? null : Math.floor(nowMinute / 30)} />
+          <DaysWindow days={window} shown={shown.key} now={now} linkTo={link} />
         </section>
-        <section className="block energy" aria-labelledby="energy">
-          <div className="head"><h2 id="energy">Energy</h2></div>
-          <dl className="pair">
-            <div>
-              <dt>{isToday ? 'Today' : dateShort(day)}</dt>
-              <dd><Kwh wh={shown.energyWh} /></dd>
-              <dd className="cost"><Naira amount={cost(shown.energyWh)} /></dd>
-            </div>
-            <div>
-              <dt>{isToday ? 'This month' : `1 to ${dateShort(day)}`}</dt>
-              <dd><Kwh wh={monthWh} /></dd>
-              <dd className="cost"><Naira amount={cost(monthWh)} /></dd>
-            </div>
-          </dl>
-          {settings.tariff === null && <Link className="button" href="/my/settings#tariff">Set tariff</Link>}
-        </section>
-        <Beside band={data.home.band} mine={usual(before, first)} area={area && { name: area.place.name, light: area.figure.light }} />
-        <Voltage live={live} day={shown} isToday={isToday} low={settings.volts_low} high={settings.volts_high} />
+
+        <div className="col">
+          <Beside band={band} mine={mine} area={area && { name: area.place.name, light: area.figure.light }} />
+          <section className="block energy" aria-labelledby="energy">
+            <div className="head"><h2 id="energy">{isToday ? 'This month' : `1 to ${dateShort(day)}`}</h2></div>
+            <dl className="pair">
+              <div><dt>Energy</dt><dd><Kwh wh={monthWh} /></dd></div>
+              <div><dt>Cost</dt><dd>{settings.tariff === null ? '–' : <Naira amount={cost(monthWh)} />}</dd></div>
+            </dl>
+            {settings.tariff === null && <Link className="button" href="/my/settings#tariff">Set tariff</Link>}
+          </section>
         </div>
       </main>
     </MyFrame>
@@ -123,7 +110,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
 }
 
 /** Hours of light a day over whole days about which something is known; null with fewer than three. */
-function usual(list: Day[], first: Date): number | null {
+function usualLight(list: Day[], first: Date): number | null {
   const whole = list.filter((d) => d.start > first && d.light + d.out.reduce((s, [a, b]) => s + b - a, 0) >= 1152)
   return whole.length < 3 ? null : whole.reduce((sum, d) => sum + d.light, 0) / whole.length / 60
 }
@@ -141,24 +128,21 @@ function Beside({ band, mine, area }: { band: Band | null; mine: number | null; 
           </div>
         ))}
       </dl>
+      {band && mine !== null && mine < PROMISE[band] && <Link className="button" href="/my/complaint">Complaint letter</Link>}
     </section>
   )
 }
 
-/** Whole days only: today is not over, and the first day began before the meter did. */
-function average(week: Day[], first: Date, today: Date) {
-  const whole = week.filter((d) => d.start > first && d.start < today)
-  if (!whole.length) return null
-  return `${span((whole.reduce((sum, d) => sum + d.light, 0) / whole.length) * MINUTE)} a day`
-}
-
-function StatusBlock({ live, now }: { live: Status; now: Date }) {
+interface StatusProps { live: Status; now: Date; limits: [number, number]; usual: number | null; area: string; around: Now }
+function StatusBlock({ live, now, limits: [low, high], usual, area, around }: StatusProps) {
   const key = process.env.VAPID_PUBLIC_KEY ?? ''
+  const near = around.light && <div><dt>{area}</dt><dd>{SAID[around.light]}</dd></div>
   if (live.state === 'none') {
     return (
       <section className="block status" data-state="silent">
         <h1>No meter yet</h1>
         <p>Waiting for its first check-in</p>
+        {near && <dl className="at-once">{near}</dl>}
         <div className="actions"><Link className="button main" href="/my/home">Connect it</Link><AlertsButton publicKey={key} /></div>
       </section>
     )
@@ -173,6 +157,12 @@ function StatusBlock({ live, now }: { live: Status; now: Date }) {
         {since && `Since ${clock(since)}${dayKey(since) === dayKey(now) ? '' : `, ${dateShort(since)}`}`}
         {state === 'silent' && '. Light or internet is down'}
       </p>
+      <dl className="at-once">
+        {state === 'on' && <div><dt>Power</dt><dd>{Math.round(live.watts).toLocaleString('en-NG')}<small> W</small></dd></div>}
+        {state === 'on' && <div><dt>Voltage</dt><dd>{Math.round(live.volts)}<small> V{live.volts < low ? ', low' : live.volts > high ? ', high' : ''}</small></dd></div>}
+        {state !== 'on' && usual !== null && <div><dt>Usual outage</dt><dd>{span(usual)}</dd></div>}
+        {near}
+      </dl>
       <div className="actions">
         {isDemo() ? <LightSwitch on={state === 'on'} /> : <AlertsButton publicKey={key} />}
         <Link className="button" href="/my/history">History</Link>
@@ -195,32 +185,11 @@ function Step({ to, label, d }: { to: string | null; label: string; d: string })
     : <span className="step-off" role="link" aria-disabled="true" aria-label={label}>{icon}</span>
 }
 
-const SCALE = [160, 280] as const
-const place = (v: number) => `${Math.min(100, Math.max(0, ((v - SCALE[0]) / (SCALE[1] - SCALE[0])) * 100))}%`
-
-function Voltage({ live, day, isToday, low, high }: { live: Status; day: Day; isToday: boolean; low: number; high: number }) {
-  const now = isToday && live.state === 'on' ? live.volts : null
-  // Now when the meter is on; otherwise about the whole day.
-  const [under, over] = now === null ? [(day.voltsMin ?? low) < low, (day.voltsMax ?? high) > high] : [now < low, now > high]
-  const verdict = now === null && day.voltsMin === null ? null
-    : under && over ? 'Low and high at times' : under || over ? `${under ? 'Low' : 'High'}${now === null ? ' at times' : ''}` : 'Normal'
-  return (
-    <section className="block volts" aria-labelledby="volts">
-      <div className="head"><h2 id="volts">Voltage</h2>{verdict && <span data-bad={verdict !== 'Normal' || undefined}>{verdict}</span>}</div>
-      <p className="figure">
-        {now !== null ? Math.round(now) : day.voltsMin === null ? '–' : `${Math.round(day.voltsMin)} to ${Math.round(day.voltsMax!)}`}
-        <small> V</small>
-      </p>
-      <div className="gauge" aria-hidden="true">
-        <i className="safe" style={{ left: place(low), right: `calc(100% - ${place(high)})` }} />
-        {day.voltsMin !== null && <i className="seen" style={{ left: place(day.voltsMin), right: `calc(100% - ${place(day.voltsMax!)})` }} />}
-        {now !== null && <b style={{ left: place(now) }} />}
-        <span style={{ left: place(low) }}>{low}</span>
-        <span style={{ left: place(high) }}>{high}</span>
-      </div>
-      {now !== null && day.voltsMin !== null && <p className="note">Today {Math.round(day.voltsMin)} to {Math.round(day.voltsMax!)} V</p>}
-    </section>
-  )
+/** What the voltage did in the day, against the home's own limits. */
+function Volts({ day, low, high }: { day: Day; low: number; high: number }) {
+  if (day.voltsMin === null) return null
+  const [under, over] = [day.voltsMin < low, day.voltsMax! > high]
+  return <div data-bad={under || over || undefined}><dt>Voltage</dt><dd>{under && over ? 'Low and high' : under ? 'Low at times' : over ? 'High at times' : 'Normal'}</dd></div>
 }
 
 function OutageList({ outages, now }: { outages: Outage[]; now: Date }) {
@@ -242,7 +211,7 @@ function OutageList({ outages, now }: { outages: Outage[]; now: Date }) {
               splitByDay(o.started_at, end, (key, s) => { if (key === dayKey(o.started_at)) mine.push(s) })
               return (
                 <li key={o.started_at.getTime()}>
-                  <MiniWindow on={[]} out={mine} only="out" />
+                  <MiniOutage out={mine} />
                   <div>
                     <strong>{clock(o.started_at)} to {o.ended_at ? clock(o.ended_at) : 'now'}</strong>
                     {!o.confirmed && <span>Not confirmed</span>}

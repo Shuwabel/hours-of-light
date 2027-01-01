@@ -3,11 +3,12 @@ import { revalidatePath } from 'next/cache'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { deleteAccount, endSession, logIn, newSession, recover, share, signUp, tooMany, type Outcome } from '@/lib/accounts.ts'
-import { SESSION, SESSION_DAYS } from '@/lib/auth.ts'
+import { SESSION, SESSION_DAYS, randomKey } from '@/lib/auth.ts'
 import { db } from '@/lib/db.ts'
 import { readDemo, writeDemo } from '@/lib/demo-cookie.ts'
 import { demoSource } from '@/lib/demo.ts'
 import { BANDS, type Band } from '@/lib/figure.ts'
+import { TAPS, heardAt, report, type Heard, type Tap } from '@/lib/now.ts'
 import { addHome, canLiveIn, homeOf, moveHome, newKey } from '@/lib/homes.ts'
 import { isDemo, signupsOpen } from '@/lib/mode.ts'
 import { linesAt } from '@/lib/neighbourhood.ts'
@@ -169,6 +170,22 @@ export async function removeDevice(endpoint: string) {
   if (isDemo()) return
   const user = await requireUser()
   await (await db()).query('delete from push_subscriptions where endpoint = $1 and user_id = $2', [String(endpoint), user.id])
+}
+
+const REPORTER = 'reporter'
+/** "The light is on here", from anybody. Returns what has been heard there; the demo keeps nothing. */
+export async function reportLight(place: string, kind: Tap): Promise<{ heard?: Heard; error?: string }> {
+  if (isDemo()) return {}
+  if (typeof place !== 'string' || !canLiveIn(place) || !TAPS.includes(kind)) return { error: 'Not a place' }
+  const store = await db()
+  const now = new Date()
+  if (await tooMany(store.query, 'report', `ip:${await from()}`, 30, now, HOUR)) return { error: 'Too many reports from here. Try again in an hour' }
+  const jar = await cookies()
+  // A number that says nothing about the person, so that somebody who taps twice counts once.
+  let who = jar.get(REPORTER)?.value
+  if (!who || !/^[\w-]{16}$/.test(who)) jar.set(REPORTER, (who = randomKey(12)), { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 86_400 })
+  await report(store, place, who, kind, now)
+  return { heard: await heardAt(store, place, now) }
 }
 
 /** Demo only: cuts or restores the light for this visitor, and returns the alert a phone would get. */

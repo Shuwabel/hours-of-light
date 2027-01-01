@@ -26,18 +26,18 @@ export async function scheduleTick(db: Db, appUrl: string, secret: string): Prom
   if (!has.cron) await db.query('create extension if not exists pg_cron')
   if (!has.net) await db.query('create extension if not exists pg_net')
 
-  for (const [name, value] of [['upnepa_tick_url', new URL('/api/tick', appUrl).href], ['upnepa_tick_secret', secret]]) {
+  for (const [name, value] of [['light_tick_url', new URL('/api/tick', appUrl).href], ['light_tick_secret', secret]]) {
     const [known] = await db.query<{ id: string }>('select id from vault.secrets where name = $1', [name])
     if (known) await db.query('select vault.update_secret($1::uuid, $2)', [known.id, value])
     else await db.query('select vault.create_secret($1, $2)', [value, name])
   }
-  await db.query('select cron.schedule($1, $2, $3)', ['upnepa-tick', '5 seconds', `
+  await db.query('select cron.schedule($1, $2, $3)', ['light-tick', '5 seconds', `
     with watching as (${watchSql('now()')})
     select net.http_post(
-      url := (select decrypted_secret from vault.decrypted_secrets where name = 'upnepa_tick_url'),
+      url := (select decrypted_secret from vault.decrypted_secrets where name = 'light_tick_url'),
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
-        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'upnepa_tick_secret')),
+        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'light_tick_secret')),
       body := '{}'::jsonb,
       timeout_milliseconds := 55000)
     from watching
@@ -47,6 +47,6 @@ export async function scheduleTick(db: Db, appUrl: string, secret: string): Prom
           and not exists (select 1 from public.outages o where o.device = m.device and o.ended_at is null))
       or not exists (select 1 from public.jobs j where j.name = 'rollup' and j.ran_at > now() - interval '61 minutes')`])
   // The scheduler never clears its own history, which at this pace would outgrow the readings.
-  await db.query('select cron.schedule($1, $2, $3)', ['upnepa-clean-history', '7 * * * *',
+  await db.query('select cron.schedule($1, $2, $3)', ['light-clean-history', '7 * * * *',
     `delete from cron.job_run_details where end_time < now() - interval '6 hours'`])
 }

@@ -68,4 +68,6 @@ export const point = (p: Pick<Place, 'lat' | 'lng'>, scale: number): [number, nu
 
 /** The six shades of glass: from under 4 hours to 20 and more, in the steps of the bands. */
 export const SHADES = ['Under 4', '4 to 7', '8 to 11', '12 to 15', '16 to 19', '20 and more']
+/** The same shades for the homes with light at one moment. */
+export const NOW_SHADES = ['Under 10%', '20%', '40%', '60%', '80%', '90% or more']
 export const shadeOf = (light: number | null) => (light === null ? null : Math.min(5, Math.floor(light / 4)))

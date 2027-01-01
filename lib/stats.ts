@@ -17,6 +17,9 @@ export interface Day {
   voltsMax: number | null
 }
 
+/** Half an hour: average watts, and the lowest and highest volts. */
+export interface Slot { watts: number; low: number; high: number }
+
 export interface Outage {
   started_at: Date
   ended_at: Date | null
@@ -90,14 +93,31 @@ export async function days(db: Db, device: string, from: Date, to: Date, now: Da
   return list
 }
 
-/** Average watts for each half hour of a day; null where there was no light. */
-export async function halfHours(db: Db, device: string, day: Date): Promise<(number | null)[]> {
-  const rows = await db.query<{ slot: number; watts: number }>(
-    `select floor(extract(epoch from minute - $2::timestamptz) / 1800)::int as slot, avg(energy_wh)::float8 * 60 as watts
+/** Power and voltage for each half hour of a day; null where there was no light. */
+export async function halfHours(db: Db, device: string, day: Date): Promise<(Slot | null)[]> {
+  const rows = await db.query<Slot & { slot: number }>(
+    `select floor(extract(epoch from minute - $2::timestamptz) / 1800)::int as slot, avg(energy_wh)::float8 * 60 as watts, min(volts_min) as low, max(volts_max) as high
      from readings where device = $1 and minute >= $2 and minute < $3 group by 1`, [device, day, addDays(day, 1)])
-  const slots: (number | null)[] = Array(48).fill(null)
-  for (const r of rows) slots[r.slot] = r.watts
+  const slots: (Slot | null)[] = Array(48).fill(null)
+  for (const { slot, ...rest } of rows) slots[slot] = rest
   return slots
+}
+
+/** For each hour of the day, the share of days on which it had light, in percent; null with fewer than three days. */
+export function usualHours(list: Day[]): number[] | null {
+  if (list.length < 3) return null
+  const [lit, known] = [Array<number>(24).fill(0), Array<number>(24).fill(0)]
+  const add = (spans: Span[], to: number[][]) => {
+    for (const [a, b] of spans) for (let h = Math.floor(a / 60); h * 60 < b; h++) for (const sum of to) sum[h] += Math.min(b, h * 60 + 60) - Math.max(a, h * 60)
+  }
+  for (const d of list) { add(d.on, [lit, known]); add(d.out, [known]) }
+  return lit.map((n, h) => (known[h] ? Math.round((n / known[h]) * 100) : 0))
+}
+
+/** How long half of the finished outages took at most, in milliseconds. */
+export function usualOutage(outages: Outage[]): number | null {
+  const lengths = outages.filter((o) => o.ended_at).map((o) => o.ended_at!.getTime() - o.started_at.getTime()).sort((a, b) => a - b)
+  return lengths.length < 5 ? null : lengths[Math.floor(lengths.length / 2)]
 }
 
 export async function firstDay(db: Db, device: string): Promise<Date | null> {

@@ -10,7 +10,7 @@ import { isDemo } from '@/lib/mode.ts'
 import { places, whereabouts } from '@/lib/places.ts'
 import { requireUser } from '@/lib/session.ts'
 
-export const metadata: Metadata = { title: 'My home | Up NEPA', robots: { index: false } }
+export const metadata: Metadata = { title: 'My home', robots: { index: false } }
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ place?: string }> }) {
   const demo = isDemo()

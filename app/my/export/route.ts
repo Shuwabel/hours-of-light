@@ -17,5 +17,5 @@ export async function GET() {
     async pull(out) { const { value, done } = await parts.next(); if (done) out.close(); else out.enqueue(new TextEncoder().encode(value)) },
   })
   return new Response(body, {
-    headers: { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="up-nepa-${dayKey(now)}.json"`, 'Cache-Control': 'private, no-store' } })
+    headers: { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="hours-of-light-${dayKey(now)}.json"`, 'Cache-Control': 'private, no-store' } })
 }

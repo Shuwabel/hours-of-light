@@ -14,7 +14,7 @@ import { currentUser } from '@/lib/session.ts'
 import { source } from '@/lib/source.ts'
 import { clock, dateShort, dayKey, dayName } from '@/lib/time.ts'
 
-export const metadata: Metadata = { title: 'Settings | Up NEPA', robots: { index: false } }
+export const metadata: Metadata = { title: 'Settings', robots: { index: false } }
 
 export default async function SettingsPage() {
   const now = new Date()

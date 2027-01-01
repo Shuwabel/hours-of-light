@@ -5,7 +5,7 @@ import { atlas } from '@/lib/figures.ts'
 import { KIND_NAMES, whereabouts } from '@/lib/places.ts'
 import { search } from '@/lib/search.ts'
 
-export const metadata: Metadata = { title: 'Search | Up NEPA', robots: { index: false } }
+export const metadata: Metadata = { title: 'Search', robots: { index: false } }
 
 /** The results as a page, for a browser without scripts and for everything that did not fit under the field. */
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[]; p?: string | string[] }> }) {

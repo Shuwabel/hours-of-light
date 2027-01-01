@@ -7,7 +7,7 @@ import { Refresh } from './refresh.tsx'
 const TABS = [['/my', 'Today'], ['/my/history', 'History'], ['/my/settings', 'Settings']] as const
 
 /** The frame of the three pages of one home. */
-export function MyFrame({ at, home, children }: { at: (typeof TABS)[number][0]; home: { place: string; band: string | null }; children: React.ReactNode }) {
+export function MyFrame({ at, home, children }: { at: (typeof TABS)[number][0] | '/my/complaint'; home: { place: string; band: string | null }; children: React.ReactNode }) {
   return (
     <Frame at="/my">
       <div className="mine">
@@ -17,7 +17,7 @@ export function MyFrame({ at, home, children }: { at: (typeof TABS)[number][0]; 
         </nav>
       </div>
       {children}
-      {at !== '/my/settings' && <Refresh every={isDemo() ? 30_000 : 10_000} />}
+      {(at === '/my' || at === '/my/history') && <Refresh every={isDemo() ? 30_000 : 10_000} />}
     </Frame>
   )
 }

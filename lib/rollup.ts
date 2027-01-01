@@ -8,7 +8,7 @@ import { DAY, HOUR, addDays, dayKey, dayStart, parseDay } from './time.ts'
 
 const YEAR = 365
 /** Whose owner agreed to being counted, for a table of meters called m. */
-const AGREED = `(select given from consents c where c.user_id = m.user_id and c.kind = 'area' order by c.id desc limit 1)`
+export const AGREED = `(select given from consents c where c.user_id = m.user_id and c.kind = 'area' order by c.id desc limit 1)`
 
 /**
  * The day up to which figures are made, itself left out: the start of this week. They move on once a week,
@@ -198,7 +198,7 @@ export async function makeFigures(db: Db, now: Date): Promise<number | null> {
 }
 
 /** How long things are kept: docs/running.md and the privacy page say the same. */
-export const KEEP = { readings: 400 * DAY, attempts: DAY, alerts: 400 * DAY }
+export const KEEP = { readings: 400 * DAY, attempts: DAY, reports: DAY, alerts: 400 * DAY }
 
 export async function tidyUp(db: Db, now: Date): Promise<void> {
   const before = (ms: number) => [new Date(now.getTime() - ms)]
@@ -207,6 +207,7 @@ export async function tidyUp(db: Db, now: Date): Promise<void> {
   await db.query('delete from meter_days where day < $1::date', [dayKey(new Date(now.getTime() - KEEP.readings))])
   await db.query('delete from alerts where at < $1', before(KEEP.alerts))
   await db.query('delete from attempts where at < $1', before(KEEP.attempts))
+  await db.query('delete from reports where at < $1', before(KEEP.reports))
   await db.query('delete from sessions where expires_at < $1', [now])
 }
 

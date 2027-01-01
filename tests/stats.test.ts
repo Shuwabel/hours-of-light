@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import type { Db } from '../lib/db.ts'
 import { record, scheduledLight } from '../lib/house.ts'
-import { days, firstDay, halfHours, monthStart, nextMonth, status } from '../lib/stats.ts'
+import { days, firstDay, halfHours, monthStart, nextMonth, status, usualHours, usualOutage, type Day } from '../lib/stats.ts'
 import { withHome } from './helpers.ts'
 import { addDays, dayKey, parseDay, span } from '../lib/time.ts'
 
@@ -33,9 +33,19 @@ test('days are cut at midnight in Lagos', async () => {
 
 test('half hours without light are empty, not zero', async () => {
   const slots = await halfHours(db, 'm', day)
-  assert.equal(slots[0], 120)
+  assert.deepEqual(slots[0], { watts: 120, low: 215, high: 225 })
   assert.equal(slots[4], null)
-  assert.equal(slots[11], 120)
+  assert.equal(slots[11]!.watts, 120)
+})
+
+test('the usual day is the share of days with light, hour by hour, over the minutes that are known', () => {
+  const made = (on: [number, number][], out: [number, number][]) => ({ on, out }) as unknown as Day
+  const usual = usualHours([made([[0, 90]], [[90, 1440]]), made([[0, 60]], [[60, 1440]]), made([], []), made([[0, 30]], [[30, 1440]])])!
+  assert.deepEqual(usual.slice(0, 3), [83, 17, 0])
+  assert.equal(usualHours([made([], [])]), null, 'too few days')
+  const out = (minutes: number) => ({ started_at: new Date(0), ended_at: minutes ? new Date(minutes * 60_000) : null, confirmed: true })
+  assert.equal(usualOutage([10, 50, 30, 20, 400, 0].map(out)), 30 * 60_000, 'one that is not over does not count')
+  assert.equal(usualOutage([10, 20].map(out)), null)
 })
 
 test('status says since when', async () => {

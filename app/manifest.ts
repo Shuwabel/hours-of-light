@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
+import { NAME } from '@/lib/site.ts'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Up NEPA',
-    short_name: 'Up NEPA',
+    name: NAME,
+    short_name: NAME,
     start_url: '/',
     display: 'standalone',
     background_color: '#dbe5da',

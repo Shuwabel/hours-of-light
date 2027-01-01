@@ -4,7 +4,7 @@ import { Explorer } from '@/components/explorer.tsx'
 import { Frame } from '@/components/frame.tsx'
 import { PlaceRows } from '@/components/place-rows.tsx'
 import { atlas } from '@/lib/figures.ts'
-import { SHADES, paneMap, point } from '@/lib/map.ts'
+import { NOW_SHADES, SHADES, paneMap, point } from '@/lib/map.ts'
 import { DAY, dateShort } from '@/lib/time.ts'
 import { between, figureFor, homesSaid, under } from '@/lib/view.ts'
 
@@ -20,7 +20,7 @@ export default async function Home() {
   return (
     <Frame at="/" search={false}>
       <main className="home">
-        <Explorer box={box} shades={SHADES} period={`${dateShort(new Date(to.getTime() - 89 * DAY))} to ${dateShort(to)}`}
+        <Explorer box={box} shades={SHADES} nowShades={NOW_SHADES} period={`${dateShort(new Date(to.getTime() - 89 * DAY))} to ${dateShort(to)}`}
           cities={CITIES.map(([name, lat, lng, side]) => { const [x, y] = point({ lat, lng }, scale); return { name, x, y, side } })}
           country={{ light: country?.figure.light ?? null, range: country && between(country.figure) }}>
           <Bands bands={country?.figure.bands ?? []} of={country ? `${homesSaid(country.figure.meters)} homes` : undefined} />

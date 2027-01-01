@@ -1,7 +1,7 @@
 /** What the pages say about a figure, in one place, so that every page says it the same way. */
 import { PROMISE, RULES, type Figure } from './figure.ts'
 import { atlas } from './figures.ts'
-import { distance, places, type Place } from './places.ts'
+import { KIND_NAMES, distance, places, whereabouts, type Place } from './places.ts'
 
 /** Small numbers of homes are not told exactly. */
 export const homesSaid = (n: number) => (n < 10 ? `${RULES.fewest} to 9` : n.toLocaleString('en-NG'))
@@ -54,6 +54,30 @@ export async function nearby(place: Place, most = 8): Promise<(Found & { km: num
     if (figure && km <= reach) found.push({ place: p, figure, km })
   }
   return found.sort((a, b) => a.km - b.km).slice(0, most)
+}
+
+/** A place as the search shows it. */
+export interface Result { id: string; name: string; where: string; kind: string; light: number | null }
+export const toResult = (place: Place, figures: Map<string, Figure>): Result =>
+  ({ id: place.id, name: place.name, where: whereabouts(place), kind: KIND_NAMES[place.kind], light: figures.get(place.id)?.light ?? null })
+
+/** The places people live in around a position, closest first. None when it is far from all of them. */
+export function closest(all: Place[], at: { lat: number; lng: number }, most = 6, reach = 30): Place[] {
+  return all.filter((p) => (SETTLED.has(p.kind) || p.kind === 'village') && Math.abs(p.lat - at.lat) < reach / 100)
+    .map((place) => ({ place, km: distance(place, at) })).filter((p) => p.km <= reach).sort((a, b) => a.km - b.km).slice(0, most).map((p) => p.place)
+}
+
+/** The hours in a row, of a usual day, with the most and the least light: [first hour, share]. The day goes round. */
+export function bestHours(profile: number[], long = 3): { most: [number, number]; least: [number, number] } {
+  const runs = profile.map((_, h): [number, number] => [h, Math.round(Array.from({ length: long }, (_, i) => profile[(h + i) % 24]).reduce((a, b) => a + b, 0) / long)])
+  return { most: runs.reduce((a, b) => (b[1] > a[1] ? b : a)), least: runs.reduce((a, b) => (b[1] < a[1] ? b : a)) }
+}
+export const hoursSaid = (from: number, long = 3) => [from, (from + long) % 24 || 24].map((h) => `${String(h).padStart(2, '0')}:00`).join(' to ')
+
+/** How much of what its bands are promised was delivered, in percent: each home counts once, more than promised does not make up for less elsewhere. */
+export function keptShare({ bands }: Figure): number | null {
+  const promised = bands.reduce((sum, b) => sum + b.meters * PROMISE[b.band], 0)
+  return promised ? Math.round((bands.reduce((sum, b) => sum + b.meters * Math.min(b.light, PROMISE[b.band]), 0) / promised) * 100) : null
 }
 
 /** "AJAH TS_NTDA 1_NTDA_LAURA STEPHEN 11KV FEEDER" as people would write it: "Ajah, NTDA 1, Laura Stephen, 11 kV". */

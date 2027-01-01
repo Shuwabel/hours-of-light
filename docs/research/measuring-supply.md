@@ -1,4 +1,4 @@
-# Measuring supply: what others do, and what Up NEPA should do
+# Measuring supply: what others do, and what Hours of Light should do
 
 Written 2027-01-01. "read" means the day the page or file was opened. "No date" means the page shows none.
 "Search summary" means the page was not opened; only a search tool's summary of it was seen. Treat those as unchecked.
@@ -143,7 +143,7 @@ Margin at 95% when each line is one measurement, `t(L-1) * s / sqrt(L)` (our ari
 ### What a home's trace shows
 - Electricity use shows whether people are home. In two homes, simple statistics on meter data guessed occupancy right about 78% to 91% of the time ([Chen et al., BuildSys](https://lass.cs.umass.edu/papers/pdf/buildsys13-Dchen.pdf), 2013, read 2027-01-01).
 - Adding homes together is not enough for detailed use data: at 15-minute readings an attacker still beat random guessing by 50% in groups of 20 homes, and single appliances could be found in groups of up to 10 ([Büscher et al., PoPETs](https://crysp.petsymposium.org/popets/2017/popets-2017-0045.pdf), 2017, read 2027-01-01).
-- Up NEPA would publish hours of light, not watts. Hours of light are mostly shared by a whole line, so they tell far less. A single home's gaps can still show an unplugged meter or an empty prepaid meter (our reading).
+- Hours of Light would publish hours of light, not watts. Hours of light are mostly shared by a whole line, so they tell far less. A single home's gaps can still show an unplugged meter or an empty prepaid meter (our reading).
 
 ### Minimum group sizes used elsewhere (these are for consumption data)
 
@@ -169,7 +169,7 @@ Nigeria's data protection law is covered in [data-protection.md](data-protection
 | UK broadband speed estimate | a range (20th to 80th percentile), not one number; where a line has no data, similar lines are used | [BT on Ofcom's code](https://www.bt.com/help/broadband/learn-about-broadband/ofcom-s-voluntary-code-of-practice-on-broadband-speeds--how-we-t), no date, read 2027-01-01 |
 | UK Energy Performance Certificate | defaults are used where facts are missing; people asked to be shown which values were measured and which assumed | [government consultation summary](https://www.gov.uk/government/consultations/home-energy-model-energy-performance-certificates/public-feedback/home-energy-model-energy-performance-certificates-consultation-summary-of-responses), Dec 2026, read 2027-01-01 |
 
-## What this means for Up NEPA
+## What this means for Hours of Light
 
 ### What to publish
 - **Hours of light a day** first, then evening hours and cuts a week (the MTF measures). Show the band's promise beside it. Do not call it SAIDI. If cuts are counted the IEEE way, count those over 5 minutes, and show shorter ones apart.

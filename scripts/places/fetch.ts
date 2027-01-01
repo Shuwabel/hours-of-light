@@ -28,7 +28,7 @@ const KINDS = ['Q123705', 'Q188509', 'Q2983893', 'Q515', 'Q3957', 'Q3257686', 'Q
 const settlements = (kind: string) => `SELECT ?i ?n ?c WHERE { ?i wdt:P17 wd:Q1033; wdt:P31 wd:${kind}; wdt:P625 ?c; rdfs:label ?n. FILTER(LANG(?n)="en") }`
 
 async function get(url: string, init?: RequestInit): Promise<Response> {
-  const response = await fetch(url, { ...init, headers: { 'user-agent': 'up-nepa-place-list/1.0', ...init?.headers } })
+  const response = await fetch(url, { ...init, headers: { 'user-agent': 'hours-of-light-place-list/1.0', ...init?.headers } })
   if (!response.ok) throw new Error(`${response.status} from ${url}`)
   return response
 }

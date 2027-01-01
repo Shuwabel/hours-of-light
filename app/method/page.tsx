@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Frame, REPO } from '@/components/frame.tsx'
+import { Frame } from '@/components/frame.tsx'
+import { REPO } from '@/lib/site.ts'
 import { BANDS, PROMISE, RULES } from '@/lib/figure.ts'
 import { dataFile } from '@/lib/places.ts'
 import { isDemo } from '@/lib/mode.ts'
+import { NOW } from '@/lib/now.ts'
 
-export const metadata: Metadata = { title: 'How the hours are worked out | Up NEPA', description: 'From a meter in a socket to the hours of light of an area: what counts, how few homes are too few, and how bad meters are kept out.' }
+export const metadata: Metadata = { title: 'How the hours are worked out', description: 'From a meter in a socket to the hours of light of an area: what counts, how few homes are too few, and how bad meters are kept out.' }
 
 interface About { homes: number; counted: number; lines: number; left: { new: number; backup: number; odd: number } }
 const n = (value: number) => value.toLocaleString('en-NG')
@@ -49,7 +51,7 @@ export default function Method() {
       <main className="method">
         <nav className="block contents" aria-label="On this page">
           <ul>
-            {[['hours', 'The hours'], ['lines', 'Lines, not homes'], ['few', 'How few is too few'], ['out', 'Meters left out'], ['band', 'Against the band'], ['home', 'Your home stays private'], ...(about ? [['generated', 'Real and generated']] : []), ['sources', 'Sources']].map(([id, name]) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}
+            {[['hours', 'The hours'], ['lines', 'Lines, not homes'], ['few', 'How few is too few'], ['out', 'Meters left out'], ['band', 'Against the band'], ['now', 'Light now'], ['home', 'Your home stays private'], ...(about ? [['generated', 'Real and generated']] : []), ['sources', 'Sources']].map(([id, name]) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}
           </ul>
         </nav>
         <article className="block prose">
@@ -97,6 +99,12 @@ export default function Method() {
             <p>The electricity company bills every feeder by a band with a promise of hours a day, averaged over a month.</p>
             <ul className="promises">{BANDS.map((b) => <li key={b}><span className="letter" data-band={b}>{b}</span>{PROMISE[b]} h</li>)}</ul>
             <p>“Kept” and “short” are only said when the whole range of the figure lies on one side of the promise. Otherwise it says “unclear”. The band is the one on the resident’s bill, and a house is compared with its neighbours before anything counts against the company.</p>
+          </section>
+
+          <section id="now">
+            <h2>Light now</h2>
+            <p>Whether an area has light at this moment comes from its meters: on when four of five homes have light, out when four of five have none, otherwise partly on. From {RULES.spreadFrom} homes on, the share is shown in steps of 20%.</p>
+            <p>Where there are fewer than {RULES.fewest} homes, people can say it. At least {NOW.reporters} have to report within two hours and {NOW.agree * 100}% of them have to agree. Each person counts once. A report is easy to invent, so it never changes the hours of light.</p>
           </section>
 
           <section id="home">

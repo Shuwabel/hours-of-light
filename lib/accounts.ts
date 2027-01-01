@@ -3,10 +3,10 @@ import { SESSION_DAYS, fingerprint, hashPassword, newRecoveryCode, passwordMatch
 import { DAY, MINUTE } from './time.ts'
 
 /** The wording people agree to. A change of meaning needs a new version and a new question. */
-export const WORDING = '2027-01'
+export const WORDING = '2027-01-b'
 export const CONSENTS = {
   adult: 'I am 18 or older',
-  area: 'Use my hours of light in the figures of my area',
+  area: 'Use my hours of light, and whether it is on now, in the figures of my area',
   abroad: 'Store my data in Germany, outside Nigeria',
 } as const
 export type Consent = keyof typeof CONSENTS
@@ -37,7 +37,7 @@ export function passwordFault(password: string, email = ''): string | null {
   if (password.length > 200) return 'At most 200 characters'
   if (new Set(password.toLowerCase()).size < 5) return 'Too easy to guess'
   const name = tidy(email).split('@')[0]
-  if (/^(password|qwerty|12345|upnepa|nigeria)/i.test(password) || (name.length > 3 && password.toLowerCase().includes(name))) return 'Too easy to guess'
+  if (/^(password|qwerty|12345|hoursoflight|nigeria)/i.test(password) || (name.length > 3 && password.toLowerCase().includes(name))) return 'Too easy to guess'
   return null
 }
 

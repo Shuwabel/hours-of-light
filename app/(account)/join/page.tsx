@@ -7,7 +7,7 @@ import { isDemo, signupsOpen } from '@/lib/mode.ts'
 import { currentUser } from '@/lib/session.ts'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'New account | Up NEPA', robots: { index: false } }
+export const metadata: Metadata = { title: 'New account', robots: { index: false } }
 
 export default async function Join() {
   if (isDemo()) redirect('/my/home')

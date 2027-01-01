@@ -5,7 +5,7 @@ import { isDemo, signupsOpen } from '@/lib/mode.ts'
 import { currentUser } from '@/lib/session.ts'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Sign in | Up NEPA', robots: { index: false } }
+export const metadata: Metadata = { title: 'Sign in', robots: { index: false } }
 
 export default async function Login() {
   if (isDemo() || (await currentUser())) redirect('/my')

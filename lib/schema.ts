@@ -133,6 +133,16 @@ create index if not exists attempts_recent on attempts (kind, who, at);
 
 -- Supabase offers every table in "public" on the web. With row level security on and no policy, that door gives nothing.
 -- The app is the owner of the tables, whom this does not touch.
+-- "Light is on here", tapped by anybody. "who" is a random number in the visitor's browser. Cleared after a day.
+create table if not exists reports (
+  place text not null,
+  who text not null,
+  kind text not null check (kind in ('on', 'out', 'low')),
+  at timestamptz not null,
+  primary key (place, who)
+);
+create index if not exists reports_recent on reports (at);
+
 alter table users enable row level security;
 alter table consents enable row level security;
 alter table sessions enable row level security;
@@ -146,4 +156,5 @@ alter table jobs enable row level security;
 alter table alerts enable row level security;
 alter table push_subscriptions enable row level security;
 alter table attempts enable row level security;
+alter table reports enable row level security;
 `

@@ -1,6 +1,6 @@
 # How much electricity Nigerian homes get
 
-Research for the Up NEPA generator. All links read 2027-01-01. The date after each link is the date of the source. Numbers marked **computed** were worked out here from published figures. The machine-readable values are in `data/calibration.json`.
+Research for the Hours of Light generator. All links read 2027-01-01. The date after each link is the date of the source. Numbers marked **computed** were worked out here from published figures. The machine-readable values are in `data/calibration.json`.
 
 ## Short answer
 

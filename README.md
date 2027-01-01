@@ -1,30 +1,33 @@
-# Up NEPA
+# Hours of Light
 
 How many hours of light does an area in Nigeria really get, and is that what its residents are billed for? Search a state, a local government, a town or an estate, and see its hours of light a day next to the band the electricity company charges for.
 
-"Up NEPA!" is what people in Nigeria shout when the power comes back.
+In Nigeria, "light" is what people call electricity.
 
 ![A map of Nigeria as a window with a pane of glass for each of the 774 local governments, lit by its hours of light](docs/images/map.png)
 
-**[Try it live](https://up-nepa-kappa.vercel.app).** This repository runs as a demo, without a login or a database.
+**[Try it live](https://hours-of-light.vercel.app).** This repository runs as a demo, without a login or a database.
 
 **What is real and what is not.** Places, companies, regulators, feeders, bands, prices and the promised hours are real and sourced. The homes and their hours are generated: nobody publishes hours of supply for the whole country, and no real household is in this repository. So no figure here says anything about a real company or area. [How the homes are generated](docs/generated-data.md).
 
 ## What it does
 
 - **Search** over 73,000 places: 36 states and the FCT, 774 local governments, towns, areas, estates and villages. It forgives spelling.
-- **Map** of every local government, and of each state.
-- **A page for each place**: hours of light and how sure that is, each band against its promise, the usual day hour by hour, the year by month, outages, the company, and the feeders the regulator lists there.
+- **Map** of every local government, and of each state: hours a day, or who has light at this moment.
+- **Light now**: from the meters of an area. Where there are too few, three people who report the same will do; reports never change the hours.
+- **Places around me**, for somebody standing in the street they might move to.
+- **A page for each place**: hours of light and how sure that is, each band against its promise, the usual day with its best and worst hours, the year by month, outages, the company, and the feeders the regulator lists there.
 - **Compare** up to four places.
-- **Companies**: all 32, with the states they serve and what they charge.
-- **Your own home**: put it on the map, connect a meter, and see your light today, your history and what it cost, with an alert on your phone about 20 seconds after the light goes. Its hours then count towards the figure of its area, if you agree.
-- **[The method](https://up-nepa-kappa.vercel.app/method)** in plain words: why ten homes on one line count once, how few homes are too few, and how generators and invented meters are kept out.
+- **Companies**: all 32, by how much of the promised light they deliver, with their states, prices and phone numbers.
+- **Your own home**: put it on the map, connect a meter, and see light, power and voltage of the day under one clock, two weeks at a glance, your history and what it cost, with an alert on your phone about 20 seconds after the light goes. Its hours then count towards the figure of its area, if you agree.
+- **A complaint letter** to your company, written from your own record, when your band is not kept.
+- **[The method](https://hours-of-light.vercel.app/method)** in plain words: why ten homes on one line count once, how few homes are too few, and how generators and invented meters are kept out.
 
-![A place page: hours of light, bands against their promise, and the usual day as a louvre window](docs/images/place.png)
+![A place page: hours of light, bands against their promise, light now, and the usual day as a window with a pane for each hour](docs/images/place.png)
 
 ![Three places side by side, each with its usual day as a window](docs/images/compare.png)
 
-![A home on the day the light went at 14:20: the window of today, the last seven days, outages, power and cost](docs/images/today.png)
+![A home: light, power and voltage of today under one clock, the last 14 days as a window with a pane for each day, outages and cost](docs/images/today.png)
 
 ## Run it
 
@@ -52,7 +55,7 @@ npm run sim       # a simulated meter
 
 | Command | What it does |
 |---|---|
-| `npm test`, `npm run typecheck` | 80 tests, and the types |
+| `npm test`, `npm run typecheck` | 89 tests, and the types |
 | `npm run places:fetch`, `npm run places:build` | download the open place data and build `data/areas.json`, `places.csv`, `borders.json` and `feeders.csv` from it |
 | `npm run data` | generate a year of homes and work out every figure, under a minute |
 | `npm run data:check` | hold the figures against the known truth of the generated homes |
