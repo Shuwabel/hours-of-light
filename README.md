@@ -6,7 +6,7 @@ Is there light at home, since when, how much of the day did we have it, and what
 
 ![The home screen: a louvre window with 24 slats, one for each hour, lit for the minutes that had light](docs/images/today.png)
 
-**[Try it live](https://up-nepa-kappa.vercel.app).** This repository runs as a demo. The house and its readings are made up, there is no login, and what you change stays in your own browser. Press **Cut the light** to see an outage.
+**Live demo: [up-nepa-kappa.vercel.app](https://up-nepa-kappa.vercel.app).** This repository runs as a demo. The house and its readings are made up, there is no login, and what you change stays in your own browser. Press **Cut the light** to see an outage.
 
 ```bash
 npm install
@@ -53,3 +53,7 @@ The message format was written with the Shelly EM Gen3 in mind. It has been test
 ```bash
 npm test
 ```
+
+## Licence
+
+[MIT](LICENSE)
