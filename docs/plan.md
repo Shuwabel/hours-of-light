@@ -21,4 +21,5 @@ The goal: somebody about to move can search any area in Nigeria and see how many
 5. **Hours outside Lagos.** Ask the state regulators for theirs. Until then the generated level there is an estimate.
 6. **Growing past a few thousand homes:** keep each home's summary, and work out again only the local governments where something changed.
 7. **Invitations.** While areas are small, let people in by invitation: it is the one real brake on invented homes.
-8. **Yearly care.** Bands move every month, prices with each order, and states keep taking over their markets. `data/feeders.csv`, `tariffs.json` and `discos.json` carry their months.
+8. **A new recovery code in Settings.** Somebody whose connection broke while the account was made has never seen the first one.
+9. **Yearly care.** Bands move every month, prices with each order, and states keep taking over their markets. `data/feeders.csv`, `tariffs.json` and `discos.json` carry their months.

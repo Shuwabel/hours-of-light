@@ -3,13 +3,18 @@ import Link from 'next/link'
 import { useActionState, useState } from 'react'
 import { renewKey, saveHome, type HomeState } from '@/app/actions.ts'
 import { PlaceSearch } from './place-search.tsx'
+import { LOST, steady } from './steady.ts'
+import { Submit } from './submit.tsx'
+
+const lost = (): HomeState => ({ field: 'form', error: LOST })
+const [save, renew] = [steady(saveHome, lost), steady(async () => renewKey(), lost)]
 
 interface Chosen { id: string; name: string; where: string }
 interface Props { first: Chosen | null; band: string | null; has: boolean; address: string; bands: { band: string; hours: number }[] }
 
 /** Where the home is and which band its bill says. The first time it ends with the key for the meter. */
 export function HomeForm({ first, band, has, address, bands }: Props) {
-  const [state, action, busy] = useActionState(saveHome, {})
+  const [state, action, busy] = useActionState(save, {})
   const [place, setPlace] = useState(first)
   const [choice, setChoice] = useState(band ?? '')
   const [searching, setSearching] = useState(!first)
@@ -44,7 +49,7 @@ export function HomeForm({ first, band, has, address, bands }: Props) {
         {state.field === 'band' && !choice && <p className="error" role="alert">{state.error}</p>}
       </fieldset>
       {state.field === 'form' && <p className="error" role="alert">{state.error}</p>}
-      <div className="save"><button className="button main" disabled={busy}>{busy ? 'Saving' : has ? 'Save' : 'Continue'}</button>{state.saved && !busy && <p role="status">Saved</p>}</div>
+      <div className="save"><Submit busy={busy}>{busy ? 'Saving' : has ? 'Save' : 'Continue'}</Submit>{state.saved && !busy && <p role="status">Saved</p>}</div>
     </form>
     </>
   )
@@ -67,14 +72,14 @@ function MeterKey({ device, secret, address, next }: { device: string; secret: s
 }
 
 export function KeyForm({ address }: { address: string }) {
-  const [state, action, busy] = useActionState(async (_: HomeState) => renewKey(), {} as HomeState)
+  const [state, action, busy] = useActionState(renew, {})
   if (state.meter) return <MeterKey device={state.meter.device} secret={state.meter.key} address={address} next="/my" />
   return (
     <form action={action}>
       <h2>New key</h2>
       <p>For a new meter, or when somebody else has seen the key. The old one stops working at once.</p>
       {state.error && <p className="error" role="alert">{state.error}</p>}
-      <button className="button" disabled={busy}>{busy ? 'One moment' : 'Make a new key'}</button>
+      <Submit busy={busy} kind="">{busy ? 'One moment' : 'Make a new key'}</Submit>
     </form>
   )
 }

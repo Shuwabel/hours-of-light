@@ -84,7 +84,7 @@ export function demoSource(state: Omit<DemoState, 'home'> & { home: DemoHome }, 
   function makeDay(start: Date): Day {
     const from = start.getTime()
     const until = Math.min(from + DAY, at)
-    const day: Day = { key: dayKey(start), start, light: 0, on: [], out: [], energyWh: 0, voltsMin: null, voltsMax: null, wattsPeak: null }
+    const day: Day = { key: dayKey(start), start, light: 0, on: [], out: [], energyWh: 0, voltsMin: null, voltsMax: null }
     const minutes = (t: number) => (t - from) / MINUTE
     let cursor = from
     for (const [a, b] of ranges) {
@@ -97,11 +97,10 @@ export function demoSource(state: Omit<DemoState, 'home'> & { home: DemoHome }, 
     day.light = Math.round(day.on.reduce((sum, [a, b]) => sum + b - a, 0))
     for (let t = from; t + MINUTE <= until; t += MINUTE) {
       if (!lit(t)) continue
-      const [, wh, , lo, hi, , peak] = record(t / 1000)
+      const [, wh, , lo, hi] = record(t / 1000)
       day.energyWh += wh
       day.voltsMin = Math.min(day.voltsMin ?? lo, lo)
       day.voltsMax = Math.max(day.voltsMax ?? hi, hi)
-      day.wattsPeak = Math.max(day.wattsPeak ?? peak, peak)
     }
     return day
   }

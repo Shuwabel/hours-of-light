@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AlertsButton } from '@/components/alerts-button.tsx'
 import { LightSwitch } from '@/components/light-switch.tsx'
@@ -9,9 +10,11 @@ import { PROMISE, type Band } from '@/lib/figure.ts'
 import { isDemo } from '@/lib/mode.ts'
 import { source } from '@/lib/source.ts'
 import { monthStart, splitByDay, type Day, type Outage, type Span, type Status } from '@/lib/stats.ts'
-import { DAY, MINUTE, addDays, clock, dateShort, dayKey, dayStart, longDay, parseDay, span, weekday } from '@/lib/time.ts'
+import { MINUTE, addDays, clock, dateShort, dayKey, dayName, dayStart, longDay, parseDay, span, weekday } from '@/lib/time.ts'
 import { Kwh, Naira } from '@/components/figures.tsx'
 import { figureFor } from '@/lib/view.ts'
+
+export const metadata: Metadata = { title: 'Light at home | Up NEPA', robots: { index: false } }
 
 export default async function Today({ searchParams }: { searchParams: Promise<{ day?: string }> }) {
   const now = new Date()
@@ -66,7 +69,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
 
         <section className="block outages" aria-labelledby="outages">
           <div className="head"><h2 id="outages">Outages</h2><span>30 days</span></div>
-          <OutageList outages={outages} today={today} now={now} />
+          <OutageList outages={outages} now={now} />
         </section>
         </div>
         <section className="block wall" aria-labelledby="light">
@@ -90,8 +93,8 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
             <span>{isToday ? 'Today' : dateShort(day)}</span>
           </div>
           <p className="figure">
-            {isToday && live.state !== 'none' ? (live.state === 'on' ? watts(live.watts) : '0') : watts(shown.wattsPeak ?? 0)}
-            <small> W {isToday ? 'now' : 'peak'}</small>
+            {isToday && live.state !== 'none' ? (live.state === 'on' ? watts(live.watts) : '0') : watts(Math.max(0, ...slots.map((s) => s ?? 0)))}
+            <small> W {isToday ? 'now' : 'highest half hour'}</small>
           </p>
           <PowerBars key={shown.key} slots={slots} current={nowMinute === null ? null : Math.floor(nowMinute / 30)} />
         </section>
@@ -155,7 +158,6 @@ function StatusBlock({ live, now }: { live: Status; now: Date }) {
     return (
       <section className="block status" data-state="silent">
         <h1>No meter yet</h1>
-        <p className="key">0 min</p>
         <p>Waiting for its first check-in</p>
         <div className="actions"><Link className="button main" href="/my/home">Connect it</Link><AlertsButton publicKey={key} /></div>
       </section>
@@ -198,7 +200,10 @@ const place = (v: number) => `${Math.min(100, Math.max(0, ((v - SCALE[0]) / (SCA
 
 function Voltage({ live, day, isToday, low, high }: { live: Status; day: Day; isToday: boolean; low: number; high: number }) {
   const now = isToday && live.state === 'on' ? live.volts : null
-  const verdict = now === null ? null : now < low ? 'Low' : now > high ? 'High' : 'Normal'
+  // Now when the meter is on; otherwise about the whole day.
+  const [under, over] = now === null ? [(day.voltsMin ?? low) < low, (day.voltsMax ?? high) > high] : [now < low, now > high]
+  const verdict = now === null && day.voltsMin === null ? null
+    : under && over ? 'Low and high at times' : under || over ? `${under ? 'Low' : 'High'}${now === null ? ' at times' : ''}` : 'Normal'
   return (
     <section className="block volts" aria-labelledby="volts">
       <div className="head"><h2 id="volts">Voltage</h2>{verdict && <span data-bad={verdict !== 'Normal' || undefined}>{verdict}</span>}</div>
@@ -218,22 +223,18 @@ function Voltage({ live, day, isToday, low, high }: { live: Status; day: Day; is
   )
 }
 
-function OutageList({ outages, today, now }: { outages: Outage[]; today: Date; now: Date }) {
+function OutageList({ outages, now }: { outages: Outage[]; now: Date }) {
   if (!outages.length) return <p className="empty">None in the last 30 days</p>
   const groups = new Map<string, Outage[]>()
   for (const o of outages) {
     const key = dayKey(o.started_at)
     groups.set(key, [...(groups.get(key) ?? []), o])
   }
-  const heading = (at: Date) => {
-    const start = dayStart(at).getTime()
-    return start === today.getTime() ? 'Today' : start === today.getTime() - DAY ? 'Yesterday' : longDay(at)
-  }
   return (
     <div className="rows" tabIndex={0} role="group" aria-labelledby="outages">
       {[...groups.values()].map((list) => (
         <div key={list[0].started_at.getTime()}>
-          <h3>{heading(list[0].started_at)}</h3>
+          <h3>{dayName(list[0].started_at, now)}</h3>
           <ul>
             {list.map((o) => {
               const end = o.ended_at ?? now

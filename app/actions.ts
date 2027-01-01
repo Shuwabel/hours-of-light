@@ -19,7 +19,7 @@ import { companyAt } from '@/lib/companies.ts'
 import { HOUR, clock, span } from '@/lib/time.ts'
 
 export type AccountState = { field?: string; error?: string; typed?: Record<string, string>; /** Shown once. */ recovery?: string }
-export type SettingsState = { error?: string; field?: string; saved?: boolean; typed?: Record<string, string> }
+export type SettingsState = { errors?: Partial<Record<'tariff' | 'volts_low' | 'volts_high' | 'form', string>>; saved?: boolean; typed?: Record<string, string> }
 export type HomeState = { error?: string; field?: string; /** Shown once. */ meter?: { device: string; key: string }; saved?: boolean }
 
 const text = (form: FormData, name: string) => String(form.get(name) ?? '').slice(0, 1000)
@@ -126,15 +126,17 @@ export async function removeAccount(_: AccountState, form: FormData): Promise<Ac
 }
 
 export async function saveSettings(_: SettingsState, form: FormData): Promise<SettingsState> {
-  // A refused form comes back as it was typed.
-  const refuse = (field: string, error: string): SettingsState => ({ field, error, typed: typed(form) })
   const naira = text(form, 'tariff').replace(/[₦,\s]/g, '')
   const tariff = naira === '' ? null : Number(naira)
-  if (tariff !== null && !(tariff > 0 && tariff < 100_000)) return refuse('tariff', 'Enter an amount above 0, or leave it empty')
   const low = Number(form.get('volts_low'))
   const high = Number(form.get('volts_high'))
-  if (!Number.isInteger(low) || low < 100 || low > 230) return refuse('volts_low', 'Between 100 and 230')
-  if (!Number.isInteger(high) || high < 230 || high > 300) return refuse('volts_high', 'Between 230 and 300')
+  const errors: SettingsState['errors'] = {
+    ...(tariff !== null && !(tariff > 0 && tariff < 100_000) && { tariff: 'Enter an amount above 0, or leave it empty' }),
+    ...((!Number.isInteger(low) || low < 100 || low > 230) && { volts_low: 'Between 100 and 230' }),
+    ...((!Number.isInteger(high) || high < 230 || high > 300) && { volts_high: 'Between 230 and 300' }),
+  }
+  // A refused form comes back as it was typed.
+  if (Object.keys(errors).length) return { errors, typed: typed(form) }
   const flags = { alert_out: form.has('alert_out'), alert_back: form.has('alert_back'), alert_volts: form.has('alert_volts') }
   if (isDemo()) {
     await writeDemo({ ...(await readDemo(new Date())), settings: { tariff, volts_low: low, volts_high: high, ...flags } })

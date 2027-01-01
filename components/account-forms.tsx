@@ -2,6 +2,11 @@
 import Link from 'next/link'
 import { useActionState, useEffect, useRef } from 'react'
 import { join, login, removeAccount, resetPassword, type AccountState } from '@/app/actions.ts'
+import { LOST, steady, typedIn } from './steady.ts'
+import { Submit } from './submit.tsx'
+
+const lost = (form: FormData): AccountState => ({ field: 'form', error: LOST, typed: typedIn(form, 'password', 'code') })
+const [joinSteady, loginSteady, resetSteady, removeSteady] = [join, login, resetPassword, removeAccount].map((action) => steady(action, lost))
 
 /** Puts the cursor where something has to be corrected. */
 function useFirstFault(state: AccountState) {
@@ -48,7 +53,7 @@ function Recovery({ code, next, label, children }: { code: string; next: string;
 }
 
 export function JoinForm({ wording, signedIn }: { wording: { adult: string; area: string; abroad: string }; signedIn: boolean }) {
-  const [state, action, busy] = useActionState(join, {})
+  const [state, action, busy] = useActionState(joinSteady, {})
   const form = useFirstFault(state)
   if (state.recovery) return <Recovery code={state.recovery} next="/my/home" label="Saved, add my home" />
   if (signedIn) return <><h1>You are signed in</h1><Link className="button main" href="/my">My home</Link></>
@@ -61,7 +66,7 @@ export function JoinForm({ wording, signedIn }: { wording: { adult: string; area
       <Tick name="abroad" state={state} required>{wording.abroad}</Tick>
       <Tick name="area" state={state}>{wording.area}. Optional, and you can stop any time</Tick>
       {state.field === 'form' && <p className="error" role="alert">{state.error}</p>}
-      <button className="button main" disabled={busy}>{busy ? 'One moment' : 'Create account'}</button>
+      <Submit busy={busy}>{busy ? 'One moment' : 'Create account'}</Submit>
       <p className="note"><Link href="/privacy">What is kept, and why</Link></p>
       <p className="note">Have an account? <Link href="/login">Sign in</Link></p>
     </form>
@@ -69,7 +74,7 @@ export function JoinForm({ wording, signedIn }: { wording: { adult: string; area
 }
 
 export function LoginForm({ open }: { open: boolean }) {
-  const [state, action, busy] = useActionState(login, {})
+  const [state, action, busy] = useActionState(loginSteady, {})
   const form = useFirstFault(state)
   return (
     <form action={action} ref={form}>
@@ -77,7 +82,7 @@ export function LoginForm({ open }: { open: boolean }) {
       <Field name="email" label="Email" type="email" auto="username" state={state} focus />
       <Field name="password" label="Password" type="password" auto="current-password" state={state} />
       {state.field === 'form' && <p className="error" role="alert">{state.error}</p>}
-      <button className="button main" disabled={busy}>{busy ? 'Signing in' : 'Sign in'}</button>
+      <Submit busy={busy}>{busy ? 'Signing in' : 'Sign in'}</Submit>
       <p className="note"><Link href="/recover">Lost the password?</Link></p>
       {open && <p className="note">New here? <Link href="/join">Create an account</Link></p>}
     </form>
@@ -85,7 +90,7 @@ export function LoginForm({ open }: { open: boolean }) {
 }
 
 export function RecoverForm() {
-  const [state, action, busy] = useActionState(resetPassword, {})
+  const [state, action, busy] = useActionState(resetSteady, {})
   const form = useFirstFault(state)
   if (state.recovery) return <Recovery code={state.recovery} next="/my" label="Saved, go to my home"><p className="note">Was somebody else in your account? Make a <Link href="/my/home">new meter key</Link> too</p></Recovery>
   return (
@@ -95,22 +100,23 @@ export function RecoverForm() {
       <Field name="code" label="Recovery code" auto="off" state={state} />
       <Field name="password" label="New password" type="password" auto="new-password" state={state} note="At least 10 characters" />
       {state.field === 'form' && <p className="error" role="alert">{state.error}</p>}
-      <button className="button main" disabled={busy}>{busy ? 'One moment' : 'Set password'}</button>
+      <Submit busy={busy}>{busy ? 'One moment' : 'Set password'}</Submit>
       <p className="note"><Link href="/login">Sign in</Link></p>
     </form>
   )
 }
 
 export function DeleteForm() {
-  const [state, action, busy] = useActionState(removeAccount, {})
+  const [state, action, busy] = useActionState(removeSteady, {})
+  const form = useFirstFault(state)
   return (
     <details className="danger" open={state.error ? true : undefined}>
       <summary className="button">Delete account</summary>
-      <form action={action}>
+      <form action={action} ref={form}>
         <p>The account, the home and all its readings are deleted at once and cannot be brought back.</p>
         <Field name="password" label="Password" type="password" auto="current-password" state={state} />
         {state.field === 'form' && <p className="error" role="alert">{state.error}</p>}
-        <button className="button red" disabled={busy}>{busy ? 'Deleting' : 'Delete everything'}</button>
+        <Submit busy={busy} kind="red">{busy ? 'Deleting' : 'Delete everything'}</Submit>
       </form>
     </details>
   )

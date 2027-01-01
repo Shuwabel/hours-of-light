@@ -15,7 +15,6 @@ export interface Day {
   energyWh: number
   voltsMin: number | null
   voltsMax: number | null
-  wattsPeak: number | null
 }
 
 export interface Outage {
@@ -62,15 +61,15 @@ export function splitByDay(from: Date, to: Date, put: (key: string, span: Span) 
 export async function days(db: Db, device: string, from: Date, to: Date, now: Date): Promise<Day[]> {
   const list: Day[] = []
   for (let d = from; d < to; d = addDays(d, 1)) {
-    list.push({ key: dayKey(d), start: d, light: 0, on: [], out: [], energyWh: 0, voltsMin: null, voltsMax: null, wattsPeak: null })
+    list.push({ key: dayKey(d), start: d, light: 0, on: [], out: [], energyWh: 0, voltsMin: null, voltsMax: null })
   }
   const byKey = new Map(list.map((d) => [d.key, d]))
   const range = [device, from, to]
 
   const [totals, runs, outages] = await Promise.all([
-    db.query<{ key: string; light: number; energy: number; lo: number; hi: number; peak: number }>(
+    db.query<{ key: string; light: number; energy: number; lo: number; hi: number }>(
       `select to_char(minute at time zone 'Africa/Lagos', 'YYYY-MM-DD') as key, count(*)::int as light,
-              sum(energy_wh)::float8 as energy, min(volts_min) as lo, max(volts_max) as hi, max(watts_max) as peak
+              sum(energy_wh)::float8 as energy, min(volts_min) as lo, max(volts_max) as hi
        from readings where device = $1 and minute >= $2 and minute < $3 group by 1`, range),
     // Consecutive minutes share the same (minute - position), which turns them into runs.
     db.query<{ a: Date; b: Date }>(
@@ -82,7 +81,7 @@ export async function days(db: Db, device: string, from: Date, to: Date, now: Da
   ])
   for (const t of totals) {
     const day = byKey.get(t.key)
-    if (day) Object.assign(day, { light: t.light, energyWh: t.energy, voltsMin: t.lo, voltsMax: t.hi, wattsPeak: t.peak })
+    if (day) Object.assign(day, { light: t.light, energyWh: t.energy, voltsMin: t.lo, voltsMax: t.hi })
   }
   for (const r of runs) splitByDay(r.a, r.b, (key, span) => byKey.get(key)?.on.push(span))
   for (const o of [...outages].reverse()) {

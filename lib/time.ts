@@ -28,6 +28,10 @@ export const weekday = format({ weekday: 'short' })
 export const dateShort = format({ day: 'numeric', month: 'short' })
 export const monthName = format({ month: 'long', year: 'numeric' })
 
+/** "Today", "Yesterday" or the day in full. */
+export const dayName = (at: Date, now: Date) =>
+  dayKey(at) === dayKey(now) ? 'Today' : dayKey(at) === dayKey(addDays(now, -1)) ? 'Yesterday' : longDay(at)
+
 /** "3 h 12 min", "45 min", "40 s" */
 export function span(ms: number): string {
   if (ms > 0 && ms < MINUTE) return `${Math.max(1, Math.round(ms / 1000))} s`

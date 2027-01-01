@@ -12,12 +12,13 @@ import { isDemo } from '@/lib/mode.ts'
 import { places } from '@/lib/places.ts'
 import { currentUser } from '@/lib/session.ts'
 import { source } from '@/lib/source.ts'
-import { clock, dateShort } from '@/lib/time.ts'
+import { clock, dateShort, dayKey, dayName } from '@/lib/time.ts'
 
 export const metadata: Metadata = { title: 'Settings | Up NEPA', robots: { index: false } }
 
 export default async function SettingsPage() {
-  const data = await source(new Date())
+  const now = new Date()
+  const data = await source(now)
   const user = await currentUser()
   const [settings, live, alerts, devices, shares] = await Promise.all([
     data.settings(), data.status(), data.alerts(), data.devices(), user ? consented((await db()).query, user.id, 'area') : false])
@@ -61,15 +62,22 @@ export default async function SettingsPage() {
         <section className="block log" aria-labelledby="log">
           <div className="head"><h2 id="log">Alert log</h2></div>
           {alerts.length ? (
-            <ul>
-              {alerts.map((a) => (
-                <li key={a.id} data-kind={a.kind}>
-                  <i aria-hidden="true" />
-                  <div><strong>{a.title}</strong><span>{a.body}</span></div>
-                  <time dateTime={a.at.toISOString()}>{dateShort(a.at)}, {clock(a.at)}</time>
-                </li>
+            <div className="rows" tabIndex={0} role="group" aria-labelledby="log">
+              {[...Map.groupBy(alerts, (a) => dayKey(a.at))].map(([day, list]) => (
+                <div key={day}>
+                  <h3>{dayName(list[0].at, now)}</h3>
+                  <ul>
+                    {list.map((a) => (
+                      <li key={a.id} data-kind={a.kind}>
+                        <i aria-hidden="true" />
+                        <div><strong>{a.title}</strong><span>{a.body}</span></div>
+                        <time dateTime={a.at.toISOString()}>{clock(a.at)}</time>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           ) : <p className="empty">None yet</p>}
         </section>
       </main>

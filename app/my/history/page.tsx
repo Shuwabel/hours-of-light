@@ -1,9 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Kwh, Naira } from '@/components/figures.tsx'
 import { MyFrame } from '@/components/my-frame.tsx'
 import { source } from '@/lib/source.ts'
 import { monthStart, nextMonth, type Span } from '@/lib/stats.ts'
 import { DAY, MINUTE, clock, dateShort, dayKey, dayStart, longDay, monthName, parseDay, shortDay, span } from '@/lib/time.ts'
+
+export const metadata: Metadata = { title: 'History | Up NEPA', robots: { index: false } }
 
 export default async function History({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const now = new Date()

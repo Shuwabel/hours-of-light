@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Figtree } from 'next/font/google'
+import { Suspense } from 'react'
+import { Going } from '@/components/going.tsx'
 import './globals.css'
 
 const font = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font' })
@@ -14,7 +16,7 @@ export const viewport: Viewport = { themeColor: '#dbe5da' }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" className={font.variable}>
-      <body>{children}</body>
+      <body><Suspense><Going /></Suspense>{children}</body>
     </html>
   )
 }

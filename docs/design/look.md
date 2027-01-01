@@ -16,7 +16,7 @@ A louvre window on a green-painted wall: every hour is a pane of glass, amber fo
 - **Colour:** amber = light on, deep green = light out, near-black = pressed or chosen, brick red = something wrong. Ground pale green, blocks near white
 - **Type:** Figtree, 400 to 550; key figure 60, figures 34, text 15
 - **Shape and space:** 4 px grid, gap 16, corners 20 outside and 12 inside
-- **Motion:** once on opening, slats fill from the left, bars rise and the map lights up, under 900 ms; `cubic-bezier(.2,.7,.2,1)`. Nothing loops, except the small ring while a search runs
+- **Motion:** once on opening, slats fill from the left, bars rise and the map lights up, under 900 ms; `cubic-bezier(.2,.7,.2,1)`. Nothing loops, except the small ring while a search runs. On the way to the next page one pane fills across the top
 - **Terms:** Light, Outages, Bands, Feeders, Certainty, Usual day, Evening (18:00 to 23:00), Power, Energy, Voltage, Tariff. A band's promise is Kept, "3 h short" or Unclear
 - **Always there in the demo:** "Generated hours, real places and bands" in the top bar, because real companies stand next to the hours
 - **Words:** "light" as people at home say it, never "grid supply" or "uptime"
