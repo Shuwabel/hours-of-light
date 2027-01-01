@@ -23,6 +23,7 @@ const format = (options: Intl.DateTimeFormatOptions) => {
 }
 export const clock = format({ hour: '2-digit', minute: '2-digit' })
 export const longDay = format({ weekday: 'long', day: 'numeric', month: 'long' })
+export const stepDay = format({ weekday: 'short', day: 'numeric', month: 'long' })
 export const shortDay = format({ weekday: 'short', day: 'numeric' })
 export const weekday = format({ weekday: 'short' })
 export const dateShort = format({ day: 'numeric', month: 'short' })

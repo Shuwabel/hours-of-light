@@ -14,7 +14,7 @@ import { SAID, type Now } from '@/lib/now-said.ts'
 import { places } from '@/lib/places.ts'
 import { source } from '@/lib/source.ts'
 import { monthStart, splitByDay, usualHours, usualOutage, type Day, type Outage, type Span, type Status } from '@/lib/stats.ts'
-import { MINUTE, addDays, clock, dateShort, dayKey, dayName, dayStart, longDay, parseDay, span } from '@/lib/time.ts'
+import { MINUTE, addDays, clock, dateShort, dayKey, dayName, dayStart, parseDay, span, stepDay } from '@/lib/time.ts'
 import { bestHours, figureFor, hoursSaid } from '@/lib/view.ts'
 
 export const metadata: Metadata = { title: 'Light at home', robots: { index: false } }
@@ -78,7 +78,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
             </dl>
             <div className="stepper">
               <Step to={day > first ? link(addDays(day, -1)) : null} label="Previous day" d="M15 6l-6 6 6 6" />
-              <span>{longDay(day)}</span>
+              <span>{stepDay(day)}</span>
               <Step to={isToday ? null : link(addDays(day, 1))} label="Next day" d="M9 6l6 6-6 6" />
             </div>
           </div>
