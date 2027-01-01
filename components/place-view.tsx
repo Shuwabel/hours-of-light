@@ -33,7 +33,7 @@ export async function PlaceView({ place }: { place: Place }) {
   const parents = places().parents(place)
   const map = state ? await paneMap(place.id) : null
   return (
-    <main className="place" data-wide={(map && isWide(map)) || undefined}>
+    <main className="place" data-wide={(map && isWide(map)) || undefined} data-few={(!map && !shown) || undefined}>
       <div className="col">
         <section className="block status" data-state={own ? undefined : 'silent'}>
           <nav className="trail" aria-label="Where this is">
