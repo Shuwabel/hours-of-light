@@ -1,0 +1,15 @@
+{
+  "generated": true,
+  "from": "2026-01-01",
+  "to": "2026-12-31",
+  "homes": 157351,
+  "lines": 12312,
+  "counted": 150370,
+  "left": {
+    "new": 791,
+    "backup": 6190,
+    "odd": 0
+  },
+  "minutes": 57169282142,
+  "figures": 7670
+}

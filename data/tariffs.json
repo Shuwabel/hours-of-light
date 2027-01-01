@@ -1,0 +1,2410 @@
+{
+ "bands": [
+  {
+   "band": "A",
+   "hours": 20,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2020/09/AEDC_MYTO2020.pdf"
+   ]
+  },
+  {
+   "band": "B",
+   "hours": 16,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2020/09/AEDC_MYTO2020.pdf"
+   ]
+  },
+  {
+   "band": "C",
+   "hours": 12,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2020/09/AEDC_MYTO2020.pdf"
+   ]
+  },
+  {
+   "band": "D",
+   "hours": 8,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2020/09/AEDC_MYTO2020.pdf"
+   ]
+  },
+  {
+   "band": "E",
+   "hours": 4,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2020/09/AEDC_MYTO2020.pdf"
+   ]
+  }
+ ],
+ "tariffs": [
+  {
+   "company": "aedc",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 63.35,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "B",
+   "class": "MD1",
+   "naira": 76.15,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "B",
+   "class": "MD2",
+   "naira": 76.15,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 51.79,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "C",
+   "class": "MD1",
+   "naira": 63.44,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "C",
+   "class": "MD2",
+   "naira": 63.44,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 33.95,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "D",
+   "class": "MD1",
+   "naira": 55.82,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "D",
+   "class": "MD2",
+   "naira": 55.82,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 32.88,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "E",
+   "class": "MD1",
+   "naira": 48.37,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "aedc",
+   "band": "E",
+   "class": "MD2",
+   "naira": 48.37,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/BEDC_HOLDCO_YSS_September_2026_089.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 68.56,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/BEDC_HOLDCO_YSS_September_2026_089.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "B",
+   "class": "MD1",
+   "naira": 63.88,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "B",
+   "class": "MD2",
+   "naira": 63.88,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 56.91,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/BEDC_HOLDCO_YSS_September_2026_089.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "C",
+   "class": "MD1",
+   "naira": 54.98,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "C",
+   "class": "MD2",
+   "naira": 54.98,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 41.2,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/BEDC_HOLDCO_YSS_September_2026_089.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "D",
+   "class": "MD1",
+   "naira": 46.64,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "D",
+   "class": "MD2",
+   "naira": 46.64,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 41.21,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/BEDC_HOLDCO_YSS_September_2026_089.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "E",
+   "class": "MD1",
+   "naira": 46.64,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "bedc",
+   "band": "E",
+   "class": "MD2",
+   "naira": 46.64,
+   "vatIncluded": false,
+   "order": "NERC/2026/122",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EEDC_HOLDCO_YSS_September_2026_090.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 66.47,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EEDC_HOLDCO_YSS_September_2026_090.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "B",
+   "class": "MD1",
+   "naira": 62.84,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "B",
+   "class": "MD2",
+   "naira": 62.84,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 53.78,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EEDC_HOLDCO_YSS_September_2026_090.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "C",
+   "class": "MD1",
+   "naira": 50.21,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "C",
+   "class": "MD2",
+   "naira": 50.21,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 36.49,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EEDC_HOLDCO_YSS_September_2026_090.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "D",
+   "class": "MD1",
+   "naira": 47.82,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "D",
+   "class": "MD2",
+   "naira": 47.6,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 36.2,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EEDC_HOLDCO_YSS_September_2026_090.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "E",
+   "class": "MD1",
+   "naira": 47.6,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "enugu",
+   "band": "E",
+   "class": "MD2",
+   "naira": 47.54,
+   "vatIncluded": false,
+   "order": "NERC/2026/124",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EKEDP_HOLDCO_YSS_September_2026_091.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 61.0,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EKEDP_HOLDCO_YSS_September_2026_091.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "B",
+   "class": "MD1",
+   "naira": 64.07,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "B",
+   "class": "MD2",
+   "naira": 64.07,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 48.53,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EKEDP_HOLDCO_YSS_September_2026_091.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "C",
+   "class": "MD1",
+   "naira": 52.05,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "C",
+   "class": "MD2",
+   "naira": 52.05,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 32.48,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EKEDP_HOLDCO_YSS_September_2026_091.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "D",
+   "class": "MD1",
+   "naira": 43.27,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "D",
+   "class": "MD2",
+   "naira": 43.27,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 32.44,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/EKEDP_HOLDCO_YSS_September_2026_091.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "E",
+   "class": "MD1",
+   "naira": 43.27,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "band": "E",
+   "class": "MD2",
+   "naira": 43.27,
+   "vatIncluded": false,
+   "order": "NERC/2026/125",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IBEDC_HOLDCO_YSS_September_2026_092.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 67.25,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IBEDC_HOLDCO_YSS_September_2026_092.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "B",
+   "class": "MD1",
+   "naira": 68.8,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "B",
+   "class": "MD2",
+   "naira": 70.41,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 56.4,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IBEDC_HOLDCO_YSS_September_2026_092.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "C",
+   "class": "MD1",
+   "naira": 55.02,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "C",
+   "class": "MD2",
+   "naira": 53.82,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 32.44,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IBEDC_HOLDCO_YSS_September_2026_092.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "D",
+   "class": "MD1",
+   "naira": 50.11,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "D",
+   "class": "MD2",
+   "naira": 50.13,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 32.26,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IBEDC_HOLDCO_YSS_September_2026_092.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "E",
+   "class": "MD1",
+   "naira": 50.11,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "band": "E",
+   "class": "MD2",
+   "naira": 50.13,
+   "vatIncluded": false,
+   "order": "NERC/2026/126",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IE_HOLDCO_YSS_September_2026_093.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 62.48,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IE_HOLDCO_YSS_September_2026_093.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "B",
+   "class": "MD1",
+   "naira": 63.17,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "B",
+   "class": "MD2",
+   "naira": 69.75,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 45.8,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IE_HOLDCO_YSS_September_2026_093.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "C",
+   "class": "MD1",
+   "naira": 50.03,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "C",
+   "class": "MD2",
+   "naira": 53.41,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 31.24,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IE_HOLDCO_YSS_September_2026_093.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "D",
+   "class": "MD1",
+   "naira": 45.29,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "D",
+   "class": "MD2",
+   "naira": 45.29,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 31.24,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/IE_HOLDCO_YSS_September_2026_093.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "E",
+   "class": "MD1",
+   "naira": 45.29,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "band": "E",
+   "class": "MD2",
+   "naira": 45.29,
+   "vatIncluded": false,
+   "order": "NERC/2026/127",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/JED_HOLDCO_YSS_September_2026_094.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 63.26,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/JED_HOLDCO_YSS_September_2026_094.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "B",
+   "class": "MD1",
+   "naira": 68.02,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "B",
+   "class": "MD2",
+   "naira": 71.97,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 52.83,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/JED_HOLDCO_YSS_September_2026_094.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "C",
+   "class": "MD1",
+   "naira": 58.01,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "C",
+   "class": "MD2",
+   "naira": 59.45,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 40.12,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/JED_HOLDCO_YSS_September_2026_094.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "D",
+   "class": "MD1",
+   "naira": 54.24,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "D",
+   "class": "MD2",
+   "naira": 54.24,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 39.9,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/JED_HOLDCO_YSS_September_2026_094.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "E",
+   "class": "MD1",
+   "naira": 52.95,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "jos",
+   "band": "E",
+   "class": "MD2",
+   "naira": 54.24,
+   "vatIncluded": false,
+   "order": "NERC/2026/128",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KAEDC_HOLDCO_YSS_September_2026_095.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 62.63,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KAEDC_HOLDCO_YSS_September_2026_095.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "B",
+   "class": "MD1",
+   "naira": 66.34,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "B",
+   "class": "MD2",
+   "naira": 68.78,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 51.12,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KAEDC_HOLDCO_YSS_September_2026_095.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "C",
+   "class": "MD1",
+   "naira": 52.88,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "C",
+   "class": "MD2",
+   "naira": 55.52,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 35.41,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KAEDC_HOLDCO_YSS_September_2026_095.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "D",
+   "class": "MD1",
+   "naira": 46.4,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "D",
+   "class": "MD2",
+   "naira": 46.4,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 35.41,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KAEDC_HOLDCO_YSS_September_2026_095.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "E",
+   "class": "MD1",
+   "naira": 46.4,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "band": "E",
+   "class": "MD2",
+   "naira": 46.4,
+   "vatIncluded": false,
+   "order": "NERC/2026/129",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KEDCO_HOLDCO_YSS_Septmeber_2026_096.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 65.29,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KEDCO_HOLDCO_YSS_Septmeber_2026_096.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "B",
+   "class": "MD1",
+   "naira": 68.13,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "B",
+   "class": "MD2",
+   "naira": 71.11,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 47.57,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KEDCO_HOLDCO_YSS_Septmeber_2026_096.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "C",
+   "class": "MD1",
+   "naira": 49.51,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "C",
+   "class": "MD2",
+   "naira": 54.01,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 32.02,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KEDCO_HOLDCO_YSS_Septmeber_2026_096.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "D",
+   "class": "MD1",
+   "naira": 47.58,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "D",
+   "class": "MD2",
+   "naira": 47.58,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 31.88,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/KEDCO_HOLDCO_YSS_Septmeber_2026_096.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "E",
+   "class": "MD1",
+   "naira": 47.58,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "kano",
+   "band": "E",
+   "class": "MD2",
+   "naira": 47.58,
+   "vatIncluded": false,
+   "order": "NERC/2026/130",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/PHED_HOLDCO_YSS_September_2026_097.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 68.96,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/PHED_HOLDCO_YSS_September_2026_097.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "B",
+   "class": "MD1",
+   "naira": 67.18,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "B",
+   "class": "MD2",
+   "naira": 67.12,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 56.38,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/PHED_HOLDCO_YSS_September_2026_097.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "C",
+   "class": "MD1",
+   "naira": 54.64,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "C",
+   "class": "MD2",
+   "naira": 54.64,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 39.67,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/PHED_HOLDCO_YSS_September_2026_097.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "D",
+   "class": "MD1",
+   "naira": 55.43,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "D",
+   "class": "MD2",
+   "naira": 55.43,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 39.44,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/PHED_HOLDCO_YSS_September_2026_097.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "E",
+   "class": "MD1",
+   "naira": 55.43,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "band": "E",
+   "class": "MD2",
+   "naira": 55.43,
+   "vatIncluded": false,
+   "order": "NERC/2026/131",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/YEDC_HOLDCO_YSS_September_2026_098.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "A",
+   "class": "MD1",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "A",
+   "class": "MD2",
+   "naira": 209.5,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 63.33,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/YEDC_HOLDCO_YSS_September_2026_098.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "B",
+   "class": "MD1",
+   "naira": 66.55,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "B",
+   "class": "MD2",
+   "naira": 68.89,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 52.51,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/YEDC_HOLDCO_YSS_September_2026_098.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "C",
+   "class": "MD1",
+   "naira": 56.32,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "C",
+   "class": "MD2",
+   "naira": 57.45,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 50.01,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/YEDC_HOLDCO_YSS_September_2026_098.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "D",
+   "class": "MD1",
+   "naira": 54.93,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "yola",
+   "band": "D",
+   "class": "MD2",
+   "naira": 54.93,
+   "vatIncluded": false,
+   "order": "NERC/2026/132",
+   "from": "2026-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 219.44,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "A",
+   "class": "MD1",
+   "naira": 236.13,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "A",
+   "class": "MD2",
+   "naira": 241.16,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 210.22,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "B",
+   "class": "MD1",
+   "naira": 229.29,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "B",
+   "class": "MD2",
+   "naira": 233.8,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 180.56,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "C",
+   "class": "MD1",
+   "naira": 203.65,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "C",
+   "class": "MD2",
+   "naira": 205.45,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 145.7,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "D",
+   "class": "MD1",
+   "naira": 160.77,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "D",
+   "class": "MD2",
+   "naira": 160.77,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 145.7,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "E",
+   "class": "MD1",
+   "naira": 160.77,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "aba",
+   "band": "E",
+   "class": "MD2",
+   "naira": 160.77,
+   "vatIncluded": false,
+   "order": "NERC/2025/014",
+   "from": "2025-02",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/02/APLE-MYTO_-FEB-2025_014.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "A",
+   "class": "Non-MD",
+   "naira": 160.4,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "A",
+   "class": "MD1",
+   "naira": 160.4,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "A",
+   "class": "MD2",
+   "naira": 160.4,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "B",
+   "class": "Non-MD",
+   "naira": 66.47,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "B",
+   "class": "MD1",
+   "naira": 62.84,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "B",
+   "class": "MD2",
+   "naira": 62.84,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "C",
+   "class": "Non-MD",
+   "naira": 53.78,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "C",
+   "class": "MD1",
+   "naira": 50.21,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "C",
+   "class": "MD2",
+   "naira": 50.21,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "D",
+   "class": "Non-MD",
+   "naira": 36.49,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "D",
+   "class": "MD1",
+   "naira": 47.82,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "D",
+   "class": "MD2",
+   "naira": 47.6,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  },
+  {
+   "company": "mainpower",
+   "band": "E",
+   "class": "Non-MD",
+   "naira": 36.2,
+   "vatIncluded": false,
+   "order": "EERC/2025/003",
+   "from": "2025-08",
+   "sources": [
+    "https://eerc.en.gov.ng/storage/regulatory-instruments/files/Mainpower-Edl-Final-Tariff-Order-5319c340-5e3f-41b0-bc05-e8d78245ace1.pdf"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1032 @@
+{
+ "bandHours": [
+  {
+   "band": "A",
+   "typicalDelivered": 20.7,
+   "shareMeetingPromise": 0.569,
+   "note": "Lagos only. Derived: mean of 13 published monthly band averages (Eko and Ikeja, May to Nov 2026), and pooled compliant feeder share Aug to Nov 2026 (950 of 1669 feeder-months).",
+   "sources": [
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907354637-fd3c8a10-5764-4b9d-8f94-8fb3a66b9c8e.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907355428-41b74d1a-82df-456c-a0e9-519992294635.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910123895-2f1f93d4-03a4-43e7-aea4-c7240b2e0f22.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910128109-57353ce7-69a9-4240-8d13-44a8eaad63ba.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602164-6.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602237-5.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394338-WhatsApp-Image-2026-11-04-at-12.04.41-PM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394350-WhatsApp-Image-2026-11-04-at-12.04.41-PM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450245-WhatsApp-Image-2026-11-04-at-11.41.01-AM--4-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450250-WhatsApp-Image-2026-11-04-at-11.41.01-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011416-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011562-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775436-2.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529777005-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394325-WhatsApp-Image-2026-11-04-at-12.04.41-PM--3-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394327-WhatsApp-Image-2026-11-04-at-12.04.41-PM--2-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450233-WhatsApp-Image-2026-11-04-at-11.41.02-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450234-WhatsApp-Image-2026-11-04-at-11.41.01-AM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011411-3.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011412-6.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775249-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775359-3.PNG"
+   ]
+  },
+  {
+   "band": "B",
+   "typicalDelivered": 14.0,
+   "shareMeetingPromise": 0.21,
+   "note": "Lagos only. Derived: mean of 14 published monthly band averages (Eko and Ikeja, May to Nov 2026), and pooled compliant feeder share Aug to Nov 2026 (147 of 700 feeder-months).",
+   "sources": [
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907354637-fd3c8a10-5764-4b9d-8f94-8fb3a66b9c8e.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907355428-41b74d1a-82df-456c-a0e9-519992294635.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910123895-2f1f93d4-03a4-43e7-aea4-c7240b2e0f22.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910128109-57353ce7-69a9-4240-8d13-44a8eaad63ba.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602164-6.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602237-5.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394338-WhatsApp-Image-2026-11-04-at-12.04.41-PM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394350-WhatsApp-Image-2026-11-04-at-12.04.41-PM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450245-WhatsApp-Image-2026-11-04-at-11.41.01-AM--4-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450250-WhatsApp-Image-2026-11-04-at-11.41.01-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011416-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011562-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775436-2.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529777005-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394325-WhatsApp-Image-2026-11-04-at-12.04.41-PM--3-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394327-WhatsApp-Image-2026-11-04-at-12.04.41-PM--2-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450233-WhatsApp-Image-2026-11-04-at-11.41.02-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450234-WhatsApp-Image-2026-11-04-at-11.41.01-AM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011411-3.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011412-6.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775249-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775359-3.PNG"
+   ]
+  },
+  {
+   "band": "C",
+   "typicalDelivered": 10.9,
+   "shareMeetingPromise": 0.197,
+   "note": "Lagos only. Derived: mean of 14 published monthly band averages (Eko and Ikeja, May to Nov 2026), and pooled compliant feeder share Aug to Nov 2026 (90 of 458 feeder-months).",
+   "sources": [
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907354637-fd3c8a10-5764-4b9d-8f94-8fb3a66b9c8e.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907355428-41b74d1a-82df-456c-a0e9-519992294635.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910123895-2f1f93d4-03a4-43e7-aea4-c7240b2e0f22.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910128109-57353ce7-69a9-4240-8d13-44a8eaad63ba.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602164-6.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602237-5.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394338-WhatsApp-Image-2026-11-04-at-12.04.41-PM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394350-WhatsApp-Image-2026-11-04-at-12.04.41-PM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450245-WhatsApp-Image-2026-11-04-at-11.41.01-AM--4-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450250-WhatsApp-Image-2026-11-04-at-11.41.01-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011416-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011562-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775436-2.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529777005-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394325-WhatsApp-Image-2026-11-04-at-12.04.41-PM--3-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394327-WhatsApp-Image-2026-11-04-at-12.04.41-PM--2-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450233-WhatsApp-Image-2026-11-04-at-11.41.02-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450234-WhatsApp-Image-2026-11-04-at-11.41.01-AM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011411-3.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011412-6.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775249-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775359-3.PNG"
+   ]
+  },
+  {
+   "band": "D",
+   "typicalDelivered": 8.5,
+   "shareMeetingPromise": 0.241,
+   "note": "Lagos only. Derived: mean of 14 published monthly band averages (Eko and Ikeja, May to Nov 2026), and pooled compliant feeder share Aug to Nov 2026 (53 of 220 feeder-months).",
+   "sources": [
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907354637-fd3c8a10-5764-4b9d-8f94-8fb3a66b9c8e.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907355428-41b74d1a-82df-456c-a0e9-519992294635.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910123895-2f1f93d4-03a4-43e7-aea4-c7240b2e0f22.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910128109-57353ce7-69a9-4240-8d13-44a8eaad63ba.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602164-6.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602237-5.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394338-WhatsApp-Image-2026-11-04-at-12.04.41-PM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394350-WhatsApp-Image-2026-11-04-at-12.04.41-PM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450245-WhatsApp-Image-2026-11-04-at-11.41.01-AM--4-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450250-WhatsApp-Image-2026-11-04-at-11.41.01-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011416-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011562-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775436-2.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529777005-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394325-WhatsApp-Image-2026-11-04-at-12.04.41-PM--3-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394327-WhatsApp-Image-2026-11-04-at-12.04.41-PM--2-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450233-WhatsApp-Image-2026-11-04-at-11.41.02-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450234-WhatsApp-Image-2026-11-04-at-11.41.01-AM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011411-3.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011412-6.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775249-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775359-3.PNG"
+   ]
+  },
+  {
+   "band": "E",
+   "typicalDelivered": 6.8,
+   "shareMeetingPromise": 0.264,
+   "note": "Lagos only. Derived: mean of 14 published monthly band averages (Eko and Ikeja, May to Nov 2026), and pooled compliant feeder share Aug to Nov 2026 (23 of 87 feeder-months).",
+   "sources": [
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907354637-fd3c8a10-5764-4b9d-8f94-8fb3a66b9c8e.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784907355428-41b74d1a-82df-456c-a0e9-519992294635.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910123895-2f1f93d4-03a4-43e7-aea4-c7240b2e0f22.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1784910128109-57353ce7-69a9-4240-8d13-44a8eaad63ba.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602164-6.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1788255602237-5.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394338-WhatsApp-Image-2026-11-04-at-12.04.41-PM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394350-WhatsApp-Image-2026-11-04-at-12.04.41-PM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450245-WhatsApp-Image-2026-11-04-at-11.41.01-AM--4-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450250-WhatsApp-Image-2026-11-04-at-11.41.01-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011416-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011562-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775436-2.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529777005-1.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394325-WhatsApp-Image-2026-11-04-at-12.04.41-PM--3-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793790394327-WhatsApp-Image-2026-11-04-at-12.04.41-PM--2-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450233-WhatsApp-Image-2026-11-04-at-11.41.02-AM.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1793789450234-WhatsApp-Image-2026-11-04-at-11.41.01-AM--1-.jpeg",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011411-3.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1796714011412-6.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775249-4.PNG",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775359-3.PNG"
+   ]
+  }
+ ],
+ "companies": [
+  {
+   "company": "aedc",
+   "customers": 1438497,
+   "feedersByBand": {
+    "A": 327,
+    "B": 168,
+    "C": 78,
+    "D": 62,
+    "E": 0
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Fct, Nasarawa. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "bedc",
+   "customers": 1189510,
+   "feedersByBand": {
+    "A": 17,
+    "B": 35,
+    "C": 76,
+    "D": 59,
+    "E": 56
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Delta, Edo. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid",
+    "https://nerc.gov.ng/wp-content/uploads/2026/11/Benin-Electricity-Distribution-Plc.-Monthly-Energy-Cap-November-2026.pdf"
+   ]
+  },
+  {
+   "company": "eko",
+   "customers": 691501,
+   "feedersByBand": {
+    "A": 260,
+    "B": 90,
+    "C": 42,
+    "D": 16,
+    "E": 15
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: all Lagos feeders in the LASERC November 2026 factsheet. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775249-4.PNG"
+   ]
+  },
+  {
+   "company": "enugu",
+   "customers": 1701260,
+   "feedersByBand": {
+    "A": 41,
+    "B": 19,
+    "C": 12,
+    "D": 14,
+    "E": 1
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Ebonyi, Enugu. 3 feeders have no band. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "ibadan",
+   "customers": 2591344,
+   "feedersByBand": {
+    "A": 82,
+    "B": 100,
+    "C": 82,
+    "D": 134,
+    "E": 111
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Kwara, Ogun, Osun, Oyo. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "ikeja",
+   "customers": 1357468,
+   "feedersByBand": {
+    "A": 165,
+    "B": 81,
+    "C": 71,
+    "D": 39,
+    "E": 6
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: all Lagos feeders in the LASERC November 2026 factsheet. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://laserc-storage.lon1.digitaloceanspaces.com/mediaCenterImage/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1798529775359-3.PNG"
+   ]
+  },
+  {
+   "company": "jos",
+   "customers": 831164,
+   "feedersByBand": {
+    "A": 28,
+    "B": 31,
+    "C": 17,
+    "D": 16,
+    "E": 6
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Bauchi, Benue, Gombe. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "kaduna",
+   "customers": 561659,
+   "feedersByBand": {
+    "A": 58,
+    "B": 6,
+    "C": 23,
+    "D": 52,
+    "E": 60
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Kaduna, Kebbi, Sokoto, Zamfara. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "kano",
+   "customers": 821910,
+   "feedersByBand": {
+    "A": 16,
+    "B": 42,
+    "C": 59,
+    "D": 34,
+    "E": 7
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Jigawa, Kano, Katsina. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid",
+    "https://nerc.gov.ng/wp-content/uploads/2026/11/Kano-Electricity-Distribution-Plc.-Monthly-Energy-Cap-November-2026.pdf"
+   ]
+  },
+  {
+   "company": "phed",
+   "customers": 1129185,
+   "feedersByBand": {
+    "A": 74,
+    "B": 31,
+    "C": 57,
+    "D": 57,
+    "E": 17
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Akwa Ibom, Cross River, Rivers. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "yola",
+   "customers": 514291,
+   "feedersByBand": {
+    "A": 26,
+    "B": 39,
+    "C": 58,
+    "D": 26,
+    "E": 0
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-11 cap orders, states covered: Adamawa, Borno, Taraba, Yobe. Customers: NERC active registered, 30 September 2026.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "company": "aba",
+   "customers": 175586,
+   "feedersByBand": {
+    "A": 14,
+    "B": 8,
+    "C": 13,
+    "D": 1,
+    "E": 0
+   },
+   "saifi": null,
+   "saidi": null,
+   "note": "Feeders: only those with unmetered customers in the 2026-01 cap orders, states covered: Abia. Customers: NERC active registered, September 2025.",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  }
+ ],
+ "states": [
+  {
+   "state": "Abia",
+   "population": 4232255,
+   "householdsWithElectricity": 0.719,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Adamawa",
+   "population": 5017720,
+   "householdsWithElectricity": 0.526,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Akwa Ibom",
+   "population": 5044286,
+   "householdsWithElectricity": 0.667,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Anambra",
+   "population": 6061011,
+   "householdsWithElectricity": 0.926,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Bauchi",
+   "population": 8529872,
+   "householdsWithElectricity": 0.202,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Bayelsa",
+   "population": 2583352,
+   "householdsWithElectricity": 0.475,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Benue",
+   "population": 6259867,
+   "householdsWithElectricity": 0.454,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Borno",
+   "population": 6207654,
+   "householdsWithElectricity": 0.236,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Cross River",
+   "population": 4490963,
+   "householdsWithElectricity": 0.346,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Delta",
+   "population": 5737314,
+   "householdsWithElectricity": 0.88,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Ebonyi",
+   "population": 3315180,
+   "householdsWithElectricity": 0.215,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Edo",
+   "population": 4874613,
+   "householdsWithElectricity": 0.784,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Ekiti",
+   "population": 3667047,
+   "householdsWithElectricity": 0.78,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Enugu",
+   "population": 4768489,
+   "householdsWithElectricity": 0.841,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Federal Capital Territory",
+   "population": 3171148,
+   "householdsWithElectricity": 0.922,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Gombe",
+   "population": 4058199,
+   "householdsWithElectricity": 0.374,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Imo",
+   "population": 5548808,
+   "householdsWithElectricity": 0.826,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Jigawa",
+   "population": 7687056,
+   "householdsWithElectricity": 0.099,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Kaduna",
+   "population": 9249537,
+   "householdsWithElectricity": 0.491,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Kano",
+   "population": 15671491,
+   "householdsWithElectricity": 0.405,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Katsina",
+   "population": 10661373,
+   "householdsWithElectricity": 0.331,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Kebbi",
+   "population": 5711801,
+   "householdsWithElectricity": 0.433,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Kogi",
+   "population": 4557686,
+   "householdsWithElectricity": 0.549,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Kwara",
+   "population": 3626882,
+   "householdsWithElectricity": 0.648,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Lagos",
+   "population": 13710862,
+   "householdsWithElectricity": 0.937,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Nasarawa",
+   "population": 2948849,
+   "householdsWithElectricity": 0.494,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Niger",
+   "population": 6965970,
+   "householdsWithElectricity": 0.551,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Ogun",
+   "population": 6512195,
+   "householdsWithElectricity": 0.621,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Ondo",
+   "population": 5422399,
+   "householdsWithElectricity": 0.693,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Osun",
+   "population": 4494970,
+   "householdsWithElectricity": 0.806,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Oyo",
+   "population": 8127483,
+   "householdsWithElectricity": 0.774,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Plateau",
+   "population": 4807502,
+   "householdsWithElectricity": 0.368,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Rivers",
+   "population": 7616859,
+   "householdsWithElectricity": 0.813,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Sokoto",
+   "population": 6501265,
+   "householdsWithElectricity": 0.114,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Taraba",
+   "population": 3689513,
+   "householdsWithElectricity": 0.222,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Yobe",
+   "population": 3728525,
+   "householdsWithElectricity": 0.419,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  },
+  {
+   "state": "Zamfara",
+   "population": 5990131,
+   "householdsWithElectricity": 0.178,
+   "gridHoursPerDay": null,
+   "sources": [
+    "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392",
+    "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=HC_ELEC_H_ELC&breakdown=subnational&surveyIds=NG2025DHS&f=json",
+    "https://www.dhsprogram.com/pubs/pdf/FR404/FR404.pdf"
+   ]
+  }
+ ],
+ "collapses": [
+  {
+   "date": "2024-02-04",
+   "start": null,
+   "kind": "partial",
+   "hoursToRestore": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/07/2024_Q1-Report_final.pdf"
+   ]
+  },
+  {
+   "date": "2024-03-28",
+   "start": "16:27",
+   "kind": "total",
+   "hoursToRestore": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/07/2024_Q1-Report_final.pdf"
+   ]
+  },
+  {
+   "date": "2024-04-15",
+   "start": "02:41",
+   "kind": "partial",
+   "hoursToRestore": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/10/NERC_2024_Q2_Report.pdf"
+   ]
+  },
+  {
+   "date": "2024-07-06",
+   "start": null,
+   "kind": "partial",
+   "hoursToRestore": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/12/2024_Q3-Report.pdf"
+   ]
+  },
+  {
+   "date": "2024-10-14",
+   "start": "18:48",
+   "kind": "partial",
+   "hoursToRestore": 21.4,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf"
+   ]
+  },
+  {
+   "date": "2024-10-19",
+   "start": "08:15",
+   "kind": "total",
+   "hoursToRestore": 9.7,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf"
+   ]
+  },
+  {
+   "date": "2024-11-05",
+   "start": "13:52",
+   "kind": "partial",
+   "hoursToRestore": 9.8,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf"
+   ]
+  },
+  {
+   "date": "2024-11-07",
+   "start": "11:29",
+   "kind": "total",
+   "hoursToRestore": 23.5,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf"
+   ]
+  },
+  {
+   "date": "2024-12-11",
+   "start": "13:32",
+   "kind": "total",
+   "hoursToRestore": 6.6,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf"
+   ]
+  },
+  {
+   "date": "2025-09-10",
+   "start": "11:20",
+   "kind": "total",
+   "hoursToRestore": 0.5,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "date": "2025-12-29",
+   "start": "14:01",
+   "kind": "partial",
+   "hoursToRestore": 0.5,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "date": "2026-01-23",
+   "start": "12:40",
+   "kind": "total",
+   "hoursToRestore": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+   ]
+  },
+  {
+   "date": "2026-01-27",
+   "start": "10:48",
+   "kind": "partial",
+   "hoursToRestore": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+   ]
+  },
+  {
+   "date": "2026-10-19",
+   "start": "12:40",
+   "kind": "partial",
+   "hoursToRestore": null,
+   "sources": [
+    "https://www.thisdaylive.com/2026/10/20/power-generation-crashes-leaves-many-parts-of-nigeria-in-blackout/"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "start": "13:05",
+   "kind": "total",
+   "hoursToRestore": null,
+   "sources": [
+    "https://heyday.news/articles/nigeria-national-grid-collapse-zero-generation-third-2026-8f2d8a13",
+    "https://allafrica.com/stories/202612170119.html"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "start": "13:26",
+   "kind": "total",
+   "hoursToRestore": null,
+   "sources": [
+    "https://allafrica.com/stories/202612180116.html"
+   ]
+  }
+ ],
+ "months": [
+  {
+   "month": "2026-01",
+   "index": 1.092,
+   "averageMWhPerHour": 4421,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/03/Operational-Performance-Factsheet-January-2026.pdf"
+   ]
+  },
+  {
+   "month": "2026-02",
+   "index": 1.014,
+   "averageMWhPerHour": 4102,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/03/Operational-Performance-Factsheet-February-2026.pdf"
+   ]
+  },
+  {
+   "month": "2026-03",
+   "index": 0.943,
+   "averageMWhPerHour": 3815,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/04/Operational-Factsheet_March-2026-merged.pdf"
+   ]
+  },
+  {
+   "month": "2026-04",
+   "index": 1.0,
+   "averageMWhPerHour": 4048,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "month": "2026-05",
+   "index": 1.02,
+   "averageMWhPerHour": 4128,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "month": "2026-06",
+   "index": 0.962,
+   "averageMWhPerHour": 3892,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "month": "2026-07",
+   "index": 0.989,
+   "averageMWhPerHour": 4003,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "month": "2026-08",
+   "index": 1.021,
+   "averageMWhPerHour": 4130,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "month": "2026-09",
+   "index": 1.01,
+   "averageMWhPerHour": 4089,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "month": "2026-10",
+   "index": 1.0,
+   "averageMWhPerHour": 4047,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/11/Operational_Factsheet_Oct-2026-scaled.png"
+   ]
+  },
+  {
+   "month": "2026-11",
+   "index": 0.949,
+   "averageMWhPerHour": 3842,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/Operational_Factsheet_Nov-2026-updated-scaled.png"
+   ]
+  },
+  {
+   "month": "2026-12",
+   "index": null,
+   "averageMWhPerHour": null,
+   "sources": []
+  }
+ ]
+}

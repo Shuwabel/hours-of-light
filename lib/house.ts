@@ -5,7 +5,7 @@ import type { MinuteRecord } from './checkin.ts'
 const DAY = 86_400
 const LAGOS = 3_600
 
-function chance(...parts: number[]): number {
+export function chance(...parts: number[]): number {
   let h = 2166136261
   for (const p of parts) {
     h = Math.imul(h ^ (p | 0), 16777619)

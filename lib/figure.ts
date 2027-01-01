@@ -26,6 +26,10 @@ export const RULES = {
   witnesses: 3,
   /** A meter with more than this share of its hours struck out is left out altogether. */
   odd: 0.2,
+  /** The whole country counts as dark in an hour when this share of all meters is: a collapse of the national grid. */
+  blackout: 0.85,
+  /** A meter whose dark hours fall this completely into those of a line hangs on that line, with a generator behind it. */
+  within: 0.95,
   /** A line counts in full from this many meters on, so that single made-up meters cannot outvote a street. */
   fullLine: 3,
   /** From this many lines on, a tenth is left out at each end before the average is taken. */
@@ -124,6 +128,21 @@ export function agreement(a: Hours, b: Hours): number {
   return chance > 0.995 ? 1 : (same / both - chance) / (1 - chance)
 }
 
+/**
+ * The hours in which the national grid was down: nearly every meter of a wide sample was dark.
+ * Whoever had light then did not have it from the grid.
+ */
+export function blackouts(traces: Trace[]): number[] {
+  if (traces.length < 50) return []
+  const hours: number[] = []
+  for (let h = 0; h < traces[0].lit.length; h++) {
+    let [known, dark] = [0, 0]
+    for (const t of traces) if (t.known[h] >= 30) { known++; if (t.lit[h] * 2 < t.known[h]) dark++ }
+    if (known >= 50 && dark / known >= RULES.blackout) hours.push(h)
+  }
+  return hours
+}
+
 /** Sorts meters into lines: those that lose and get their light together. */
 export function linesOf(traces: Trace[]): Trace[][] {
   const lines: { first: Hours; members: Trace[] }[] = []
@@ -163,36 +182,60 @@ export function ownHours(line: Trace[]): Map<Trace, number[]> {
   return own
 }
 
-/** Takes out what is not about the light of the area, and sums up what remains of each meter. */
-export function clean(traces: Trace[], place = ''): Cleaned {
+/** Whether a meter is dark only when this line is, yet often has light when the line has none. */
+function behind(a: Hours, line: Hours): boolean {
+  let [dark, both] = [0, 0]
+  for (let i = 0; i < a.lit.length; i++) {
+    const mine = a.known[i] & ~a.lit[i] & line.known[i]
+    dark += bits(mine)
+    both += bits(mine & ~line.lit[i])
+  }
+  return dark >= 48 && both / dark >= RULES.within
+}
+
+/**
+ * Takes out what is not about the light of the area, and sums up what remains of each meter.
+ * `down` holds the hours in which the national grid was down.
+ */
+export function clean(traces: Trace[], place = '', down: number[] = []): Cleaned {
   const left: Cleaned['left'] = []
+  const leave = (t: Trace, why: Reason) => { left.push({ meter: t.meter, why }); return false }
   const counted = traces.filter((t) => {
     let whole = 0
     for (let d = Math.max(0, t.days - RULES.recent); d < t.days && whole < RULES.newcomer; d++) if (sum(t.known, d * 24, 24) >= RULES.knownDay * 1440) whole++
-    if (whole < RULES.newcomer) left.push({ meter: t.meter, why: 'new' })
-    return whole >= RULES.newcomer
+    return whole >= RULES.newcomer || leave(t, 'new')
+  }).filter((t) => {
+    // Light while the whole country was dark came from an inverter, or from somebody's imagination.
+    const known = down.filter((h) => t.known[h] >= 30)
+    return known.length < 3 || known.filter((h) => t.lit[h] * 2 >= t.known[h]).length <= known.length / 2 || leave(t, 'backup')
   })
 
-  // A meter that never goes dark while its neighbours do is fed by an inverter, or made up.
-  // Three of them together are a line that is simply good.
+  // Without such an hour to go by: a meter that never goes dark while its neighbours do.
+  // Three of them together may be a line that is simply good.
   const dark = (t: Trace) => 1 - sum(t.lit, 0, t.lit.length) / Math.max(1, sum(t.known, 0, t.known.length))
   const shares = new Map(counted.map((t) => [t, dark(t)]))
-  const never = counted.filter((t) => shares.get(t)! < 0.002)
-  const others = counted.filter((t) => !never.includes(t)).map((t) => shares.get(t)!)
-  const backup = never.length < RULES.witnesses && others.length >= 4 && median(others) > 0.05 ? never : []
-  for (const t of backup) left.push({ meter: t.meter, why: 'backup' })
+  const never = new Set(counted.filter((t) => shares.get(t)! < 0.002))
+  const others = counted.filter((t) => !never.has(t)).map((t) => shares.get(t)!)
+  const real = never.size && never.size < RULES.witnesses && others.length >= 4 && median(others) > 0.05
+    ? counted.filter((t) => !never.has(t) || leave(t, 'backup')) : counted
 
+  const lines = linesOf(real)
+  const large = lines.filter((l) => l.length > RULES.witnesses).map((l) => hoursOf(l[0]))
   const meters: Summary[] = []
-  linesOf(counted.filter((t) => !backup.includes(t))).forEach((line, n) => {
+  lines.forEach((line, n) => {
+    if (line.length < RULES.witnesses && large.length) {
+      const hours = line.map(hoursOf)
+      if (hours.every((h) => large.some((l) => behind(h, l)))) { for (const t of line) leave(t, 'backup'); return }
+    }
     const own = ownHours(line)
+    const recent = Math.max(0, line[0].days - RULES.recent) * 24
     for (const t of line) {
       const struck = own.get(t) ?? []
-      const recent = (t.days - Math.min(t.days, RULES.recent)) * 24
       const compared = t.known.subarray(recent).reduce((n, k) => n + (k >= 30 ? 1 : 0), 0)
-      if (struck.filter((h) => h >= recent).length > RULES.odd * compared) { left.push({ meter: t.meter, why: 'odd' }); continue }
+      if (struck.filter((h) => h >= recent).length > RULES.odd * compared) { leave(t, 'odd'); continue }
       const summary = summarise(t, struck, `${place}#${n}`)
       if (summary) meters.push(summary)
-      else left.push({ meter: t.meter, why: 'new' })
+      else leave(t, 'new')
     }
   })
   return { meters, left }

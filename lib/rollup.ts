@@ -1,6 +1,6 @@
 import type { Db } from './db.ts'
 import { RULES, clean, figure, type Band, type Figure, type Summary, type Trace } from './figure.ts'
-import { companyAt } from './companies.ts'
+import { company, companyAt } from './companies.ts'
 import { places } from './places.ts'
 import { splitByDay } from './stats.ts'
 import { DAY, HOUR, addDays, dayKey, dayStart, parseDay } from './time.ts'
@@ -66,10 +66,22 @@ export function tally(meters: { place: string; summary: Summary }[]): Map<string
   const put = (id: string, s: Summary) => { const list = groups.get(id); if (list) list.push(s); else groups.set(id, [s]) }
   for (const { place, summary } of meters) {
     for (const id of [place, ...places().above(place)]) put(id, summary)
-    const company = companyAt(place)
-    if (company) put(`company:${company}`, summary)
+    // A company that was split up counts the homes of its parts as well.
+    const serving = companyAt(place)
+    const over = serving && company(serving)?.parent
+    if (serving) put(`company:${serving}`, summary)
+    if (over) put(`company:${over}`, summary)
   }
   return groups
+}
+
+/** The hours since `start` in which nearly every meter in the country was dark. */
+async function nationalBlackouts(db: Db, start: Date, end: Date): Promise<number[]> {
+  const rows = await db.query<{ day: string; hour: number }>(
+    `select day::text, hour::int - 1 as hour from meter_days, unnest(lit, known) with ordinality as h(lit, known, hour)
+     where day >= $1 and day < $2 and h.known >= 30 group by day, hour
+     having count(*) >= 50 and count(*) filter (where h.lit * 2 < h.known) >= $3 * count(*)`, [dayKey(start), dayKey(end), RULES.blackout])
+  return rows.map((r) => Math.round((parseDay(r.day)!.getTime() - start.getTime()) / DAY) * 24 + r.hour).sort((a, b) => a - b)
 }
 
 /** Works out the public figures of every place afresh, from the homes whose owners agreed to it. */
@@ -81,6 +93,7 @@ export async function makeFigures(db: Db, now: Date): Promise<number> {
      where (select given from consents c where c.user_id = m.user_id and c.kind = 'area' order by c.id desc limit 1)
        and exists (select 1 from meter_days d where d.device = m.device and d.day >= $1)`, [dayKey(start)])
   const counted: { place: string; summary: Summary }[] = []
+  const down = await nationalBlackouts(db, start, end)
   // Neighbours are the meters of one LGA.
   for (const [lga, mine] of Map.groupBy(homes, (h) => h.place.split('/').slice(0, 2).join('/'))) {
     const traces = new Map<string, Trace>(mine.map((h) => [h.device, {
@@ -99,7 +112,7 @@ export async function makeFigures(db: Db, now: Date): Promise<number> {
       t.cuts[d] = row.cuts; t.longest[d] = row.longest; t.low[d] = row.low
     }
     const place = new Map(mine.map((h) => [h.device, h.place]))
-    for (const summary of clean([...traces.values()], lga).meters) counted.push({ place: place.get(summary.meter)!, summary })
+    for (const summary of clean([...traces.values()], lga, down).meters) counted.push({ place: place.get(summary.meter)!, summary })
   }
   const made = [...tally(counted)].map(([id, list]): [string, Figure | null] => [id, figure(list)]).filter((f): f is [string, Figure] => f[1] !== null)
   await db.tx(async (query) => {

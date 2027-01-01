@@ -1,0 +1,1346 @@
+{
+ "asOf": "2027-01-01",
+ "companies": [
+  {
+   "id": "aedc",
+   "name": "Abuja Electricity Distribution Plc",
+   "short": "AEDC",
+   "site": "https://www.abujaelectricity.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "08039070070",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://www.abujaelectricity.com/our-offices/"
+   ]
+  },
+  {
+   "id": "bedc",
+   "name": "Benin Electricity Distribution Plc",
+   "short": "BEDC",
+   "site": "https://www.beninelectric.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0700 000 2332",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://www.beninelectric.com"
+   ]
+  },
+  {
+   "id": "eko",
+   "name": "Eko Electricity Distribution Plc",
+   "short": "EKEDP",
+   "site": "https://ekedp.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0708 067 1170",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://ekedp.com/business-units"
+   ]
+  },
+  {
+   "id": "eedc",
+   "name": "Enugu Electricity Distribution Plc",
+   "short": "EEDC",
+   "site": "https://enugudisco.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://enugudisco.com"
+   ]
+  },
+  {
+   "id": "ibedc",
+   "name": "Ibadan Electricity Distribution Plc",
+   "short": "IBEDC",
+   "site": "https://www.ibedc.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0700 123 9999",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://www.ibedc.com/about"
+   ]
+  },
+  {
+   "id": "ikeja",
+   "name": "Ikeja Electric Plc",
+   "short": "Ikeja Electric",
+   "site": "https://www.ikejaelectric.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0201 227 2940",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://www.ikejaelectric.com/undertaking-managers/"
+   ]
+  },
+  {
+   "id": "jed",
+   "name": "Jos Electricity Distribution Plc",
+   "short": "JED",
+   "site": "https://www.jedplc.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0706 940 3531",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://www.jedplc.com"
+   ]
+  },
+  {
+   "id": "kaedc",
+   "name": "Kaduna Electricity Distribution Plc",
+   "short": "Kaduna Electric",
+   "site": "https://kadunaelectric.com",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0905 554 0389",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://kadunaelectric.com/about/our-company"
+   ]
+  },
+  {
+   "id": "kedco",
+   "name": "Kano Electricity Distribution Plc",
+   "short": "KEDCO",
+   "site": "https://kedco.ng",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0700 5555 1111",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://kedco.ng/our-locations/"
+   ]
+  },
+  {
+   "id": "phed",
+   "name": "Port Harcourt Electricity Distribution Plc",
+   "short": "PHED",
+   "site": "https://phed.com.ng",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0700 2255 7433",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://phed.com.ng/contact"
+   ]
+  },
+  {
+   "id": "yedc",
+   "name": "Yola Electricity Distribution Plc",
+   "short": "YEDC",
+   "site": "https://yedc.com.ng",
+   "kind": "disco",
+   "parent": null,
+   "since": "2013-11",
+   "phone": "0700 042 2559",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://yedc.com.ng/pages/business-units"
+   ]
+  },
+  {
+   "id": "aba",
+   "name": "Aba Power Limited Electric",
+   "short": "Aba Power",
+   "site": "https://abapower.com",
+   "kind": "ringfence",
+   "parent": null,
+   "since": null,
+   "phone": "0700 123 8280",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://abapower.com"
+   ]
+  },
+  {
+   "id": "mainpower",
+   "name": "MainPower Electricity Distribution Limited",
+   "short": "MainPower",
+   "site": null,
+   "kind": "subco",
+   "parent": "eedc",
+   "since": "2024-10",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://thecable.ng/eedc-halts-operations-in-enugu-as-subsidiary-obtains-licence-from-eerc"
+   ]
+  },
+  {
+   "id": "transpower",
+   "name": "TransPower Electricity Distribution Limited",
+   "short": "TransPower",
+   "site": null,
+   "kind": "subco",
+   "parent": "eedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "firstpower",
+   "name": "FirstPower Electricity Distribution Company Limited",
+   "short": "FirstPower",
+   "site": null,
+   "kind": "subco",
+   "parent": "eedc",
+   "since": "2025-11",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://aserc.anambrastate.gov.ng/?p=16"
+   ]
+  },
+  {
+   "id": "newera",
+   "name": "NewEra Electricity Distribution Company Limited",
+   "short": "NewEra",
+   "site": null,
+   "kind": "subco",
+   "parent": "eedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://guardian.ng/energy/electricity-consumers-worry-as-16-states-falter-on-decentralisation/"
+   ]
+  },
+  {
+   "id": "eastland",
+   "name": "EastLand Electricity Distribution Company",
+   "short": "EastLand",
+   "site": null,
+   "kind": "subco",
+   "parent": "eedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://newtelegraphng.com/electricity-distributor-assures-ebonyi-subscribers-of-efficient-service-delivery/"
+   ]
+  },
+  {
+   "id": "excel",
+   "name": "Excel Electricity Distribution Limited",
+   "short": "Excel (Eko)",
+   "site": null,
+   "kind": "subco",
+   "parent": "eko",
+   "since": "2025-10",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.laserc.com.ng/media/laserc-issues-licenses-to-excel-and-ie-energy"
+   ]
+  },
+  {
+   "id": "ie-lagos",
+   "name": "IE Energy Lagos Limited",
+   "short": "IE Energy Lagos",
+   "site": null,
+   "kind": "subco",
+   "parent": "ikeja",
+   "since": "2025-10",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.laserc.com.ng/media/laserc-issues-licenses-to-excel-and-ie-energy"
+   ]
+  },
+  {
+   "id": "bedc-edo",
+   "name": "BEDC Electricity Edo Limited",
+   "short": "BEDC Edo",
+   "site": null,
+   "kind": "subco",
+   "parent": "bedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "bedc-ekiti",
+   "name": "BEDC Electricity Ekiti Limited",
+   "short": "BEDC Ekiti",
+   "site": null,
+   "kind": "subco",
+   "parent": "bedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.ekserb.ng"
+   ]
+  },
+  {
+   "id": "bedc-ondo",
+   "name": "BEDC Electricity Ondo Limited",
+   "short": "BEDC Ondo",
+   "site": null,
+   "kind": "subco",
+   "parent": "bedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "ekiti-edc",
+   "name": "Ekiti Electricity Distribution Company Limited",
+   "short": "EEDCL (Ibadan Ekiti)",
+   "site": null,
+   "kind": "subco",
+   "parent": "ibedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.ekserb.ng"
+   ]
+  },
+  {
+   "id": "pacesetter",
+   "name": "Pacesetter Electricity Distribution Company Limited",
+   "short": "Pacesetter",
+   "site": null,
+   "kind": "subco",
+   "parent": "ibedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "olumo",
+   "name": "Olumo Electricity Distribution Company Limited",
+   "short": "Olumo",
+   "site": null,
+   "kind": "subco",
+   "parent": "ibedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "new-bussa",
+   "name": "New Bussa Electricity Distribution Company",
+   "short": "New Bussa Disco",
+   "site": null,
+   "kind": "subco",
+   "parent": "ibedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "agbara",
+   "name": "Agbara Electricity Distribution Limited",
+   "short": "Agbara Disco",
+   "site": null,
+   "kind": "subco",
+   "parent": "eko",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "kogi-edl",
+   "name": "Kogi Electricity Distribution Limited",
+   "short": "Kogi Disco",
+   "site": null,
+   "kind": "subco",
+   "parent": "aedc",
+   "since": "2026-01",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://businessday.ng/energy/article/aedc-transitions-into-holding-company-announces-subsidiaries/"
+   ]
+  },
+  {
+   "id": "niger-edl",
+   "name": "Niger Electricity Distribution Limited",
+   "short": "Niger Disco",
+   "site": null,
+   "kind": "subco",
+   "parent": "aedc",
+   "since": "2026-01",
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://businessday.ng/energy/article/aedc-transitions-into-holding-company-announces-subsidiaries/"
+   ]
+  },
+  {
+   "id": "nasarawa-edl",
+   "name": "Nasarawa Electricity Distribution Company Limited",
+   "short": "Nasarawa Disco",
+   "site": null,
+   "kind": "subco",
+   "parent": "aedc",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "plateau-edc",
+   "name": "Plateau Electricity Distribution Company",
+   "short": "Plateau Disco",
+   "site": null,
+   "kind": "subco",
+   "parent": "jed",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "id": "bayelsa-edc",
+   "name": "Bayelsa Electricity Distribution Company Limited",
+   "short": "BYEDC",
+   "site": null,
+   "kind": "subco",
+   "parent": "phed",
+   "since": null,
+   "phone": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  }
+ ],
+ "states": [
+  {
+   "state": "Abia",
+   "companies": [
+    "aba",
+    "newera"
+   ],
+   "regulator": "ASERA",
+   "regulatorName": "Abia State Electricity Regulatory Authority",
+   "regulatorSince": "2025-06-25",
+   "transferCompleteBy": "2025-12-24",
+   "sources": [
+    "https://nerc.gov.ng/media/transfer-of-regulatory-oversight-of-the-electricity-market-in-abia-state-to-asera/",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Adamawa",
+   "companies": [
+    "yedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Akwa Ibom",
+   "companies": [
+    "phed"
+   ],
+   "regulator": "AKSERC",
+   "regulatorName": "Akwa Ibom State Electricity Regulatory Commission",
+   "regulatorSince": "2026-08-18",
+   "transferCompleteBy": "2027-02-17",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/Transfer-Order-of-Regulatory-Oversight-AKSERC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Anambra",
+   "companies": [
+    "firstpower"
+   ],
+   "regulator": "ASERC",
+   "regulatorName": "Anambra State Electricity Regulatory Commission",
+   "regulatorSince": "2025-10-17",
+   "transferCompleteBy": "2026-01-01",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/10/Anambra-State-Transfer-Order.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Bauchi",
+   "companies": [
+    "jed"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Bayelsa",
+   "companies": [
+    "bayelsa-edc"
+   ],
+   "regulator": "BYERA",
+   "regulatorName": "Bayelsa State Electricity Regulatory Agency",
+   "regulatorSince": "2025-08-21",
+   "transferCompleteBy": "2026-02-20",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/08/ORDER-ON-TRANSITION-TO-BAYELSA-STATE-ELECTRICITY-REGULATORY-AGENCY.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Benue",
+   "companies": [
+    "jed"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Borno",
+   "companies": [
+    "yedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Cross River",
+   "companies": [
+    "phed"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Delta",
+   "companies": [
+    "bedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Ebonyi",
+   "companies": [
+    "eastland"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Edo",
+   "companies": [
+    "bedc-edo"
+   ],
+   "regulator": "ESERC",
+   "regulatorName": "Edo State Electricity Regulatory Commission",
+   "regulatorSince": "2024-08-21",
+   "transferCompleteBy": "2025-02-20",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/08/ORDER-ON-TRANSFER-OF-REGULATORY-OVERSIGHT-TO-ESERC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Ekiti",
+   "companies": [
+    "bedc-ekiti",
+    "ekiti-edc"
+   ],
+   "regulator": "EKSERB",
+   "regulatorName": "Ekiti State Electricity Regulatory Bureau",
+   "regulatorSince": "2024-05-01",
+   "transferCompleteBy": "2024-10-22",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/12/Order-Ekiti-State-Electricity-Bureau-BEDC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Enugu",
+   "companies": [
+    "mainpower"
+   ],
+   "regulator": "EERC",
+   "regulatorName": "Enugu State Electricity Regulatory Commission",
+   "regulatorSince": "2024-05-01",
+   "transferCompleteBy": "2024-10-22",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/04/Order-on-the-Transfer-of-Regulatory-Oversight-of-the-Electricity-Market-in-Enugu-State-from-NERC-to-EERC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Federal Capital Territory",
+   "companies": [
+    "aedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Gombe",
+   "companies": [
+    "jed"
+   ],
+   "regulator": "GOSERC",
+   "regulatorName": "Gombe State Electricity Regulatory Commission",
+   "regulatorSince": "2026-01-07",
+   "transferCompleteBy": "2026-07-06",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/01/Order-Transferring-Regulatory-Oversight-to-Gombe-State-Electricity-Regulatory-CommissionGOSERC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf",
+    "https://nerc.gov.ng/resources/sercs/"
+   ]
+  },
+  {
+   "state": "Imo",
+   "companies": [
+    "transpower"
+   ],
+   "regulator": "ISERC",
+   "regulatorName": "Imo State Electricity Regulatory Commission",
+   "regulatorSince": "2024-07-01",
+   "transferCompleteBy": "2024-12-31",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/06/IMO-ORDER-OF-TRANSFER-OF-REGULATORY-OVERSIGHT-.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Jigawa",
+   "companies": [
+    "kedco"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Kaduna",
+   "companies": [
+    "kaedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Kano",
+   "companies": [
+    "kedco"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Katsina",
+   "companies": [
+    "kedco"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Kebbi",
+   "companies": [
+    "kaedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Kogi",
+   "companies": [
+    "kogi-edl",
+    "ibedc"
+   ],
+   "regulator": "KSERC",
+   "regulatorName": "Kogi State Electricity Regulatory Commission",
+   "regulatorSince": "2024-09-13",
+   "transferCompleteBy": "2025-03-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/09/Kogi-Order.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Kwara",
+   "companies": [
+    "ibedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Lagos",
+   "companies": [
+    "excel",
+    "ie-lagos"
+   ],
+   "regulator": "LASERC",
+   "regulatorName": "Lagos State Electricity Regulatory Commission",
+   "regulatorSince": "2024-12-05",
+   "transferCompleteBy": "2025-06-04",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/12/Lagos-Transition-Order-for-EKEDP.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Nasarawa",
+   "companies": [
+    "nasarawa-edl"
+   ],
+   "regulator": "NASERC",
+   "regulatorName": "Nasarawa State Electricity Regulatory Commission",
+   "regulatorSince": "2025-08-04",
+   "transferCompleteBy": "2026-02-03",
+   "sources": [
+    "https://nerc.gov.ng/media/transfer-of-regulatory-oversight-of-the-electricity-market-in-nasarawa-state-to-naserc/",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Niger",
+   "companies": [
+    "niger-edl",
+    "new-bussa"
+   ],
+   "regulator": "NSERC",
+   "regulatorName": "Niger State Electricity Regulatory Commission",
+   "regulatorSince": "2025-01-10",
+   "transferCompleteBy": "2025-07-09",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/01/Transfer-Order-of-Regulatory-Oversight-of-the-Electricity-Market-to-NSERC-AEDC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Ogun",
+   "companies": [
+    "olumo",
+    "agbara",
+    "ikeja"
+   ],
+   "regulator": "OGSERC",
+   "regulatorName": "Ogun State Electricity Regulatory Commission",
+   "regulatorSince": "2024-12-24",
+   "transferCompleteBy": "2025-06-23",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/12/Order-Ogun-State-Electricity-Regulatory-Commission-IBEDC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Ondo",
+   "companies": [
+    "bedc-ondo"
+   ],
+   "regulator": "OSERB",
+   "regulatorName": "Ondo State Electricity Regulatory Bureau",
+   "regulatorSince": "2024-05-01",
+   "transferCompleteBy": "2024-10-23",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Osun",
+   "companies": [
+    "ibedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Oyo",
+   "companies": [
+    "pacesetter"
+   ],
+   "regulator": "OSERC",
+   "regulatorName": "Oyo State Electricity Regulatory Commission",
+   "regulatorSince": "2024-08-06",
+   "transferCompleteBy": "2025-02-05",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2024/08/OYO-STATE-TRANSFER-OF-REGULATORY-OVERSIGHT.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Plateau",
+   "companies": [
+    "plateau-edc"
+   ],
+   "regulator": "PSERC",
+   "regulatorName": "Plateau State Electricity Regulatory Commission",
+   "regulatorSince": "2025-03-13",
+   "transferCompleteBy": "2025-09-12",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/03/Transfer-Order-PSERC.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://nerc.gov.ng/resources/sercs/",
+    "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/"
+   ]
+  },
+  {
+   "state": "Rivers",
+   "companies": [
+    "phed"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Sokoto",
+   "companies": [
+    "kaedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Taraba",
+   "companies": [
+    "yedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Yobe",
+   "companies": [
+    "yedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  },
+  {
+   "state": "Zamfara",
+   "companies": [
+    "kaedc"
+   ],
+   "regulator": "NERC",
+   "regulatorName": "Nigerian Electricity Regulatory Commission",
+   "regulatorSince": null,
+   "transferCompleteBy": null,
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/12/2026_Q3_Report_vf.pdf"
+   ]
+  }
+ ],
+ "splits": [
+  {
+   "state": "Lagos",
+   "company": "excel",
+   "lgas": [
+    "Ajeromi-Ifelodun",
+    "Apapa",
+    "Badagry",
+    "Eti-Osa",
+    "Ibeju Lekki",
+    "Lagos Island",
+    "Lagos Mainland",
+    "Ojo",
+    "Surulere"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://ekedp.com/business-units",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Lagos",
+   "company": "excel",
+   "lgas": [
+    "Amuwo Odofin",
+    "Mushin"
+   ],
+   "confidence": "likely",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://ekedp.com/business-units"
+   ]
+  },
+  {
+   "state": "Lagos",
+   "company": "ie-lagos",
+   "lgas": [
+    "Alimosho",
+    "Epe",
+    "Ifako-Ijaiye",
+    "Ikeja",
+    "Ikorodu",
+    "Oshodi/Isolo",
+    "Shomolu",
+    "Agege",
+    "Kosofe"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://www.ikejaelectric.com/undertaking-managers/",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Ogun",
+   "company": "olumo",
+   "lgas": [
+    "Abeokuta North",
+    "Abeokuta South",
+    "Ado-Odo/Ota",
+    "Ewekoro",
+    "Ifo",
+    "Ijebu East",
+    "Ijebu North",
+    "Remo North",
+    "Ijebu Ode",
+    "Ikenne",
+    "Imeko Afon",
+    "Ipokia",
+    "Obafemi Owode",
+    "Odeda",
+    "Odogbolu",
+    "Shagamu",
+    "Yewa North",
+    "Yewa South"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.ibedc.com/offices",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Ogun",
+   "company": "olumo",
+   "lgas": [
+    "Ijebu North East",
+    "Ogun Waterside"
+   ],
+   "confidence": "likely",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.ibedc.com/about"
+   ]
+  },
+  {
+   "state": "Niger",
+   "company": "niger-edl",
+   "lgas": [
+    "Agaie",
+    "Bida",
+    "Bosso",
+    "Chanchaga",
+    "Kontagora",
+    "Lapai",
+    "Lavun",
+    "Rafi",
+    "Suleja",
+    "Wushishi"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.abujaelectricity.com/our-offices/",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Niger",
+   "company": "niger-edl",
+   "lgas": [
+    "Agwara",
+    "Edati",
+    "Gbako",
+    "Gurara",
+    "Katcha",
+    "Magama",
+    "Mariga",
+    "Mashegu",
+    "Munya",
+    "Paikoro",
+    "Rijau",
+    "Shiroro",
+    "Tafa"
+   ],
+   "confidence": "likely",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.abujaelectricity.com/our-offices/"
+   ]
+  },
+  {
+   "state": "Niger",
+   "company": "new-bussa",
+   "lgas": [
+    "Borgu",
+    "Mokwa"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.ibedc.com/offices",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Kogi",
+   "company": "kogi-edl",
+   "lgas": [
+    "Ajaokuta",
+    "Dekina",
+    "Idah",
+    "Kabba/Bunu",
+    "Lokoja",
+    "Okene",
+    "Yagba East"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.abujaelectricity.com/our-offices/",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Kogi",
+   "company": "kogi-edl",
+   "lgas": [
+    "Adavi",
+    "Ankpa",
+    "Bassa",
+    "Ibaji",
+    "Igalamela-Odolu",
+    "Ijumu",
+    "Kogi",
+    "Mopa-Muro",
+    "Ofu",
+    "Ogori/Magongo",
+    "Okehi",
+    "Olamaboro",
+    "Omala"
+   ],
+   "confidence": "likely",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.abujaelectricity.com/our-offices/"
+   ]
+  },
+  {
+   "state": "Kogi",
+   "company": "ibedc",
+   "lgas": [
+    "Yagba West"
+   ],
+   "confidence": "likely",
+   "sources": [
+    "https://www.ibedc.com/about",
+    "https://www.ibedc.com/offices",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Ekiti",
+   "company": "bedc-ekiti",
+   "lgas": [
+    "Ado-Ekiti",
+    "Ekiti South-West",
+    "Ekiti West",
+    "Emure",
+    "Ido-Osi",
+    "Ijero",
+    "Ikere",
+    "Ikole",
+    "Irepodun/Ifelodun",
+    "Ise/Orun",
+    "Moba",
+    "Oye"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Ekiti",
+   "company": "bedc-ekiti",
+   "lgas": [
+    "Ekiti East",
+    "Gbonyin",
+    "Ilejemeje"
+   ],
+   "confidence": "likely",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf"
+   ]
+  },
+  {
+   "state": "Ekiti",
+   "company": "ekiti-edc",
+   "lgas": [
+    "Efon"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://www.ibedc.com/offices",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  },
+  {
+   "state": "Abia",
+   "company": "aba",
+   "lgas": [
+    "Aba North",
+    "Aba South",
+    "Isiala Ngwa North",
+    "Isiala Ngwa South",
+    "Obi Ngwa",
+    "Osisioma Ngwa",
+    "Ugwunagbo",
+    "Ukwa East",
+    "Ukwa West"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf"
+   ]
+  },
+  {
+   "state": "Abia",
+   "company": "newera",
+   "lgas": [
+    "Arochukwu",
+    "Bende",
+    "Ikwuano",
+    "Isuikwuato",
+    "Ohafia",
+    "Umu-Nneochi",
+    "Umuahia North",
+    "Umuahia South"
+   ],
+   "confidence": "confirmed",
+   "sources": [
+    "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report-1.pdf",
+    "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf",
+    "https://github.com/Godzilla-lab/naija-grid"
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "state": "Lagos",
+   "lga": "Amuwo Odofin",
+   "also": [
+    "ie-lagos"
+   ],
+   "note": "NERC lists Amuwo Odofin under Ikeja; Eko runs Festac and Amuwo units there."
+  },
+  {
+   "state": "Lagos",
+   "lga": "Mushin",
+   "also": [
+    "ie-lagos"
+   ],
+   "note": "Eko has a Mushin district; Ikeja has an Ilupeju unit."
+  },
+  {
+   "state": "Ogun",
+   "lga": "Ado-Odo/Ota",
+   "also": [
+    "agbara"
+   ],
+   "note": "Agbara area is served by Eko."
+  },
+  {
+   "state": "Ogun",
+   "lga": "Ifo",
+   "also": [
+    "ikeja"
+   ],
+   "note": "Ikeja has Akute, Lambe and Adiyan units."
+  },
+  {
+   "state": "Kogi",
+   "lga": "Yagba West",
+   "also": [
+    "kogi-edl"
+   ],
+   "note": "Ibadan is confirmed at Egbe; the rest of the LGA is not confirmed."
+  }
+ ]
+}

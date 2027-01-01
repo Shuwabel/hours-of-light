@@ -9,7 +9,7 @@ const STATES: Record<string, string[]> = {
   JEDC: ['plateau', 'bauchi', 'benue', 'gombe'], YEDC: ['adamawa', 'borno', 'taraba', 'yobe'],
 }
 export const COMPANY: Record<string, string> = {
-  AEDC: 'aedc', BEDC: 'bedc', EKEDC: 'eko', IKEDC: 'ikeja', IBEDC: 'ibadan', EEDC: 'enugu', PHED: 'phed', KAEDC: 'kaduna', KEDCO: 'kano', JEDC: 'jos', YEDC: 'yola',
+  AEDC: 'aedc', BEDC: 'bedc', EKEDC: 'eko', IKEDC: 'ikeja', IBEDC: 'ibedc', EEDC: 'eedc', PHED: 'phed', KAEDC: 'kaedc', KEDCO: 'kedco', JEDC: 'jed', YEDC: 'yedc',
 }
 
 export interface Row { company: string; states: string[]; name: string; band: string; areas: string[]; /** The company's office it belongs to: near, but not the area it serves. */ office: string; month: string }

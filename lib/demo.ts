@@ -1,21 +1,25 @@
-import { cuts, reading, record } from './house.ts'
+import { companyAt } from './companies.ts'
+import { BANDS, type Band } from './figure.ts'
+import { makeLine, outagesOf, type Line } from './grid.ts'
+import { canLiveIn } from './homes.ts'
+import { reading, record } from './house.ts'
+import { linesAt } from './neighbourhood.ts'
+import { places } from './places.ts'
 import type { Settings } from './settings.ts'
 import type { AlertRow, Source } from './source.ts'
 import type { Day, Outage } from './stats.ts'
 import { DAY, HOUR, MINUTE, addDays, clock, dayKey, dayStart, span } from './time.ts'
-
-/**
- * Without a password in the environment the app is a demo: a made-up house, no login and no database.
- * What a visitor changes stays in that visitor's own cookie.
- */
-export const isDemo = () => !process.env.APP_PASSWORD
 
 const HISTORY_DAYS = 35
 /** A light switched by hand goes back to the made-up schedule after this. */
 const SWITCH_LASTS = 2 * HOUR
 const DEFAULTS: Settings = { tariff: 209.5, volts_low: 200, volts_high: 250, alert_out: true, alert_back: true, alert_volts: true }
 
+/** The home a visitor of the demo has put on the map. Like everything a visitor changes, it stays in their own cookie. */
+export interface DemoHome { place: string; band: Band }
+
 export interface DemoState {
+  home: DemoHome | null
   /** Times the visitor switched the light, oldest first: [milliseconds, on]. */
   light: [number, boolean][]
   settings: Settings
@@ -23,7 +27,7 @@ export interface DemoState {
 
 /** Reads the cookie, which a visitor can write anything into. */
 export function parseDemo(text: string | undefined, now: Date): DemoState {
-  let raw: { light?: unknown; settings?: Record<string, unknown> } = {}
+  let raw: { light?: unknown; settings?: Record<string, unknown>; home?: { place?: unknown; band?: unknown } } = {}
   try { raw = JSON.parse(text ?? '{}') ?? {} } catch {}
   const light = (Array.isArray(raw.light) ? raw.light : [])
     .filter((l): l is [number, boolean] => Array.isArray(l) && Number.isFinite(l[0]) && typeof l[1] === 'boolean'
@@ -35,17 +39,25 @@ export function parseDemo(text: string | undefined, now: Date): DemoState {
     if (typeof value === typeof (DEFAULTS[key] ?? 0) && (typeof value !== 'number' || Number.isFinite(value))) settings[key] = value
     if (key === 'tariff' && value === null) settings.tariff = null
   }
-  return { light, settings: settings as unknown as Settings }
+  const { place, band } = raw.home ?? {}
+  const home = typeof place === 'string' && canLiveIn(place) && BANDS.includes(band as Band) ? { place, band: band as Band } : null
+  return { home, light, settings: settings as unknown as Settings }
+}
+
+/** The line a demo home hangs on: one of its place with the band on the bill, so the home shares its neighbours' outages. */
+export function lineOf({ place, band }: DemoHome): Line {
+  const there = places().get(place)!
+  return linesAt(there).find((l) => l.band === band) ?? makeLine(`${place}~${band}`, band, companyAt(place) ?? 'none', place.split('/')[0])
 }
 
 type Range = [number, number]
 
-/** All outages from `from` until now: the made-up schedule, changed by the visitor's switch. */
-export function outageRanges(state: DemoState, from: number, now: number): Range[] {
-  let ranges: Range[] = []
-  for (let day = Math.floor((from + HOUR) / DAY) - 1; day * DAY - HOUR <= now; day++) {
-    ranges.push(...cuts(day).map(([a, b]): Range => [a * 1000, b * 1000]))
-  }
+/** All outages from `from` until now: those of the home's line, changed by the visitor's switch. */
+export function outageRanges(state: Pick<DemoState, 'light'>, line: Line, from: number, now: number): Range[] {
+  const first = Math.floor((from + HOUR) / DAY)
+  const midnight = first * DAY - HOUR
+  const days = Math.floor((now + HOUR) / DAY) - first + 2
+  let ranges = outagesOf(line, first, days).map(([a, b]): Range => [midnight + a * MINUTE, midnight + b * MINUTE])
   state.light.forEach(([start, on], i) => {
     const end = Math.min(state.light[i + 1]?.[0] ?? Infinity, start + SWITCH_LASTS)
     ranges = ranges.flatMap(([a, b]): Range[] => [[a, Math.min(b, start)], [Math.max(a, end), b]])
@@ -60,10 +72,11 @@ export function outageRanges(state: DemoState, from: number, now: number): Range
   return merged
 }
 
-export function demoSource(state: DemoState, now: Date): Source {
+export function demoSource(state: Omit<DemoState, 'home'> & { home: DemoHome }, now: Date): Source {
   const at = now.getTime()
+  const line = lineOf(state.home)
   const first = addDays(dayStart(now), -HISTORY_DAYS)
-  const ranges = outageRanges(state, first.getTime(), at)
+  const ranges = outageRanges(state, line, first.getTime(), at)
   const outages: Outage[] = ranges.map(([a, b]) => ({
     started_at: new Date(a), ended_at: b > at ? null : new Date(b), confirmed: b <= at }))
   const lit = (t: number) => !ranges.some(([a, b]) => t + MINUTE > a && t < b)
@@ -137,12 +150,13 @@ export function demoSource(state: DemoState, now: Date): Source {
   function cached(start: Date, make: (start: Date) => Day): Day {
     const from = start.getTime()
     if (from + DAY > at || state.light.some(([t]) => t < from + DAY && t + SWITCH_LASTS > from)) return make(start)
-    let day = finished.get(from)
+    const key = `${line.id} ${from}`
+    let day = finished.get(key)
     if (!day) {
-      if (finished.size > 80) finished.clear()
-      finished.set(from, (day = make(start)))
+      if (finished.size > 400) finished.clear()
+      finished.set(key, (day = make(start)))
     }
     return day
   }
 }
-const finished = new Map<number, Day>()
+const finished = new Map<string, Day>()
