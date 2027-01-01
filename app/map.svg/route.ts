@@ -1,7 +1,7 @@
 import { paneMap, shadeOf } from '@/lib/map.ts'
 
 export const dynamic = 'force-static'
-export const revalidate = 3600
+export const revalidate = 600
 
 /** Each shade of glass: top, middle and foot of the pane. */
 const GLASS = [['#555134', '#464020', '#3b3414'], ['#7b6b38', '#6c581e', '#614b0e'], ['#a9873f', '#9b731b', '#8e6503'], ['#d7a549', '#c98f1b', '#bc8000'], ['#ffc758', '#f3b027', '#e6a006'], ['#fff59f', '#ffe283', '#f4d374']]
@@ -21,5 +21,5 @@ ${panes.map((p) => { const shade = shadeOf(p.light); return `<path fill="${shade
 <path d="${lines[0]}" stroke="#0d2720" stroke-width="2"/>
 <path d="${lines[1]}" stroke="#0a1f19" stroke-width="7"/><path d="${lines[1]}" stroke="#93a49c" stroke-width="3.4"/>
 <path d="${lines[2]}" stroke="#7f8f87" stroke-width="9"/><path d="${lines[2]}" stroke="#dfe7e2" stroke-width="3.6"/></g></svg>`
-  return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400' } })
+  return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=600, stale-while-revalidate=86400' } })
 }

@@ -6,8 +6,8 @@ import { atlas } from '@/lib/figures.ts'
 import { isDemo } from '@/lib/mode.ts'
 import { places, whereabouts, type Place } from '@/lib/places.ts'
 
-// Each page is made when somebody first asks for it, and again after an hour.
-export const revalidate = 3600
+// Each page is made when somebody first asks for it, and again after ten minutes.
+export const revalidate = 600
 export const generateStaticParams = () => []
 
 type Props = { params: Promise<{ path: string[] }> }

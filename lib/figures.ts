@@ -40,6 +40,10 @@ const store = globalThis as unknown as { __atlas?: { at: number; atlas: Promise<
 /** The public figures: from the file in the demo, from the database in the real app, where they change once a day. */
 export function atlas(): Promise<Atlas> {
   if (store.__atlas && (isDemo() || Date.now() - store.__atlas.at < KEEP)) return store.__atlas.atlas
+  // A build runs in many processes, and only one may open the built-in database. Its pages fill up within minutes.
+  if (!isDemo() && !process.env.DATABASE_URL && process.env.NEXT_PHASE === 'phase-production-build') {
+    return Promise.resolve({ figures: new Map(), to: new Date(), generated: false, homes: 0 })
+  }
   const atlas = isDemo() ? Promise.resolve().then(loadDemo) : (async (): Promise<Atlas> => {
     const query = (await db()).query
     const rows = await query<{ id: string; figure: Figure; made_at: Date }>('select id, figure, made_at from figures')

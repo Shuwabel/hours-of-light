@@ -8,7 +8,7 @@ import { SHADES, paneMap, point } from '@/lib/map.ts'
 import { DAY, dateShort } from '@/lib/time.ts'
 import { between, figureFor, homesSaid, under } from '@/lib/view.ts'
 
-export const revalidate = 3600
+export const revalidate = 600
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const CITIES: [string, number, number, 'left'?][] = [

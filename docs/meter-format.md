@@ -1,10 +1,10 @@
 # What a meter sends
 
-`POST /api/checkin` every 10 seconds and at once when it starts, with `Authorization: Bearer <METER_KEY>`. The simulator uses exactly this and nothing else.
+`POST /api/checkin` every 10 seconds and at once when it starts, with `Authorization: Bearer <key>`. The app shows the meter's name and its key when a home is added; the key is shown once and can be replaced in Settings. The simulator uses exactly this and nothing else.
 
 ```json
 {
-  "device": "sim-01",
+  "device": "home-3qicVFWeKNZt",
   "now": 1798746302,
   "uptime": 24780,
   "live": { "volts": 215.2, "amps": 5.6, "watts": 1121.4 },
@@ -42,4 +42,13 @@ After a restart the meter sends no records with `from` and `to` set to its oldes
 | sending | a script on the meter with `HTTP.Request` (headers allowed, 8192 bytes at most, so send about 80 records at a time) |
 
 To check on the device: that minutes without power are absent rather than zero, and how the minute of a restart is recorded.
-Then set `METER_ID` to the meter's own id. Simulated readings stay stored under `sim-01` and no longer show.
+
+## Refused
+
+| Status | Meaning |
+|---|---|
+| 400 | the message does not fit this format; `error` names the part |
+| 401 | no such key |
+| 403 | the key belongs to another meter than `device` |
+| 409 | minutes were skipped; go back to `next` |
+| 413 | larger than 64 kB |

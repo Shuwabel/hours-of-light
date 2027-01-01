@@ -4,7 +4,7 @@ import { places } from '@/lib/places.ts'
 import { between } from '@/lib/view.ts'
 
 export const dynamic = 'force-static'
-export const revalidate = 3600
+export const revalidate = 600
 
 /** The panes of the map for the browser, to find the one under the finger: [id, name, state, hours, range, outline]. */
 export async function GET() {

@@ -206,7 +206,7 @@ dd { margin: 0; }
 .toggle input:checked { background: var(--wall); } .toggle input:checked::after { transform: translateX(18px); }
 .toggle input:focus-visible { border-radius: 14px; }
 .save { display: flex; align-items: center; gap: 14px; margin-top: 18px; } .save .button { min-width: 130px; }
-.devices { display: grid; gap: 14px; } .devices .button { width: 100%; }
+.devices { display: grid; gap: 14px; } .devices .button { width: 100%; } .devices form p:not(.error) { margin-bottom: 10px; }
 .log { align-self: stretch; }
 .log ul { margin-top: 6px; }
 .log li { display: flex; gap: 12px; align-items: center; padding: 10px 0; } .log li + li { border-top: 1px solid var(--line); }

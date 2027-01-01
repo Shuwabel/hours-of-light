@@ -12,7 +12,7 @@ import { isDemo } from '@/lib/mode.ts'
 import { pricesOf } from '@/lib/tariffs.ts'
 import { between, evening, homesSaid, SURE } from '@/lib/view.ts'
 
-export const revalidate = 3600
+export const revalidate = 600
 export const generateStaticParams = () => companies().map(({ id }) => ({ id }))
 type Props = { params: Promise<{ id: string }> }
 

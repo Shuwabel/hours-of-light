@@ -6,7 +6,7 @@ import { companies, statesOf } from '@/lib/companies.ts'
 import { atlas } from '@/lib/figures.ts'
 import { homesSaid, verdictSaid } from '@/lib/view.ts'
 
-export const revalidate = 3600
+export const revalidate = 600
 export const metadata: Metadata = { title: 'Electricity companies | Up NEPA', description: 'Every distribution company in Nigeria, the states it serves and the light it delivers.' }
 
 export default async function Companies() {

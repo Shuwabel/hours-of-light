@@ -1,9 +1,9 @@
 {
   "name": "up-nepa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
-  "description": "Shows whether there is light at home, for how long, and what it cost",
+  "description": "How many hours of light each area in Nigeria gets, against the band it is billed for",
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.ts",

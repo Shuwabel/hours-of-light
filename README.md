@@ -1,59 +1,80 @@
 # Up NEPA
 
-Is there light at home, since when, how much of the day did we have it, and what did it cost? A web app that answers this for one house, and sends an alert to your phone about 20 seconds after the light goes.
+How many hours of light does an area in Nigeria really get, and is that what its residents are billed for? Search a state, a local government, a town or an estate, and see its hours of light a day next to the band the electricity company charges for.
 
 "Up NEPA!" is what people in Nigeria shout when the power comes back.
 
-![The home screen: a louvre window with 24 slats, one for each hour, lit for the minutes that had light](docs/images/today.png)
+![A map of Nigeria as a window with a pane of glass for each of the 774 local governments, lit by its hours of light](docs/images/map.png)
 
-**[Try it live](https://up-nepa-kappa.vercel.app).** This repository runs as a demo. The house and its readings are made up, there is no login, and what you change stays in your own browser. Press **Cut the light** to see an outage.
+**[Try it live](https://up-nepa-kappa.vercel.app).** This repository runs as a demo, without a login or a database.
+
+**What is real and what is not.** Places, companies, regulators, feeders, bands, prices and the promised hours are real and sourced. The homes and their hours are generated: nobody publishes hours of supply for the whole country, and no real household is in this repository. So no figure here says anything about a real company or area. [How the homes are generated](docs/generated-data.md).
+
+## What it does
+
+- **Search** over 73,000 places: 36 states and the FCT, 774 local governments, towns, areas, estates and villages. It forgives spelling.
+- **Map** of every local government, and of each state.
+- **A page for each place**: hours of light and how sure that is, each band against its promise, the usual day hour by hour, the year by month, outages, the company, and the feeders the regulator lists there.
+- **Compare** up to four places.
+- **Companies**: all 32, with the states they serve and what they charge.
+- **Your own home**: put it on the map, connect a meter, and see your light today, your history and what it cost, with an alert on your phone about 20 seconds after the light goes. Its hours then count towards the figure of its area, if you agree.
+- **[The method](https://up-nepa-kappa.vercel.app/method)** in plain words: why ten homes on one line count once, how few homes are too few, and how generators and invented meters are kept out.
+
+![A place page: hours of light, bands against their promise, and the usual day as a louvre window](docs/images/place.png)
+
+## Run it
+
+Node 24 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Reading the window
+Open http://localhost:3000. That is the demo; the home you add stays in your own browser.
 
-The home screen is a louvre window. Each slat is an hour of the day, midnight at the top, and it is lit for exactly the minutes that had light. Hours still to come stand open.
-
-## How an outage is told from a dead internet connection
-
-A meter without power cannot say goodbye, so all the app sees is silence. Silence can also mean that the internet dropped.
-
-1. The meter keeps a record of every minute it has power, and checks in every 10 seconds.
-2. After 25 seconds of silence the app says "Light is out", and marks it as not confirmed.
-3. When the meter returns it sends the minutes the app has missed. **Missing minutes, or a restart, mean a real outage**, with exact times. If every minute is there, only the internet was down: the outage is removed and the app says so.
-
-A server that was itself switched off does not raise a false alarm: silence is counted from when it started looking again.
-
-The rules are in [`lib/checkin.ts`](lib/checkin.ts), the tests in [`tests/checkin.test.ts`](tests/checkin.test.ts), and the message format in [`docs/meter-format.md`](docs/meter-format.md).
-
-## Built with
-
-Next.js 16, React 19, TypeScript, Postgres (or PGlite, a Postgres that runs inside the app), Web Push. The charts and the window are plain HTML, CSS and SVG.
-
-- **The demo** computes its house from a formula, so the same minute always gives the same reading and no database is needed ([`lib/demo.ts`](lib/demo.ts)).
-- **The real thing** keeps its readings in Postgres. On a host that sleeps between requests, the database itself looks for a silent meter every 5 seconds and wakes the app only when it finds one ([`lib/hosting.ts`](lib/hosting.ts)).
-
-## Using it for a real house
+With accounts and real readings, on your own computer:
 
 ```bash
-npm run setup     # writes .env.local with fresh keys; the login password is in it
-npm run dev
-npm run sim       # in a second window: a simulated meter
+npm run setup     # writes .env.local with fresh keys
+npm run dev       # sign up, add a home; the app shows the meter's name and key
+npm run sim -- connect <meter> <key>
+npm run sim       # a simulated meter
 ```
 
-`npm run sim -- light off` and `npm run sim -- internet off` try the two cases above. `npm run hosted` prepares a Supabase database for a copy on Vercel, step by step.
+`npm run sim -- light off` and `npm run sim -- internet off` show how an outage is told from a dead internet connection. Before opening sign-up to other people, read [docs/running.md](docs/running.md): Nigerian law asks for some work first.
 
-The message format was written with the Shelly EM Gen3 in mind. It has been tested with the simulated meter, not yet with a real one.
+## Commands
 
-## Tests
+| Command | What it does |
+|---|---|
+| `npm test`, `npm run typecheck` | 69 tests, and the types |
+| `npm run places:fetch`, `npm run places:build` | download the open place data and build `data/areas.json`, `places.csv`, `borders.json` and `feeders.csv` from it |
+| `npm run data` | generate a year of homes and work out every figure, about 20 seconds |
+| `npm run data:check` | hold the figures against the known truth of the generated homes |
+| `npm run hosted` | prepare a hosted Postgres, step by step |
 
-```bash
-npm test
-```
+## Find your way
+
+| For | Read |
+|---|---|
+| how the parts fit together | [docs/architecture.md](docs/architecture.md) |
+| the data files, their columns, sources and licences | [data/README.md](data/README.md) |
+| how homes are generated | [docs/generated-data.md](docs/generated-data.md) |
+| what was looked up, with a source for each fact | [docs/research](docs/research/README.md) |
+| what a meter sends | [docs/meter-format.md](docs/meter-format.md) |
+| running it for other people | [docs/running.md](docs/running.md) |
+| the plan and what is left | [docs/plan.md](docs/plan.md) |
+| helping | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+Built with Next.js 16, React 19, TypeScript and Postgres (or PGlite, a Postgres that runs inside the app). Maps, windows and charts are plain SVG and CSS.
+
+## Not done yet
+
+- No real meter has been tried. The message format follows the documentation of the Shelly EM Gen3 and is tested with a simulated meter.
+- Estates are thin: open sources name about 350 in the whole country.
+- There is no official figure for hours of supply outside Lagos, so the generated level elsewhere is an estimate.
 
 ## Licence
 
-[MIT](LICENSE)
+The code is [MIT](LICENSE). The data files keep the licences of their sources: see [data/README.md](data/README.md). The place list comes partly from OpenStreetMap and is under the ODbL.
