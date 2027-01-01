@@ -22,7 +22,7 @@ export default async function Home() {
       <main className="home">
         <Explorer box={box} shades={SHADES} period={`${dateShort(new Date(to.getTime() - 89 * DAY))} to ${dateShort(to)}`}
           cities={CITIES.map(([name, lat, lng, side]) => { const [x, y] = point({ lat, lng }, scale); return { name, x, y, side } })}
-          country={{ light: country?.figure.light ?? 0, range: country && between(country.figure) }}>
+          country={{ light: country?.figure.light ?? null, range: country && between(country.figure) }}>
           <Bands bands={country?.figure.bands ?? []} of={country ? `${homesSaid(country.figure.meters)} homes` : undefined} />
         </Explorer>
         <section className="block states" aria-labelledby="states">

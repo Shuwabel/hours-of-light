@@ -5,7 +5,7 @@ import { PlaceSearch } from './place-search.tsx'
 
 type Row = [id: string, name: string, state: string, light: number | null, range: string | null, d: string]
 interface Props {
-  country: { light: number; range: string | null }
+  country: { light: number | null; range: string | null }
   box: { x: number; y: number; width: number; height: number }
   cities: { name: string; x: number; y: number; side?: 'left' }[]
   shades: string[]

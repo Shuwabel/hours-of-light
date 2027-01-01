@@ -80,7 +80,7 @@ async function nationalBlackouts(db: Db, start: Date, end: Date): Promise<number
   const rows = await db.query<{ day: string; hour: number }>(
     `select day::text, hour::int - 1 as hour from meter_days, unnest(lit, known) with ordinality as h(lit, known, hour)
      where day >= $1 and day < $2 and h.known >= 30 group by day, hour
-     having count(*) >= 50 and count(*) filter (where h.lit * 2 < h.known) >= $3 * count(*)`, [dayKey(start), dayKey(end), RULES.blackout])
+     having count(*) >= 50 and count(*) filter (where h.lit * 2 < h.known) >= $3::float8 * count(*)`, [dayKey(start), dayKey(end), RULES.blackout])
   return rows.map((r) => Math.round((parseDay(r.day)!.getTime() - start.getTime()) / DAY) * 24 + r.hour).sort((a, b) => a - b)
 }
 
@@ -119,7 +119,7 @@ export async function makeFigures(db: Db, now: Date): Promise<number> {
     for (const [id, f] of made) {
       await query('insert into figures (id, figure, made_at) values ($1, $2, $3) on conflict (id) do update set figure = excluded.figure, made_at = excluded.made_at', [id, JSON.stringify(f), now])
     }
-    await query('delete from figures where made_at < $1', [now])
+    await query('delete from figures where not id = any($1)', [made.map(([id]) => id)])
   })
   return made.length
 }
